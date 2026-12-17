@@ -49,6 +49,7 @@
 
     --container-content: 1200px;
     --container-form: 640px;
+    --container-login: 360px;
 
     --shadow-dialog: 0 8px 24px rgb(20 32 51 / 0.16);
 }

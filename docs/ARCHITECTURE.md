@@ -126,8 +126,7 @@ PATCH /alat/{alat}/kalibrasi
 ```php
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'create'])->name('login');
-    Route::post('/login', [AuthController::class, 'store'])
-        ->middleware('throttle:5,1');
+    Route::post('/login', [AuthController::class, 'store']);
 });
 
 Route::middleware('auth')->group(function () {
@@ -140,6 +139,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/laporan', LaporanController::class)->name('laporan');
 });
 ```
+
+Batas login 5 percobaan gagal per menit memakai `RateLimiter` di `AuthController` (kunci email + IP), bukan middleware `throttle:5,1`. Dengan begitu pesan "Terlalu banyak percobaan. Coba lagi dalam N detik." tampil di form login, bukan halaman error 429, dan login yang berhasil tidak ikut dihitung.
 
 Route model binding memakai `id`. Model `AlatUkur` dipetakan ke parameter `{alat}`.
 

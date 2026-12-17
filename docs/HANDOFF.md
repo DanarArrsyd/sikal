@@ -2,7 +2,7 @@
 Updated: 2026-12-17 by Claude Code (Opus 5.5)
 
 ## Goal
-Fase 0: T-01 (skeleton) dan T-02 (layout + komponen) siap review, lanjut T-03.
+Fase 0: T-01, T-02, T-03 siap review. Berikutnya T-04 (model AlatUkur).
 
 ## Done
 - T-01 di PR #1 (branch `feat/T-01-skeleton`): skeleton Laravel 13.48, Docker app/db/node, port db 127.0.0.1:3307
@@ -12,13 +12,18 @@ Fase 0: T-01 (skeleton) dan T-02 (layout + komponen) siap review, lanjut T-03.
   - 38d6587 layout + komponen: button, status-badge, flash, field, confirm-dialog, empty-state, nav-link
   - 7f3cc55 /contoh-komponen (hanya APP_ENV=local) + tests/Feature/KomponenTest.php
   - b117db3 public/build
+- T-03 di PR #3 (branch `feat/T-03-login`, ditumpuk di atas T-02):
+  - da5a833 AuthController + LoginRequest + DashboardController placeholder, route guest/auth, welcome dihapus
+  - 2413e61 layouts/guest + auth/login, token --container-login
+  - 1a38a61 seeder admin (updateOrCreate)
+  - 0524a93 AuthTest (9 test)
 
 ## In progress
-- PR #1 dan #2 menunggu review anggota lain. Merge #1 dulu; base #2 pindah otomatis ke main.
+- PR #1, #2, #3 menunggu review. Merge berurutan #1 → #2 → #3; base pindah otomatis.
 
 ## Next step
-1. Setelah review: squash-merge #1, lalu #2. Set T-01/T-02 = Selesai di TASKS.md.
-2. T-03 (login/logout + seeder admin): buat route bernama `login`, `logout`, `dashboard`; menu layout muncul otomatis.
+1. Setelah review: merge #1, #2, #3 berurutan. Set T-01..T-03 = Selesai di TASKS.md.
+2. T-04 (migration + model AlatUkur + factory), ditumpuk di atas `feat/T-03-login` bila #3 belum merge.
 
 ## Decisions
 - Service `app` tanpa `env_file`: kalau ada, env `.env` mengalahkan phpunit.xml dan test menghapus data MariaDB.
@@ -26,9 +31,11 @@ Fase 0: T-01 (skeleton) dan T-02 (layout + komponen) siap review, lanjut T-03.
 - `--line-strong` #868F9E untuk border input/tombol sekunder: `--line` 1.35:1, gagal WCAG 1.4.11.
 - Field tidak memakai atribut `required` HTML supaya pesan validasi Indonesia dari server yang tampil.
 - Font subset latin saja (UI bahasa Indonesia).
+- Batas login via RateLimiter di AuthController (bukan middleware throttle) agar pesan tampil di form.
+- `/` = dashboard placeholder; T-10 hanya mengisi DashboardController + view.
 
 ## Open issues / risks
-- Akun `admin@sikal.test` di README baru ada setelah T-03.
+- Skenario PRD 3 baru diuji ke `/`; T-12 tambahkan kasus `/alat` setelah T-07.
 - Container jalan sebagai root; di Linux file di `storage/` bisa milik root. Di Mac aman.
 - Setiap ubah CSS/JS wajib `docker compose run --rm node npm run build` dan commit public/build.
 
