@@ -45,7 +45,8 @@ Palet turunan tema Industrial Blue SINNIC: satu biru untuk aksi, netral untuk st
 |---|---|---|
 | `--ink` | `#142033` | Teks utama, judul |
 | `--muted` | `#5B6677` | Teks sekunder, label, keterangan |
-| `--line` | `#D9DEE5` | Border tabel, input, pemisah |
+| `--line` | `#D9DEE5` | Border tabel, panel, pemisah |
+| `--line-strong` | `#868F9E` | Border input dan tombol sekunder (kontras 3.26:1 di putih, 3.01:1 di `--canvas`, memenuhi WCAG 1.4.11) |
 | `--canvas` | `#F4F6F8` | Latar halaman |
 | `--surface` | `#FFFFFF` | Panel, tabel, form |
 | `--primary` | `#1F4E79` | Tombol utama, link, focus ring, menu aktif |
@@ -223,7 +224,7 @@ Memakai elemen `<dialog>` HTML, tanpa library.
 | Varian | Tampilan | Contoh |
 |---|---|---|
 | Utama | Latar `--primary`, teks putih | Simpan alat, Masuk, Tandai sudah dikalibrasi |
-| Sekunder | Latar putih, border `--line`, teks `--ink` | Ubah, Terapkan |
+| Sekunder | Latar putih, border `--line-strong`, teks `--ink` | Ubah, Terapkan |
 | Bahaya | Latar `--danger`, teks putih | Hapus (hanya di dialog) |
 | Link | Teks `--primary`, tanpa latar | Batal, Reset filter, Lihat |
 

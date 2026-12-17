@@ -30,6 +30,7 @@ Token didefinisikan sekali di `resources/css/app.css`:
   --color-ink: #142033;
   --color-muted: #5B6677;
   --color-line: #D9DEE5;
+  --color-line-strong: #868F9E; /* border input + tombol sekunder */
   --color-canvas: #F4F6F8;
   --color-surface: #FFFFFF;
   --color-primary: #1F4E79;
