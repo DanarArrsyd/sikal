@@ -12,10 +12,11 @@ T-01: skeleton Laravel 13 + Docker + README, siap di-clone anggota lain.
 - Commit docs: ARCHITECTURE 7.1 (tanpa env_file), TASKS T-01 = Review, file ini
 
 ## In progress
-- Branch `feat/T-01-skeleton` belum di-push, PR belum dibuka.
+- PR #1 (https://github.com/DanarArrsyd/sikal/pull/1) menunggu review anggota lain.
 
 ## Next step
-1. Push `main` dan `feat/T-01-skeleton`, buka PR "T-01: skeleton Laravel 13 + Docker + README", isi link PR di TASKS.md.
+1. Review dan squash-merge PR #1, lalu set T-01 = Selesai di TASKS.md.
+   Usulan terbuka: bind port db ke `127.0.0.1:3307:3306` (menunggu keputusan Danar).
 2. Setelah merge: T-02 (layout + token) dan T-03 (login) bisa jalan.
 
 ## Decisions
