@@ -173,7 +173,6 @@ services:
     build: .
     ports: ["8000:8000"]
     volumes: [".:/var/www/html"]
-    env_file: .env
     depends_on:
       db: { condition: service_healthy }
     command: php artisan serve --host=0.0.0.0 --port=8000
@@ -202,6 +201,8 @@ services:
 volumes:
   dbdata:
 ```
+
+Service `app` sengaja tidak memakai `env_file: .env`. Laravel sudah membaca `.env` dari volume. Kalau `.env` dimuat sebagai environment container, nilai `<env>` di `phpunit.xml` (SQLite in-memory) kalah, dan `RefreshDatabase` akan menghapus data MariaDB lokal.
 
 ### 7.2 `Dockerfile` (acuan)
 
