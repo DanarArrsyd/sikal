@@ -1,0 +1,35 @@
+services:
+  app:
+    build: .
+    ports: ["8000:8000"]
+    volumes: [".:/var/www/html"]
+    # Sengaja tanpa env_file: Laravel sudah membaca .env dari volume. Kalau .env
+    # dimuat sebagai env container, phpunit.xml tidak bisa mengganti DB ke SQLite
+    # dan test akan menghapus data MariaDB.
+    depends_on:
+      db: { condition: service_healthy }
+    command: php artisan serve --host=0.0.0.0 --port=8000
+
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: sikal
+      MARIADB_USER: sikal
+      MARIADB_PASSWORD: sikal
+      MARIADB_ROOT_PASSWORD: root
+    ports: ["3307:3306"]
+    volumes: [dbdata:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 10
+
+  node:
+    image: node:22-alpine
+    working_dir: /app
+    volumes: [".:/app"]
+    ports: ["5173:5173"]
+    profiles: ["tools"]
+
+volumes:
+  dbdata:
