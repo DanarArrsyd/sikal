@@ -184,7 +184,7 @@ services:
       MARIADB_USER: sikal
       MARIADB_PASSWORD: sikal
       MARIADB_ROOT_PASSWORD: root
-    ports: ["3307:3306"]
+    ports: ["127.0.0.1:3307:3306"]
     volumes: [dbdata:/var/lib/mysql]
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
@@ -203,6 +203,8 @@ volumes:
 ```
 
 Service `app` sengaja tidak memakai `env_file: .env`. Laravel sudah membaca `.env` dari volume. Kalau `.env` dimuat sebagai environment container, nilai `<env>` di `phpunit.xml` (SQLite in-memory) kalah, dan `RefreshDatabase` akan menghapus data MariaDB lokal.
+
+Port `db` di-bind ke `127.0.0.1` supaya MariaDB (password demo) tidak bisa diakses dari perangkat lain di jaringan Wi-Fi yang sama.
 
 ### 7.2 `Dockerfile` (acuan)
 

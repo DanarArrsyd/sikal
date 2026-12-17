@@ -16,12 +16,12 @@ T-01: skeleton Laravel 13 + Docker + README, siap di-clone anggota lain.
 
 ## Next step
 1. Review dan squash-merge PR #1, lalu set T-01 = Selesai di TASKS.md.
-   Usulan terbuka: bind port db ke `127.0.0.1:3307:3306` (menunggu keputusan Danar).
 2. Setelah merge: T-02 (layout + token) dan T-03 (login) bisa jalan.
 
 ## Decisions
 - Service `app` tanpa `env_file`: kalau ada, env `.env` mengalahkan `phpunit.xml` dan test menghapus data MariaDB.
 - AGENTS.md/CLAUDE.md bawaan skeleton (Laravel Boost) dibuang; isinya menyuruh install PHP di host.
+- Port db di-bind ke `127.0.0.1:3307`, tidak terbuka ke LAN.
 - `public/build` belum ada; build aset masuk T-02. Halaman welcome jalan tanpa build.
 
 ## Open issues / risks
