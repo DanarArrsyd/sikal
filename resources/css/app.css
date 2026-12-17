@@ -1,9 +1,78 @@
 @import 'tailwindcss';
+/* Subset latin saja: teks UI berbahasa Indonesia, jadi subset lain hanya menambah ukuran public/build. */
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/* Token dari docs/DESIGN.md bagian 2–4. Blade hanya memakai kelas dari token ini. */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    --color-ink: #142033;
+    --color-muted: #5b6677;
+    --color-line: #d9dee5;
+    --color-line-strong: #868f9e;
+    --color-canvas: #f4f6f8;
+    --color-surface: #ffffff;
+    --color-row-hover: #f8fafc;
+    --color-primary: #1f4e79;
+    --color-primary-hover: #183e61;
+    --color-danger: #b42318;
+
+    --color-overdue: #b42318;
+    --color-overdue-bg: #fef3f2;
+    --color-overdue-line: #fecdca;
+    --color-segera: #b54708;
+    --color-segera-bg: #fffaeb;
+    --color-segera-line: #fedf89;
+    --color-aman: #067647;
+    --color-aman-bg: #ecfdf3;
+    --color-aman-line: #abefc6;
+
+    --text-h1: 24px;
+    --text-h1--line-height: 32px;
+    --text-h2: 18px;
+    --text-h2--line-height: 28px;
+    --text-body: 14px;
+    --text-body--line-height: 20px;
+    --text-label: 13px;
+    --text-label--line-height: 20px;
+    --text-help: 13px;
+    --text-help--line-height: 18px;
+    --text-badge: 12px;
+    --text-badge--line-height: 16px;
+    --text-stat: 28px;
+    --text-stat--line-height: 36px;
+
+    --container-content: 1200px;
+    --container-form: 640px;
+
+    --shadow-dialog: 0 8px 24px rgb(20 32 51 / 0.16);
+}
+
+@layer base {
+    body {
+        @apply bg-canvas font-sans text-body text-ink antialiased;
+    }
+
+    /* Satu focus ring untuk semua elemen interaktif (DESIGN.md bagian 9). */
+    :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    dialog::backdrop {
+        background: rgb(20 32 51 / 0.4);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            transition: none !important;
+        }
+    }
 }

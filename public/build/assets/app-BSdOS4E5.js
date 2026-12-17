@@ -1,0 +1,1 @@
+document.addEventListener(`click`,e=>{let t=e.target.closest(`[data-dialog]`);if(t){document.getElementById(t.dataset.dialog)?.showModal();return}let n=e.target.closest(`[data-dismiss]`);n&&n.closest(`[data-dismissible]`)?.remove()}),document.addEventListener(`submit`,e=>{let t=e.submitter;t?.dataset.loading&&setTimeout(()=>{t.disabled=!0,t.textContent=t.dataset.loading})});

@@ -16,7 +16,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | ID | Task | Pemilik | Bergantung | Target | Status | PR |
 |---|---|---|---|---|---|---|
 | T-01 | Skeleton Laravel 13 + Docker + README | A | — | 18 Des | Review | [#1](https://github.com/DanarArrsyd/sikal/pull/1) |
-| T-02 | Layout, token desain, komponen Blade dasar | A | T-01 | 19 Des | Belum | |
+| T-02 | Layout, token desain, komponen Blade dasar | A | T-01 | 19 Des | Review | [#2](https://github.com/DanarArrsyd/sikal/pull/2) |
 | T-03 | Login / logout + seeder admin | A | T-01 | 19 Des | Belum | |
 | T-04 | Migration, model `AlatUkur`, logika status, factory | A | T-01 | 20 Des | Belum | |
 | T-05 | Seeder 12 alat fiktif | D | T-04 | 21 Des | Belum | |

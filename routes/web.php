@@ -1,7 +1,27 @@
 <?php
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\MessageBag;
+use Illuminate\Support\ViewErrorBag;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Katalog komponen UI (T-02). Hanya didaftarkan di APP_ENV=local, jadi tidak ada di demo produksi maupun test.
+if (app()->isLocal()) {
+    Route::match(['get', 'post', 'patch', 'delete'], '/contoh-komponen', function (Request $request) {
+        if (! $request->isMethod('get')) {
+            return redirect('/contoh-komponen')->with('success', 'Aksi contoh terkirim. Tidak ada data yang diubah.');
+        }
+
+        session()->now('error', 'Data gagal disimpan. Coba lagi.');
+        View::share('errors', (new ViewErrorBag)->put('default', new MessageBag([
+            'kode_salah' => 'Kode AU-004 sudah dipakai alat lain.',
+        ])));
+
+        return view('contoh-komponen');
+    });
+}
