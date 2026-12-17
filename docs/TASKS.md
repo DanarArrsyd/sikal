@@ -1,0 +1,104 @@
+# TASKS — SIKAL
+
+Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status dan PR setiap ada perubahan.
+
+**Status:** `Belum` · `Dikerjakan` · `Review` · `Selesai` · `Tertahan`
+
+| Anggota | Peran |
+|---|---|
+| A | Danar: setup, auth, model & logika status, reviewer utama |
+| B | _(isi nama)_: CRUD + validasi + tandai dikalibrasi |
+| C | _(isi nama)_: cari/filter, dashboard, laporan |
+| D | _(isi nama)_: seeder, test, dokumen, video |
+
+## Ringkasan
+
+| ID | Task | Pemilik | Bergantung | Target | Status | PR |
+|---|---|---|---|---|---|---|
+| T-01 | Skeleton Laravel 13 + Docker + README | A | — | 18 Des | Belum | |
+| T-02 | Layout, token desain, komponen Blade dasar | A | T-01 | 19 Des | Belum | |
+| T-03 | Login / logout + seeder admin | A | T-01 | 19 Des | Belum | |
+| T-04 | Migration, model `AlatUkur`, logika status, factory | A | T-01 | 20 Des | Belum | |
+| T-05 | Seeder 12 alat fiktif | D | T-04 | 21 Des | Belum | |
+| T-06 | Test logika status | D | T-04 | 21 Des | Belum | |
+| T-07 | CRUD alat + `AlatUkurRequest` | B | T-02, T-04 | 23 Des | Belum | |
+| T-08 | Dialog konfirmasi hapus + tandai dikalibrasi | B | T-07 | 24 Des | Belum | |
+| T-09 | Cari, filter, paginasi di daftar alat | C | T-02, T-04 | 23 Des | Belum | |
+| T-10 | Dashboard | C | T-09 | 24 Des | Belum | |
+| T-11 | Laporan cetak | C | T-09 | 26 Des | Belum | |
+| T-12 | Feature test auth, CRUD, validasi, filter, laporan | D | T-03, T-07, T-09 | 27 Des | Belum | |
+| T-13 | Polish UI + keadaan kosong/error di semua halaman | A, B, C | T-07–T-11 | 28 Des | Belum | |
+| T-14 | Uji manual + tabel pengujian | D | T-13 | 29 Des | Belum | |
+| T-15 | Laporan PDF 3–5 hlm | D (+ semua) | T-14 | 31 Des | Belum | |
+| T-16 | Slide 5–7 | D (+ semua) | T-14 | 31 Des | Belum | |
+| T-17 | Video demo 3–5 menit | D | T-14 | 1 Jan | Belum | |
+| T-18 | Gladi resik 2x + cek laptop demo | Semua | T-15–T-17 | 3 Jan | Belum | |
+
+## Detail dan acceptance criteria
+
+### T-01 — Skeleton Laravel 13 + Docker + README
+- `composer create-project laravel/laravel` versi 13, `Dockerfile` dan `docker-compose.yml` sesuai `ARCHITECTURE.md` bagian 7.
+- `APP_TIMEZONE=Asia/Jakarta`, `APP_LOCALE=id`, `.env.example` siap pakai untuk Docker.
+- `public/build` dihapus dari `.gitignore`.
+- **Selesai bila:** anggota lain bisa clone → `docker compose up -d --build` → buka `localhost:8000` tanpa langkah tambahan selain di README.
+
+### T-02 — Layout, token desain, komponen
+- `resources/css/app.css` berisi token `DESIGN.md` bagian 2 lewat `@theme` Tailwind v4. Inter via `@fontsource/inter`.
+- Komponen: `button`, `status-badge`, `flash`, `field`, `confirm-dialog`, `empty-state`.
+- `layouts/app.blade.php` dengan bar atas (Dashboard, Alat Ukur, Laporan, nama user, Keluar).
+- **Selesai bila:** halaman contoh menampilkan semua varian komponen sesuai DESIGN.md, menu aktif bergaris bawah.
+
+### T-03 — Login / logout
+- `AuthController` sesuai ADR-002. Throttle 5x/menit.
+- `DatabaseSeeder` membuat admin `admin@sikal.test`.
+- **Selesai bila:** skenario PRD 1–3 berjalan manual.
+
+### T-04 — Model `AlatUkur`
+- Migration sesuai PRD 7.2 (termasuk `jatuh_tempo` + index).
+- Model sesuai `ARCHITECTURE.md` bagian 3: konstanta, casts, hook `saving`, accessor `status`/`sisa_hari`, scope `cari`/`status`/`tipe`/`perluTindakan`, method `tandaiDikalibrasi()`.
+- Factory dengan state `overdue()`, `segera()`, `aman()`.
+- **Selesai bila:** `tinker` bisa membuat alat dan status sesuai PRD bagian 5.
+
+### T-05 — Seeder alat
+- 12 alat fiktif: 4 Overdue, 3 Segera, 5 Aman. Tanggal relatif ke `today()`.
+- Variasi tipe dan lokasi (Line A, Line B, Line C, QC Room, Tool Room).
+- **Selesai bila:** `migrate:fresh --seed` menghasilkan komposisi status di atas di hari apa pun.
+
+### T-06 — Test status
+- `AlatUkurStatusTest` sesuai `TESTING.md` bagian 3.
+
+### T-07 — CRUD
+- `Route::resource('alat', ...)`, view `index`, `create`, `edit`, `show`, `_form`.
+- `AlatUkurRequest`: aturan PRD 7.2, pesan Indonesia, unik mengabaikan id sendiri saat ubah.
+- Flash sukses setelah simpan/ubah/hapus.
+- **Selesai bila:** skenario PRD 4–7 berjalan, error tampil per field, old input tetap terisi.
+
+### T-08 — Konfirmasi + tandai dikalibrasi
+- `confirm-dialog` untuk hapus dan tandai dikalibrasi (teks sesuai DESIGN.md 6.6).
+- Route `PATCH /alat/{alat}/kalibrasi`.
+- **Selesai bila:** skenario PRD 10 berjalan; Esc menutup dialog; fokus awal di Batal.
+
+### T-09 — Cari, filter, paginasi
+- Query `q`, `status`, `tipe`; urut `jatuh_tempo` naik; 10 per halaman; `withQueryString()`.
+- Keadaan kosong dan filter kosong sesuai DESIGN.md 6.3.
+- **Selesai bila:** skenario PRD 8, 9, 11 berjalan; filter tetap terisi setelah reload.
+
+### T-10 — Dashboard
+- Tiga ubin hitungan per status (link ke filter) + tabel "Perlu tindakan".
+- **Selesai bila:** angka sama dengan hasil filter di daftar alat.
+
+### T-11 — Laporan
+- Halaman `/laporan` + `@media print` sesuai DESIGN.md 6.7.
+- **Selesai bila:** skenario PRD 12 berjalan; Print Preview A4 rapi.
+
+### T-12 — Feature test
+- Semua baris di `TESTING.md` bagian 2 dan 4.
+
+### T-13 — Polish UI
+- Checklist `DESIGN.md` bagian 11.
+
+### T-14 — Uji manual
+- Tabel pengujian lengkap di `TESTING.md` bagian 6, dengan screenshot.
+
+### T-15 s.d. T-18
+- Mengikuti `DEMO.md`.

@@ -1,0 +1,298 @@
+# DESIGN — SIKAL
+
+Panduan visual dan UI untuk SIKAL. Dibaca bersama `PRD.md`. Semua halaman Blade wajib mengikuti dokumen ini. Kalau ada keputusan desain yang tidak tercakup, tambahkan di sini dulu, baru implementasikan.
+
+---
+
+## 1. Arah desain
+
+**Karakter:** alat kerja QC di pabrik. Tenang, rapi, cepat dibaca. Bukan produk SaaS dan bukan landing page.
+
+**Tugas utama layar:** menjawab satu pertanyaan, *"alat mana yang harus dikalibrasi sekarang?"*. Semua hierarki visual melayani pertanyaan itu.
+
+**Prinsip:**
+
+1. Kejelasan di atas dekorasi. Tidak ada elemen yang ada hanya supaya "kelihatan didesain".
+2. Status adalah satu-satunya warna yang "berbicara". Selain status dan aksi utama, antarmuka netral.
+3. Angka dan tanggal harus mudah dipindai: rata kanan dan memakai angka tabular.
+4. Setiap layar punya keadaan kosong, keadaan error, dan keadaan sukses yang menyebut penyebab dan langkah berikutnya.
+
+**Design Read (antislop):**
+
+> Reading this as: internal admin web app for QC staff, in a restrained industrial-corporate style, dial ENERGY 1 / RHYTHM 1 / MOTION 1.
+
+Dial: ENERGY 1 / RHYTHM 1 / MOTION 1
+
+- **ENERGY 1:** tenang, netral, satu aksen biru untuk aksi utama. Energi visual datang dari warna status, bukan dekorasi.
+- **RHYTHM 1:** pola halaman seragam dengan sengaja (judul → filter/aksi → tabel atau form). Untuk alat kerja, prediktabilitas adalah fitur.
+- **MOTION 1:** hanya perubahan state hover/focus.
+
+**Mode antislop:** Mode 1 (During). Aturan diterapkan sejak awal, dan Delivery Gate dijalankan sebelum PR yang menyentuh UI. Agent tidak perlu menanyakan mode lagi.
+
+**Aksen yang disengaja:** badge status. Itu satu-satunya tempat warna berbicara.
+
+**Tema:** terang saja. Alasannya, aplikasi ini dipakai di ruang QC dan dicetak ke kertas. Mode gelap tidak dibuat.
+
+**Gerak:** hanya transisi warna saat hover dan focus (150 ms). Tidak ada animasi masuk, loop, atau skeleton palsu.
+
+## 2. Warna
+
+Palet turunan tema Industrial Blue SINNIC: satu biru untuk aksi, netral untuk struktur, tiga warna untuk status.
+
+### 2.1 Token
+
+| Token | Hex | Dipakai untuk |
+|---|---|---|
+| `--ink` | `#142033` | Teks utama, judul |
+| `--muted` | `#5B6677` | Teks sekunder, label, keterangan |
+| `--line` | `#D9DEE5` | Border tabel, input, pemisah |
+| `--canvas` | `#F4F6F8` | Latar halaman |
+| `--surface` | `#FFFFFF` | Panel, tabel, form |
+| `--primary` | `#1F4E79` | Tombol utama, link, focus ring, menu aktif |
+| `--primary-hover` | `#183E61` | Hover tombol utama |
+| `--danger` | `#B42318` | Tombol hapus (hanya di dialog konfirmasi) |
+
+### 2.2 Status
+
+| Status | Teks | Latar | Border |
+|---|---|---|---|
+| Overdue | `#B42318` | `#FEF3F2` | `#FECDCA` |
+| Segera | `#B54708` | `#FFFAEB` | `#FEDF89` |
+| Aman | `#067647` | `#ECFDF3` | `#ABEFC6` |
+
+Semua pasangan teks/latar di atas lolos kontras WCAG AA (≥ 4.5:1). Wajib dicek ulang dengan alat kontras sebelum code freeze.
+
+### 2.3 Aturan pakai
+
+- Biru `--primary` hanya untuk aksi utama dan navigasi aktif. Satu tombol biru per layar.
+- Warna status hanya muncul di badge status, ubin ringkasan dashboard, dan teks "Lewat N hari".
+- Tidak ada gradien, glow, glassmorphism, atau latar bermotif.
+
+## 3. Tipografi
+
+**Font:** Inter, di-host lokal lewat `@fontsource/inter`, bukan dari CDN, supaya demo tetap jalan tanpa internet.
+
+Alasan: konsisten dengan sistem internal yang sudah dibuat sebelumnya (SINNIC), angka tabularnya rapi untuk kolom tanggal dan kode, dan mudah dibaca di ukuran kecil.
+
+| Peran | Ukuran / tinggi baris | Berat |
+|---|---|---|
+| Judul halaman (h1) | 24 / 32 px | 600 |
+| Judul bagian (h2) | 18 / 28 px | 600 |
+| Teks isi, sel tabel | 14 / 20 px | 400 |
+| Label form, header tabel | 13 / 20 px | 500 |
+| Teks bantu, keterangan | 13 / 18 px | 400, `--muted` |
+| Angka besar ubin dashboard | 28 / 36 px | 600 |
+
+- Kolom kode, tanggal, dan sisa hari memakai `font-variant-numeric: tabular-nums`.
+- Header tabel tidak memakai huruf kapital semua dan tidak memakai letter-spacing lebar.
+- Tidak ada font monospace sebagai gaya.
+
+## 4. Bentuk dan ruang
+
+| Elemen | Nilai |
+|---|---|
+| Radius input dan tombol | 6 px |
+| Radius panel dan tabel | 8 px |
+| Radius badge status | 4 px (bukan pil) |
+| Border | 1 px `--line` |
+| Bayangan | Tidak ada, kecuali dialog konfirmasi (`0 8px 24px rgb(20 32 51 / .16)`) |
+
+**Skala jarak (px):** 4, 8, 12, 16, 24, 32, 48.
+
+- Antar field form: 16.
+- Antar kelompok field: 32.
+- Antar bagian halaman: 32.
+- Padding sel tabel: 12 vertikal, 16 horizontal.
+
+**Lebar konten:** maksimal 1200 px, rata tengah, padding samping 24 px.
+
+## 5. Kerangka halaman
+
+Hanya tiga menu, jadi navigasi memakai bar atas, bukan sidebar.
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│ SIKAL   Dashboard   Alat Ukur   Laporan        Admin QC  Keluar │
+├──────────────────────────────────────────────────────────────┤
+│ [pesan sukses / error]                                         │
+│ Judul halaman                                 [Aksi utama]     │
+│ Keterangan singkat                                             │
+│                                                                │
+│ Isi halaman                                                    │
+└──────────────────────────────────────────────────────────────┘
+```
+
+- Nama aplikasi "SIKAL" berupa teks, berat 600. Tidak ada logo ikon.
+- Menu aktif: teks `--primary` + garis bawah 2 px. Ini menandai state nyata, bukan dekorasi.
+- "Keluar" adalah tombol form `POST /logout`, tampil seperti link.
+
+## 6. Halaman
+
+### 6.1 Login
+
+- Kolom tunggal selebar 360 px, di tengah layar, di atas `--canvas`.
+- Isi: "SIKAL", satu kalimat "Kontrol kalibrasi alat ukur", field email, field password, tombol "Masuk".
+- Placeholder jujur: `email@contoh.com`. Jangan mengisi kredensial di placeholder.
+- Login gagal: pesan di atas form, "Email atau password salah." Isi field email tetap ada.
+- Terlalu banyak percobaan: "Terlalu banyak percobaan. Coba lagi dalam N detik."
+
+### 6.2 Dashboard
+
+Tujuan: admin langsung melihat alat yang perlu tindakan.
+
+```
+Dashboard
+12 alat terdaftar · per 17 Des 2026
+
+┌ Overdue ───┐ ┌ Segera ────┐ ┌ Aman ──────┐
+│ 4          │ │ 3          │ │ 5          │
+│ Lihat →    │ │ Lihat →    │ │ Lihat →    │
+└────────────┘ └────────────┘ └────────────┘
+
+Perlu tindakan (7)
+Kode | Nama alat | Lokasi | Jatuh tempo | Sisa hari | Status | [Tandai sudah dikalibrasi]
+```
+
+- Tiga ubin adalah link ke `/alat?status=...`. Ubin memakai latar dan border warna status. Angka harus nyata dari database.
+- Tidak ada grafik. Satu tabel sudah menjawab pertanyaan utama.
+- Tabel "Perlu tindakan" berisi Overdue dan Segera, diurutkan dari jatuh tempo terdekat (Overdue paling atas).
+- Keadaan kosong: "Semua alat masih dalam masa kalibrasi. Jatuh tempo terdekat: AU-007, 12 Feb 2027."
+
+### 6.3 Daftar alat
+
+```
+Alat Ukur                                       [Tambah alat]
+[Cari kode atau nama ....] [Status ▾] [Tipe ▾] [Terapkan] Reset
+Menampilkan 1–10 dari 12 alat
+
+Kode   | Nama alat               | Lokasi  | Jatuh tempo | Sisa hari    | Status  |
+AU-004 | Mikrometer              | Line B  | 02 Des 2026 | Lewat 15 hari| Overdue | Lihat · Ubah
+       | Mikrometer · 0–25 mm    |         |             |              |         |
+```
+
+- Kolom dipilih dari keputusan admin: kapan jatuh tempo dan seberapa mendesak.
+- Baris kedua di kolom nama (tipe · rentang ukur) berwarna `--muted`.
+- Sisa hari rata kanan. Nilai negatif ditulis "Lewat N hari" dengan warna Overdue.
+- Aksi berupa link teks "Lihat" dan "Ubah". Hapus hanya ada di halaman detail supaya tidak salah klik di tabel.
+- Filter yang aktif tetap terisi setelah halaman dimuat ulang. Paginasi membawa parameter filter.
+- Hasil filter kosong: "Tidak ada alat dengan kata kunci 'xyz'." + link "Reset filter".
+- Data kosong total: "Belum ada alat ukur. Tambahkan alat pertama untuk mulai memantau kalibrasi." + tombol "Tambah alat".
+
+### 6.4 Form tambah / ubah
+
+Satu kolom, maksimal 640 px, dikelompokkan:
+
+| Kelompok | Field |
+|---|---|
+| Identitas alat | Kode, Nama, Tipe, Merek (opsional), Rentang ukur |
+| Penempatan | Lokasi |
+| Kalibrasi | Tanggal kalibrasi terakhir, Interval (bulan), Keterangan (opsional) |
+
+- Label di atas field. Field wajib ditandai teks "(wajib)" di label, bukan hanya tanda bintang.
+- Teks bantu di bawah field bila perlu, misalnya "Format: AU-001", "1–60 bulan".
+- Error ditampilkan di bawah field yang salah, warna `--danger`, dan border field berubah merah. Di atas form ada ringkasan "Periksa 2 isian yang belum benar."
+- Tombol: "Simpan alat" (utama) dan "Batal" (link kembali).
+- Input tanggal memakai `<input type="date" max="{hari ini}">`.
+
+### 6.5 Detail alat
+
+- Blok atas: kode + nama sebagai judul, badge status, lalu kalimat "Jatuh tempo 02 Des 2026 (lewat 15 hari)".
+- Daftar data dua kolom (label kiri `--muted`, nilai kanan).
+- Aksi: "Tandai sudah dikalibrasi" (tombol utama), "Ubah" (tombol sekunder), "Hapus" (link merah, dipisah di bagian paling bawah).
+
+### 6.6 Dialog konfirmasi
+
+Memakai elemen `<dialog>` HTML, tanpa library.
+
+- Hapus: "Hapus AU-004 Mikrometer 0–25 mm? Data tidak bisa dikembalikan." Tombol: "Hapus" (`--danger`) dan "Batal".
+- Tandai dikalibrasi: "Tandai AU-004 sudah dikalibrasi hari ini, 17 Des 2026? Jatuh tempo berikutnya: 17 Jun 2027." Tombol: "Tandai" dan "Batal".
+- Fokus awal pada tombol "Batal". Esc menutup dialog.
+
+### 6.7 Laporan
+
+- Tampilan layar dan cetak memakai halaman yang sama. Tombol "Cetak" memanggil `window.print()`.
+- Kepala laporan: "Daftar Alat Ukur yang Harus Dikalibrasi", tanggal cetak, ringkasan "4 overdue, 3 segera".
+- Tabel: No, Kode, Nama alat, Tipe, Lokasi, Kalibrasi terakhir, Jatuh tempo, Status.
+- Kaki laporan: kolom tanda tangan "Dibuat oleh" dan "Diperiksa oleh".
+- `@media print`: sembunyikan navigasi dan tombol, latar putih, badge jadi teks tebal dengan border (warna latar sering tidak tercetak), ukuran A4 portrait.
+
+## 7. Komponen
+
+### 7.1 Tombol
+
+| Varian | Tampilan | Contoh |
+|---|---|---|
+| Utama | Latar `--primary`, teks putih | Simpan alat, Masuk, Tandai sudah dikalibrasi |
+| Sekunder | Latar putih, border `--line`, teks `--ink` | Ubah, Terapkan |
+| Bahaya | Latar `--danger`, teks putih | Hapus (hanya di dialog) |
+| Link | Teks `--primary`, tanpa latar | Batal, Reset filter, Lihat |
+
+- Tinggi 36 px, padding horizontal 16 px.
+- Label berupa kata kerja yang spesifik. Hindari "Submit" atau "OK".
+- Tidak ada ikon panah dekoratif.
+- Tombol yang sedang mengirim form dinonaktifkan dan labelnya berubah ("Menyimpan...") supaya tidak terkirim dua kali.
+
+### 7.2 Badge status
+
+- Teks status selalu tertulis ("Overdue", "Segera", "Aman"). Warna tidak pernah jadi satu-satunya pembeda.
+- Padding 2 × 8 px, radius 4 px, ukuran 12 px berat 500.
+- Tanpa titik, tanpa glow, tanpa animasi.
+
+### 7.3 Pesan flash
+
+- Muncul di atas judul halaman, `role="status"`.
+- Sukses: latar `#ECFDF3`, contoh "Alat AU-013 berhasil ditambahkan."
+- Error umum: latar `#FEF3F2`, contoh "Data gagal disimpan. Coba lagi."
+- Bisa ditutup dengan tombol "Tutup". Tidak hilang otomatis.
+
+### 7.4 Tabel
+
+- Header latar `--canvas`, teks 13 px berat 500.
+- Baris dipisah garis `--line`. Tanpa zebra.
+- Hover baris: latar `#F8FAFC`.
+- Layar sempit: tabel dibungkus `overflow-x: auto`, kolom kode tetap terlihat.
+
+### 7.5 Ikon
+
+Tidak ada ikon di versi ini. Semua aksi memakai label teks. Kalau nanti dibutuhkan, pilih satu set dan catat alasannya di dokumen ini.
+
+## 8. Teks antarmuka
+
+- Bahasa Indonesia baku tapi singkat. Istilah teknis yang sudah umum di pabrik tetap dipakai: *overdue*, *dial gauge*, *pin gauge*.
+- Format tanggal: `17 Des 2026`. Di form memakai input `date` bawaan browser.
+- Satu istilah untuk satu hal: "alat" (bukan bergantian dengan "barang" atau "item"), "jatuh tempo", "kalibrasi terakhir".
+- Tidak ada emoji.
+- Data contoh fiktif tapi masuk akal: `AU-001 Jangka Sorong Digital 0–150 mm, Line A`. Tidak memakai nama orang atau perusahaan asli.
+
+## 9. Aksesibilitas
+
+- Kontras teks ≥ 4.5:1, komponen UI ≥ 3:1.
+- Focus ring terlihat di semua elemen interaktif: outline 2 px `--primary`, offset 2 px.
+- Semua aksi bisa dijalankan dengan keyboard, termasuk dialog konfirmasi.
+- Setiap input punya `<label for>`. Error dihubungkan dengan `aria-describedby`.
+- Tabel memakai `<th scope="col">`.
+- Bahasa halaman `lang="id"`.
+- Hormati `prefers-reduced-motion`: matikan semua transisi.
+
+## 10. Yang dilarang
+
+- Gradien, glow, glassmorphism, latar grid atau titik.
+- Badge berbentuk pil dengan titik atau tulisan kapital.
+- Ubin statistik dengan angka atau persentase karangan, termasuk delta "+12%".
+- Grafik yang tidak menjawab pertanyaan spesifik.
+- Menu titik tiga di setiap baris.
+- Sidebar untuk tiga menu.
+- Emoji dan ikon "AI" (sparkle, petir, robot).
+- Animasi masuk, loop, atau skeleton.
+- Data contoh bergaya "John Doe" atau "Lorem ipsum".
+
+## 11. Checklist sebelum code freeze (29 Des)
+
+- [ ] Semua halaman memakai token warna di bagian 2. Tidak ada hex lain di Blade.
+- [ ] Satu tombol utama per layar.
+- [ ] Status selalu punya teks, bukan hanya warna.
+- [ ] Keadaan kosong, filter kosong, dan error validasi sudah dicek di setiap halaman.
+- [ ] Laporan tercetak rapi di A4 (cek lewat Print Preview).
+- [ ] Seluruh alur demo bisa dijalankan hanya dengan keyboard.
+- [ ] Kontras diperiksa dengan alat kontras.
+- [ ] Tampilan dicek di lebar 1280 px (laptop demo) dan 768 px.

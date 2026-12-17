@@ -1,0 +1,118 @@
+# TESTING — SIKAL
+
+Dua lapis pengujian:
+
+1. **Feature test otomatis** (PHPUnit), dijalankan setiap sebelum PR dan sebelum demo.
+2. **Uji manual** mengikuti skenario PRD bagian 9. Hasilnya masuk tabel pengujian di laporan.
+
+## 1. Menjalankan test
+
+```bash
+docker compose exec app php artisan test
+docker compose exec app php artisan test --filter=AlatUkurStatusTest
+```
+
+Database test: SQLite in-memory (ADR-007). Tidak menyentuh data MariaDB lokal.
+
+## 2. Pemetaan skenario ke test
+
+| No PRD | Skenario | File test | Nama method |
+|---|---|---|---|
+| 1 | Login benar | `AuthTest` | `test_admin_bisa_login` |
+| 2 | Login salah | `AuthTest` | `test_login_gagal_dengan_password_salah` |
+| 3 | Akses tanpa login | `AuthTest` | `test_tamu_diarahkan_ke_login` |
+| — | Logout | `AuthTest` | `test_admin_bisa_logout` |
+| 4 | Tambah data valid | `AlatUkurCrudTest` | `test_tambah_alat_valid` |
+| 5 | Tambah data tidak valid | `AlatUkurValidasiTest` | satu method per aturan (lihat 4) |
+| 6 | Ubah data | `AlatUkurCrudTest` | `test_ubah_alat_menghitung_ulang_jatuh_tempo` |
+| 7 | Hapus data | `AlatUkurCrudTest` | `test_hapus_alat` |
+| 8 | Cari nama | `AlatUkurFilterTest` | `test_cari_berdasarkan_nama_atau_kode` |
+| 9 | Filter status | `AlatUkurFilterTest` | `test_filter_status_overdue` |
+| 10 | Tandai dikalibrasi | `AlatUkurCrudTest` | `test_tandai_dikalibrasi_mengubah_status_ke_aman` |
+| 11 | Pencarian kosong | `AlatUkurFilterTest` | `test_pencarian_tanpa_hasil_menampilkan_pesan` |
+| 12 | Laporan | `LaporanTest` | `test_laporan_hanya_overdue_dan_segera_urut_jatuh_tempo` |
+| — | Logika status | `AlatUkurStatusTest` | lihat bagian 3 |
+
+## 3. Test logika status (wajib, unit paling penting)
+
+Bekukan waktu, lalu uji batas-batasnya:
+
+```php
+$this->travelTo(Carbon::parse('2026-12-17'));
+```
+
+| Kasus | jatuh_tempo | Status diharapkan |
+|---|---|---|
+| Kemarin | 2026-12-16 | Overdue |
+| Hari ini | 2026-12-17 | Segera |
+| +30 hari | 2027-01-16 | Segera |
+| +31 hari | 2027-01-17 | Aman |
+| Akhir bulan | tgl 2026-01-31, interval 1 | jatuh_tempo 2026-02-28 (`addMonthsNoOverflow`) |
+
+Setiap kasus diuji dua kali: lewat accessor `status` dan lewat scope `status()`. Keduanya harus sepakat.
+
+## 4. Test validasi
+
+Satu method per aturan supaya pesan gagalnya jelas:
+
+| Input | Harus gagal karena |
+|---|---|
+| `kode` kosong | wajib |
+| `kode` sudah ada | unik |
+| `kode` = `AU1` | format `AU-000` |
+| `interval_bulan` = 0 atau 61 | rentang 1–60 |
+| `tgl_kalibrasi_terakhir` = besok | tidak boleh di masa depan |
+| `tipe` di luar daftar | harus salah satu `AlatUkur::TIPE` |
+| `jatuh_tempo` dikirim dari form | diabaikan, tetap dihitung model |
+| Ubah alat dengan kode miliknya sendiri | **lolos** (unik mengabaikan id sendiri) |
+
+## 5. Pola test
+
+```php
+class AlatUkurCrudTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private User $admin;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->admin = User::factory()->create();
+    }
+
+    public function test_tambah_alat_valid(): void
+    {
+        $data = AlatUkur::factory()->raw(['kode' => 'AU-099']);
+
+        $this->actingAs($this->admin)
+            ->post(route('alat.store'), $data)
+            ->assertRedirect(route('alat.index'))
+            ->assertSessionHas('success');
+
+        $this->assertDatabaseHas('alat_ukur', ['kode' => 'AU-099']);
+    }
+}
+```
+
+- Pakai factory, jangan menulis array data panjang di setiap test.
+- Satu perilaku per method. Nama method menjelaskan perilaku dalam bahasa Indonesia.
+- Assert isi halaman dengan `assertSee` / `assertDontSee` untuk teks yang dilihat user.
+
+## 6. Uji manual sebelum demo
+
+Dijalankan oleh anggota D pada 29 Des dan 3 Jan, di laptop demo, setelah `migrate:fresh --seed`.
+
+Template tabel (dipakai di laporan):
+
+| No | Skenario | Hasil diharapkan | Hasil aktual | Status | Perbaikan |
+|---|---|---|---|---|---|
+| 1 | Login benar | Masuk dashboard | | Lulus/Gagal | |
+
+Tambahan cek non-fungsional:
+
+- [ ] Seluruh alur demo bisa dijalankan dengan keyboard saja
+- [ ] Laporan rapi di Print Preview A4
+- [ ] Tampilan benar di lebar 1280 px
+- [ ] Tidak ada error di console browser
+- [ ] `docker compose up` dari kondisi mati sampai halaman login < 1 menit
