@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-17 by Claude Code (Opus 5.5)
+Updated: 2026-12-18 by Claude Code (Opus 5.5)
 
 ## Goal
-Fase 0: T-01, T-02, T-03 siap review. Berikutnya T-04 (model AlatUkur).
+Tugas A (Danar) T-01..T-04 siap review. Task berikutnya milik anggota lain (T-05/T-06 D, T-07 B, T-09 C).
 
 ## Done
 - T-01 di PR #1 (branch `feat/T-01-skeleton`): skeleton Laravel 13.48, Docker app/db/node, port db 127.0.0.1:3307
@@ -17,13 +17,18 @@ Fase 0: T-01, T-02, T-03 siap review. Berikutnya T-04 (model AlatUkur).
   - 2413e61 layouts/guest + auth/login, token --container-login
   - 1a38a61 seeder admin (updateOrCreate)
   - 0524a93 AuthTest (9 test)
+- T-04 di PR #4 (branch `feat/T-04-model`, ditumpuk di atas T-03):
+  - 31a8e6d migration alat_ukur
+  - f198fbc model AlatUkur (konstanta, hook saving, accessor, scope, tandaiDikalibrasi)
+  - 5d7b776 factory + state overdue/segera/aman
+  - f944838 AlatUkurModelTest (10 test)
 
 ## In progress
-- PR #1, #2, #3 menunggu review. Merge berurutan #1 → #2 → #3; base pindah otomatis.
+- PR #1–#4 menunggu review. Merge berurutan #1 → #2 → #3 → #4; base pindah otomatis.
 
 ## Next step
-1. Setelah review: merge #1, #2, #3 berurutan. Set T-01..T-03 = Selesai di TASKS.md.
-2. T-04 (migration + model AlatUkur + factory), ditumpuk di atas `feat/T-03-login` bila #3 belum merge.
+1. Setelah review: merge #1 → #4 berurutan. Set T-01..T-04 = Selesai di TASKS.md.
+2. Anggota lain mulai dari main setelah merge: T-05 seeder (pakai state factory), T-06 AlatUkurStatusTest, T-07 CRUD, T-09 filter.
 
 ## Decisions
 - Service `app` tanpa `env_file`: kalau ada, env `.env` mengalahkan phpunit.xml dan test menghapus data MariaDB.
@@ -33,6 +38,7 @@ Fase 0: T-01, T-02, T-03 siap review. Berikutnya T-04 (model AlatUkur).
 - Font subset latin saja (UI bahasa Indonesia).
 - Batas login via RateLimiter di AuthController (bukan middleware throttle) agar pesan tampil di form.
 - `/` = dashboard placeholder; T-10 hanya mengisi DashboardController + view.
+- AlatUkur: accessor gaya getStatusAttribute (method status() bentrok dengan scopeStatus); scope pakai whereDate (SQLite simpan date sebagai Y-m-d 00:00:00).
 
 ## Open issues / risks
 - Skenario PRD 3 baru diuji ke `/`; T-12 tambahkan kasus `/alat` setelah T-07.
