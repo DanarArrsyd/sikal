@@ -75,7 +75,7 @@ Di Blade pakai kelas token: `text-ink`, `bg-canvas`, `border-line`, `bg-primary`
 
 ## Dilarang
 
-Gradien, glow, blur/glassmorphism, bayangan selain dialog, radius pil, badge berisi titik, ikon dekoratif, sidebar, grafik, ubin dengan angka karangan, animasi masuk atau loop, data "John Doe". Daftar lengkap ada di DESIGN.md bagian 10.
+Gradien, glow, blur/glassmorphism, bayangan selain dialog, radius pil, badge berisi titik, ikon dekoratif, grafik, ubin dengan angka karangan, animasi masuk atau loop, data "John Doe". Daftar lengkap ada di DESIGN.md bagian 10.
 
 ## Cek sebelum selesai
 

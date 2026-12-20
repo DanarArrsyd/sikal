@@ -92,10 +92,10 @@ Kolom **Sisa hari** = selisih jatuh tempo dengan hari ini. Nilai negatif ditampi
 | ID | Fitur | Alasan |
 |---|---|---|
 | F-12 | Tombol **Tandai sudah dikalibrasi** | Menunjukkan logika status berubah secara langsung saat demo |
+| F-13 | Label QR per alat siap cetak, dan halaman status hasil scan tanpa login | Status alat bisa dicek langsung di samping alatnya. Ditambahkan 20 Des 2026 (ADR-008) |
 
 ### 6.3 Di luar lingkup (masuk rencana pengembangan)
 
-- QR code label per alat
 - Riwayat kalibrasi (tabel kedua)
 - Upload sertifikat kalibrasi
 - Multi-role dan manajemen user
@@ -154,8 +154,10 @@ Filter status cukup membandingkan `jatuh_tempo` dengan tanggal hari ini (scope `
 | Hapus | `/alat/{alat}` | DELETE | Konfirmasi dulu |
 | Tandai dikalibrasi | `/alat/{alat}/kalibrasi` | PATCH | Set tanggal ke hari ini |
 | Laporan | `/laporan` | GET | Tampilan siap cetak |
+| Label QR | `/label` | GET | Query: `alat[]`, kosong berarti semua alat. Tampilan siap cetak |
+| Hasil scan | `/cek/{kode}` | GET | Tanpa login, hanya baca |
 
-Semua route kecuali login berada di balik middleware `auth`. Route alat memakai `Route::resource`.
+Semua route kecuali login dan hasil scan (`/cek/{kode}`) berada di balik middleware `auth`. Route alat memakai `Route::resource`.
 
 ## 9. Pengujian
 
@@ -175,6 +177,8 @@ Pengujian manual dicatat di laporan. Skenario 1–8 juga dibuat sebagai feature 
 | 10 | Tandai dikalibrasi | Klik tombol pada alat Overdue | Status berubah ke Aman |
 | 11 | Pencarian kosong | Ketik "xyz" | Pesan "Tidak ada alat dengan kata kunci 'xyz'" + tombol reset |
 | 12 | Laporan | Buka laporan lalu cetak | Hanya Overdue + Segera, urut jatuh tempo terdekat |
+| 13 | Cetak label | Klik ikon QR pada alat lalu cetak | Label 70 × 37 mm berisi QR, kode, dan nama alat |
+| 14 | Scan label | Scan QR dengan HP di jaringan yang sama | Halaman status alat terbuka tanpa login, statusnya sama dengan di aplikasi |
 
 Kolom di laporan PDF: No, Skenario, Hasil diharapkan, Hasil aktual, Status (Lulus/Gagal), Perbaikan.
 
@@ -272,7 +276,7 @@ Hari ini Kamis, 17 Desember 2026. Ada libur Natal (25 Des) dan Tahun Baru (1 Jan
 | Fase | Tanggal | Hasil |
 |---|---|---|
 | 0. Persiapan | 17–19 Des | PRD dan DESIGN disepakati, repo + Docker jalan di semua laptop |
-| 1. Fitur inti | 20–26 Des | F-01 s.d. F-12 selesai di branch masing-masing |
+| 1. Fitur inti | 20–26 Des | F-01 s.d. F-13 selesai di branch masing-masing |
 | 2. Integrasi dan uji | 27–29 Des | Semua PR di-merge, bug diperbaiki, tabel uji terisi. **Code freeze 29 Des malam** |
 | 3. Dokumen | 30 Des–1 Jan | Laporan 3–5 halaman, slide 5–7, video demo 3–5 menit |
 | 4. Gladi | 2–3 Jan | 2x gladi resik dengan timer 7 menit, cek laptop demo, cek semua link dan file |
