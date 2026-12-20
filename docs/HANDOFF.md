@@ -2,7 +2,7 @@
 Updated: 2026-12-20 by Claude Code (Opus 5.5)
 
 ## Goal
-T-01..T-05 dan T-07..T-09 sudah di-merge ke main. Berikutnya T-06 (D), T-10 dan T-11 (C).
+T-01..T-05 dan T-07..T-09 sudah di-merge ke main. T-10 siap review. Berikutnya T-06 (D) dan T-11 (C).
 
 ## Done
 - T-01 di PR #1 (branch `feat/T-01-skeleton`): skeleton Laravel 13.48, Docker app/db/node, port db 127.0.0.1:3307
@@ -26,12 +26,13 @@ T-01..T-05 dan T-07..T-09 sudah di-merge ke main. Berikutnya T-06 (D), T-10 dan 
 - T-07 di PR #6 (branch `feat/T-07-crud`, ditumpuk di atas T-05): CRUD alat, AlatUkurRequest, dialog hapus, test CRUD + validasi. Milik B, dikerjakan A.
 - T-08 di PR #7 (branch `feat/T-08-tandai`, ditumpuk di atas T-07): komponen tandai-dikalibrasi, route alat.kalibrasi, AlatUkur::jatuhTempoBila(). Milik B, dikerjakan A.
 - T-09 di PR #8 (branch `feat/T-09-filter`, ditumpuk di atas T-08): filter q/status/tipe, komponen paginasi, AlatUkurFilterTest. Milik C, dikerjakan A.
+- T-10 di PR #9 (branch `feat/T-10-dashboard`, dari main): dashboard, komponen tabel-alat dan ubin-status, DashboardTest. Milik C, dikerjakan A.
 
 ## In progress
-- Tidak ada. PR #1–#8 di-squash ke main pada 20 Des 2026; mulai task baru dari main terbaru.
+- PR #9 menunggu review. PR #1–#8 di-squash ke main pada 20 Des 2026; mulai task baru dari main terbaru.
 
 ## Next step
-1. T-06 AlatUkurStatusTest, T-11 laporan, T-10 dashboard (pakai <x-tandai-dikalibrasi variant="secondary">).
+1. T-06 AlatUkurStatusTest, T-11 laporan cetak (scope perluTindakan).
 
 ## Decisions
 - Service `app` tanpa `env_file`: kalau ada, env `.env` mengalahkan phpunit.xml dan test menghapus data MariaDB.
@@ -45,6 +46,7 @@ T-01..T-05 dan T-07..T-09 sudah di-merge ke main. Berikutnya T-06 (D), T-10 dan 
 - Seeder: jangan pakai WithoutModelEvents, hook saving AlatUkur jadi mati dan jatuh_tempo kosong. db:seed ulang memulihkan AU-001..AU-012.
 
 ## Open issues / risks
+- Error "Failed opening required /index.php" setelah pindah branch: jalankan `docker compose restart app`.
 - Container jalan sebagai root; di Linux file di `storage/` bisa milik root. Di Mac aman.
 - Setiap ubah CSS/JS wajib `docker compose run --rm node npm run build` dan commit public/build.
 
