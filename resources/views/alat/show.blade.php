@@ -9,6 +9,7 @@
 @endsection
 
 @section('actions')
+    <x-button variant="secondary" :href="route('label', ['alat' => [$alat->id]])"><x-icon name="qr" />Label QR</x-button>
     <x-button variant="secondary" :href="route('alat.edit', $alat)"><x-icon name="pensil" />Ubah</x-button>
     <x-tandai-dikalibrasi :alat="$alat" />
 @endsection

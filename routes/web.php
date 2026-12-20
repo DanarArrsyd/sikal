@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\AlatUkurController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CekAlatController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LabelController;
 use App\Http\Controllers\LaporanController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -21,7 +23,11 @@ Route::middleware('auth')->group(function () {
     Route::resource('alat', AlatUkurController::class)->parameters(['alat' => 'alat']);
     Route::patch('/alat/{alat}/kalibrasi', [AlatUkurController::class, 'kalibrasi'])->name('alat.kalibrasi');
     Route::get('/laporan', LaporanController::class)->name('laporan');
+    Route::get('/label', LabelController::class)->name('label');
 });
+
+// Dibuka dari scan QR, jadi tanpa login (ADR-008).
+Route::get('/cek/{alat:kode}', CekAlatController::class)->middleware('throttle:60,1')->name('cek');
 
 // Katalog komponen UI (T-02). Hanya didaftarkan di APP_ENV=local, jadi tidak ada di demo produksi maupun test.
 if (app()->isLocal()) {

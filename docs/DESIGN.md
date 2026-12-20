@@ -252,7 +252,7 @@ Kolom 360 px seperti halaman login: kode, judul, penyebab dan langkah berikutnya
 ### 6.9 Label QR
 
 - Ukuran 70 × 37 mm, 24 label per lembar A4 (3 × 8), tanpa jarak antarlabel.
-- Isi: QR di kiri, lalu logo, kode (paling besar), nama, rentang ukur dan lokasi, dan "Pindai untuk status kalibrasi".
+- Isi: QR di kiri, lalu logo, kode (paling besar), nama, rentang ukur, lokasi, dan "Pindai untuk status".
 - Tanggal jatuh tempo tidak dicetak, karena basi setelah kalibrasi berikutnya.
 - Garis potong putus-putus hanya di layar.
 - Kalau `QR_URL` masih `localhost`, halaman menampilkan peringatan bahwa QR tidak bisa dibuka dari HP.

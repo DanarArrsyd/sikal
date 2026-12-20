@@ -36,9 +36,7 @@
                                 @endif
                                 <x-icon-button icon="mata" tip="Lihat" label="Lihat {{ $alat->kode }}" :href="route('alat.show', $alat)" />
                                 <x-icon-button icon="pensil" tip="Ubah" label="Ubah {{ $alat->kode }}" :href="route('alat.edit', $alat)" />
-                                @if (Route::has('label'))
-                                    <x-icon-button icon="qr" tip="Label QR" label="Cetak label QR {{ $alat->kode }}" :href="route('label', ['alat' => [$alat->id]])" />
-                                @endif
+                                <x-icon-button icon="qr" tip="Label QR" label="Cetak label QR {{ $alat->kode }}" :href="route('label', ['alat' => [$alat->id]])" />
                                 {{-- Diberi jarak supaya tidak salah klik. --}}
                                 <x-hapus-alat :alat="$alat" ikon class="ml-3" />
                             </div>
