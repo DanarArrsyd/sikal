@@ -19,7 +19,7 @@ class TampilanTest extends TestCase
         foreach (['dashboard', 'alat.index'] as $route) {
             $halaman = $this->get(route($route))->assertOk();
 
-            foreach (['Lihat AU-004', 'Ubah AU-004', 'Hapus AU-004'] as $nama) {
+            foreach (['Lihat AU-004', 'Ubah AU-004', 'Cetak label QR AU-004', 'Hapus AU-004'] as $nama) {
                 $halaman->assertSee('aria-label="'.$nama.'"', false);
             }
         }
