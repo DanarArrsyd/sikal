@@ -8,6 +8,11 @@ document.addEventListener('click', (event) => {
         return;
     }
 
+    if (event.target.closest('[data-print]')) {
+        window.print();
+        return;
+    }
+
     const closer = event.target.closest('[data-dismiss]');
     if (closer) {
         closer.closest('[data-dismissible]')?.remove();

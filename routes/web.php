@@ -3,6 +3,7 @@
 use App\Http\Controllers\AlatUkurController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LaporanController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
@@ -19,6 +20,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
     Route::resource('alat', AlatUkurController::class)->parameters(['alat' => 'alat']);
     Route::patch('/alat/{alat}/kalibrasi', [AlatUkurController::class, 'kalibrasi'])->name('alat.kalibrasi');
+    Route::get('/laporan', LaporanController::class)->name('laporan');
 });
 
 // Katalog komponen UI (T-02). Hanya didaftarkan di APP_ENV=local, jadi tidak ada di demo produksi maupun test.

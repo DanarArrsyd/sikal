@@ -77,3 +77,14 @@
         }
     }
 }
+
+@page {
+    size: A4 portrait;
+    margin: 15mm 12mm;
+}
+
+@media print {
+    body {
+        background: var(--color-surface);
+    }
+}

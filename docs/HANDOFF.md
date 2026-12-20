@@ -2,7 +2,7 @@
 Updated: 2026-12-20 by Claude Code (Opus 5.5)
 
 ## Goal
-T-01..T-05 dan T-07..T-09 sudah di-merge ke main. T-10 sudah di-merge. Berikutnya T-06 (D) dan T-11 (C).
+T-01..T-05 dan T-07..T-09 sudah di-merge ke main. T-10 sudah di-merge. T-11 sudah di-merge; semua fitur PRD F-01..F-12 ada di main. Berikutnya T-06 dan T-12 (D), lalu T-13.
 
 ## Done
 - T-01 di PR #1 (branch `feat/T-01-skeleton`): skeleton Laravel 13.48, Docker app/db/node, port db 127.0.0.1:3307
@@ -27,12 +27,13 @@ T-01..T-05 dan T-07..T-09 sudah di-merge ke main. T-10 sudah di-merge. Berikutny
 - T-08 di PR #7 (branch `feat/T-08-tandai`, ditumpuk di atas T-07): komponen tandai-dikalibrasi, route alat.kalibrasi, AlatUkur::jatuhTempoBila(). Milik B, dikerjakan A.
 - T-09 di PR #8 (branch `feat/T-09-filter`, ditumpuk di atas T-08): filter q/status/tipe, komponen paginasi, AlatUkurFilterTest. Milik C, dikerjakan A.
 - T-10 di PR #9 (branch `feat/T-10-dashboard`, dari main): dashboard, komponen tabel-alat dan ubin-status, DashboardTest. Milik C, dikerjakan A.
+- T-11 di PR #10 (branch `feat/T-11-laporan`, dari main): /laporan, gaya cetak A4, LaporanTest. Milik C, dikerjakan A.
 
 ## In progress
-- Tidak ada PR terbuka. PR #1–#9 di-squash ke main pada 20 Des 2026; mulai task baru dari main terbaru.
+- Tidak ada PR terbuka. PR #1–#10 di-squash ke main pada 20 Des 2026; mulai task baru dari main terbaru.
 
 ## Next step
-1. T-06 AlatUkurStatusTest, T-11 laporan cetak (scope perluTindakan).
+1. T-06 AlatUkurStatusTest, T-12 cek ulang cakupan TESTING.md, T-13 polish UI.
 
 ## Decisions
 - Service `app` tanpa `env_file`: kalau ada, env `.env` mengalahkan phpunit.xml dan test menghapus data MariaDB.
