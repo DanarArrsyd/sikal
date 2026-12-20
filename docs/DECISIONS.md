@@ -68,3 +68,10 @@ Format ADR baru: salin blok terakhir, naikkan nomornya, isi Konteks, Keputusan, 
 - **Konteks:** Danar meminta tampilan modern seperti shadcn/ui dan aksi berupa ikon. shadcn/ui adalah komponen React, sedangkan SIKAL memakai Blade (ADR-001).
 - **Keputusan:** Tetap Blade + Tailwind dengan token DESIGN. Ikon diambil dari Phosphor (lisensi MIT) dan disalin ke komponen `icon`, hanya yang dipakai. Navigasi pindah ke sidebar kiri yang bisa dikecilkan.
 - **Konsekuensi:** Tidak ada dependency front-end baru. Menambah ikon berarti menyalin path SVG ke satu file.
+
+## ADR-010 — Scan QR lewat foto dengan jsqr
+
+- **Status:** Diterima (20 Des 2026)
+- **Konteks:** Danar meminta tombol Scan QR di HP. Browser hanya mengizinkan kamera langsung di alamat HTTPS atau `localhost`, sedangkan HP membuka SIKAL lewat `http://<ip>:8000`.
+- **Keputusan:** Tombol scan memakai `<input type="file" capture>` yang membuka kamera bawaan HP. Foto dibaca di HP dengan package `jsqr` 1.4.0 (Apache-2.0, tanpa dependency), dimuat hanya saat dipakai. Yang dibuka hanya path `/cek/AU-000` di server ini; host di dalam QR diabaikan.
+- **Konsekuensi:** Tidak perlu HTTPS atau sertifikat di tiap HP, dengan satu langkah tambahan (memfoto). Foto tidak dikirim ke server. `jsqr` tidak diperbarui sejak 2021; diterima karena hanya membaca gambar di browser pengguna sendiri.
