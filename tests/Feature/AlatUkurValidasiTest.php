@@ -6,6 +6,7 @@ use App\Models\AlatUkur;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class AlatUkurValidasiTest extends TestCase
@@ -57,6 +58,61 @@ class AlatUkurValidasiTest extends TestCase
         }
     }
 
+    /** @return array<string, array{string, string}> */
+    public static function fieldWajib(): array
+    {
+        return [
+            'nama' => ['nama', 'Nama alat wajib diisi.'],
+            'tipe' => ['tipe', 'Pilih tipe alat.'],
+            'rentang ukur' => ['rentang_ukur', 'Rentang ukur wajib diisi.'],
+            'lokasi' => ['lokasi', 'Lokasi wajib diisi.'],
+            'tanggal kalibrasi' => ['tgl_kalibrasi_terakhir', 'Tanggal kalibrasi terakhir wajib diisi.'],
+            'interval' => ['interval_bulan', 'Interval kalibrasi wajib diisi.'],
+        ];
+    }
+
+    #[DataProvider('fieldWajib')]
+    public function test_field_wajib_tidak_boleh_kosong(string $field, string $pesan): void
+    {
+        $this->assertDitolak([$field => ''], $field, $pesan);
+    }
+
+    public function test_merek_dan_keterangan_boleh_kosong(): void
+    {
+        $this->post(route('alat.store'), $this->dataForm(['merek' => '', 'keterangan' => '']))->assertSessionHasNoErrors();
+
+        $this->assertNull(AlatUkur::sole()->merek);
+        $this->assertNull(AlatUkur::sole()->keterangan);
+    }
+
+    /** @return array<string, array{string, int}> */
+    public static function panjangMaksimal(): array
+    {
+        return [
+            'nama' => ['nama', 100],
+            'merek' => ['merek', 50],
+            'rentang ukur' => ['rentang_ukur', 50],
+            'lokasi' => ['lokasi', 50],
+            'keterangan' => ['keterangan', 500],
+        ];
+    }
+
+    #[DataProvider('panjangMaksimal')]
+    public function test_panjang_teks_dibatasi_sesuai_kolom(string $field, int $maks): void
+    {
+        $this->assertDitolak([$field => str_repeat('a', $maks + 1)], $field, "Maksimal {$maks} karakter.");
+
+        $this->post(route('alat.store'), $this->dataForm([$field => str_repeat('a', $maks)]))->assertSessionHasNoErrors();
+    }
+
+    public function test_tanggal_dan_interval_harus_berformat_benar(): void
+    {
+        $this->assertDitolak(['tgl_kalibrasi_terakhir' => '17/12/2026'], 'tgl_kalibrasi_terakhir', 'Format tanggal belum benar.');
+        $this->assertDitolak(['tgl_kalibrasi_terakhir' => '2026-02-30'], 'tgl_kalibrasi_terakhir', 'Format tanggal belum benar.');
+        $this->assertDitolak(['interval_bulan' => 'enam'], 'interval_bulan', 'Interval harus berupa angka bulat.');
+        $this->assertDitolak(['interval_bulan' => '1.5'], 'interval_bulan', 'Interval harus berupa angka bulat.');
+    }
+
     public function test_interval_harus_1_sampai_60_bulan(): void
     {
         foreach ([0, 61] as $interval) {
@@ -92,11 +148,6 @@ class AlatUkurValidasiTest extends TestCase
         $this->assertDitolak(['tipe' => 'Penggaris'], 'tipe', 'Pilih tipe dari daftar yang tersedia.');
     }
 
-    public function test_keterangan_maksimal_500_karakter(): void
-    {
-        $this->assertDitolak(['keterangan' => str_repeat('a', 501)], 'keterangan', 'Maksimal 500 karakter.');
-    }
-
     public function test_jatuh_tempo_dari_form_diabaikan(): void
     {
         $this->post(route('alat.store'), $this->dataForm(['jatuh_tempo' => '2030-01-01']))->assertSessionHasNoErrors();
@@ -120,6 +171,19 @@ class AlatUkurValidasiTest extends TestCase
             ->assertSessionHasErrors(['kode' => 'Kode AU-001 sudah dipakai alat lain.']);
 
         $this->assertSame('AU-013', $alat->fresh()->kode);
+    }
+
+    public function test_ubah_dengan_isian_salah_tidak_mengubah_data(): void
+    {
+        $alat = AlatUkur::factory()->create(['kode' => 'AU-013', 'lokasi' => 'Line A', 'interval_bulan' => 12]);
+
+        $this->from(route('alat.edit', $alat))
+            ->put(route('alat.update', $alat), $this->dataForm(['lokasi' => 'Line C', 'interval_bulan' => 0]))
+            ->assertRedirect(route('alat.edit', $alat))
+            ->assertSessionHasErrors('interval_bulan');
+
+        $this->assertSame('Line A', $alat->fresh()->lokasi);
+        $this->assertSame(12, $alat->fresh()->interval_bulan);
     }
 
     public function test_form_menampilkan_ringkasan_error_dan_isian_lama(): void

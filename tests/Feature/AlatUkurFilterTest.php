@@ -43,6 +43,16 @@ class AlatUkurFilterTest extends TestCase
             ->assertSee('<option value="Overdue" selected>', false);
     }
 
+    public function test_filter_tipe(): void
+    {
+        AlatUkur::factory()->create(['kode' => 'AU-001', 'tipe' => 'Mikrometer']);
+        AlatUkur::factory()->create(['kode' => 'AU-002', 'tipe' => 'Dial Gauge']);
+
+        $this->get(route('alat.index', ['tipe' => 'Dial Gauge']))
+            ->assertSeeText('AU-002')->assertDontSeeText('AU-001')
+            ->assertSee('<option value="Dial Gauge" selected>', false);
+    }
+
     public function test_filter_digabung_dengan_pencarian(): void
     {
         AlatUkur::factory()->overdue()->create(['kode' => 'AU-001', 'nama' => 'Mikrometer Luar', 'tipe' => 'Mikrometer']);
