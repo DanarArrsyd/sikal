@@ -8,6 +8,8 @@
             'secondary' => 'border border-line-strong bg-surface px-4 text-ink hover:bg-canvas',
             'danger' => 'bg-danger px-4 text-surface hover:bg-danger/90',
             'link' => 'px-0 text-primary underline-offset-4 hover:underline',
+            // Pembuka dialog hapus; tombol merah penuh hanya ada di dalam dialog (DESIGN.md 6.5).
+            'danger-link' => 'px-0 text-danger underline-offset-4 hover:underline',
             default => 'bg-primary px-4 text-surface hover:bg-primary-hover',
         },
     ];
