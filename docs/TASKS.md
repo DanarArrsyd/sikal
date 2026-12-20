@@ -35,7 +35,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-18 | Gladi resik 2x + cek laptop demo | Semua | T-15–T-17 | 3 Jan | Belum | |
 | T-19 | Tampilan baru: logo, sidebar, login, dashboard, ikon | A | T-13 | 22 Des | Selesai | [#15](https://github.com/DanarArrsyd/sikal/pull/15) |
 | T-20 | Label QR dan halaman hasil scan (F-13) | A | T-19 | 24 Des | Selesai | [#16](https://github.com/DanarArrsyd/sikal/pull/16) |
-| T-21 | Bar bawah dan Scan QR di layar kecil | A | T-20 | 24 Des | Review | [#17](https://github.com/DanarArrsyd/sikal/pull/17) |
+| T-21 | Bar bawah dan Scan QR di layar kecil | A | T-20 | 24 Des | Selesai | [#17](https://github.com/DanarArrsyd/sikal/pull/17) |
 
 ## Detail dan acceptance criteria
 

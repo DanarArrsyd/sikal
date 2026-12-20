@@ -12,10 +12,10 @@ Upgrade setelah semua fitur awal selesai: tampilan baru (T-19) dan label QR (T-2
 - PR #17 (`feat/T-21-scan-mobile`, dari main): bar bawah dan Scan QR lewat foto (ADR-010).
 
 ## In progress
-- PR #17 menunggu izin Danar untuk merge. PR #1 sampai #16 sudah di-squash ke main.
+- Tidak ada PR terbuka. PR #1 sampai #17 sudah di-squash ke main.
 
 ## Next step
-1. Danar: scan label lewat kamera HP sudah berhasil (20 Des). Sisa: coba tombol Scan QR di aplikasi dan cek Print Preview.
+1. Danar: cek Print Preview laporan dan label. Scan lewat kamera HP dan lewat tombol Scan QR sudah berhasil di HP (20 Des).
 2. T-14 (D): uji manual dan screenshot, termasuk skenario PRD 13 dan 14. Jalankan lagi checklist DESIGN bagian 11.
 3. T-13: masukan B dan C setelah mencoba aplikasi.
 
