@@ -11,13 +11,12 @@ Upgrade setelah semua fitur awal selesai: tampilan baru (T-19) dan label QR (T-2
 - PR #16 (`feat/T-20-label-qr`): /label, /cek/{kode}, QR_URL.
 
 ## In progress
-- PR #14, #15, #16 bertumpuk, menunggu izin Danar untuk merge, berurutan.
+- Tidak ada PR terbuka. PR #1 sampai #16 sudah di-squash ke main.
 
 ## Next step
-1. Merge #14, #15, #16. Cara squash bertumpuk tanpa force push: setelah tiap merge, di branch berikutnya `git merge -s ours origin/main`, push, ubah base PR ke main, lalu squash.
-2. Danar: scan label dengan HP sungguhan dan cek Print Preview.
-3. T-14 (D): uji manual dan screenshot, termasuk skenario PRD 13 dan 14. Jalankan lagi checklist DESIGN bagian 11.
-4. T-13: masukan B dan C setelah mencoba aplikasi.
+1. Danar: scan label dengan HP sungguhan dan cek Print Preview.
+2. T-14 (D): uji manual dan screenshot, termasuk skenario PRD 13 dan 14. Jalankan lagi checklist DESIGN bagian 11.
+3. T-13: masukan B dan C setelah mencoba aplikasi.
 
 ## Decisions
 - Semua keputusan teknis ada di docs/DECISIONS.md. Yang sering bikin salah:
