@@ -216,6 +216,7 @@ Memakai elemen `<dialog>` HTML, tanpa library.
 - Kepala laporan: "Daftar Alat Ukur yang Harus Dikalibrasi", tanggal cetak, ringkasan "4 overdue, 3 segera".
 - Tabel: No, Kode, Nama alat, Tipe, Lokasi, Kalibrasi terakhir, Jatuh tempo, Status.
 - Kaki laporan: kolom tanda tangan "Dibuat oleh" dan "Diperiksa oleh".
+- Keadaan kosong: "Tidak ada alat yang harus dikalibrasi saat ini." + link ke daftar alat, tanpa tombol "Cetak".
 - `@media print`: sembunyikan navigasi dan tombol, latar putih, badge jadi teks tebal dengan border (warna latar sering tidak tercetak), ukuran A4 portrait.
 
 ## 7. Komponen

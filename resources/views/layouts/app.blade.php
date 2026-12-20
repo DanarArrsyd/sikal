@@ -16,7 +16,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body>
-        <header class="border-b border-line bg-surface">
+        <header class="border-b border-line bg-surface print:hidden">
             <div class="mx-auto flex max-w-content flex-wrap items-center gap-x-8 px-6">
                 @if (Route::has('dashboard'))
                     <a href="{{ route('dashboard') }}" class="py-4 text-body font-semibold text-ink">SIKAL</a>
@@ -48,7 +48,7 @@
             </div>
         </header>
 
-        <main class="mx-auto max-w-content px-6 py-8">
+        <main class="mx-auto max-w-content px-6 py-8 print:max-w-none print:p-0">
             <x-flash />
 
             <div class="flex flex-wrap items-start justify-between gap-4">
