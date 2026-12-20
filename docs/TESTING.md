@@ -32,6 +32,8 @@ Database test: SQLite in-memory (ADR-007). Tidak menyentuh data MariaDB lokal.
 | 11 | Pencarian kosong | `AlatUkurFilterTest` | `test_pencarian_tanpa_hasil_menampilkan_pesan` |
 | 12 | Laporan | `LaporanTest` | `test_laporan_hanya_overdue_dan_segera_urut_jatuh_tempo` |
 | — | Logika status | `AlatUkurStatusTest` | lihat bagian 3 |
+| — | Dashboard | `DashboardTest` | `test_angka_ubin_sama_dengan_hasil_filter_di_daftar_alat` |
+| — | Alur demo (PRD bagian 10) | `AlurDemoTest` | `test_alur_demo_dari_login_sampai_logout` |
 
 ## 3. Test logika status (wajib, unit paling penting)
 
@@ -63,6 +65,9 @@ Satu method per aturan supaya pesan gagalnya jelas:
 | `interval_bulan` = 0 atau 61 | rentang 1–60 |
 | `tgl_kalibrasi_terakhir` = besok | tidak boleh di masa depan |
 | `tipe` di luar daftar | harus salah satu `AlatUkur::TIPE` |
+| Field wajib lain kosong | wajib |
+| Teks melebihi panjang kolom | batas karakter PRD 7.2 |
+| Tanggal atau interval salah format | format |
 | `jatuh_tempo` dikirim dari form | diabaikan, tetap dihitung model |
 | Ubah alat dengan kode miliknya sendiri | **lolos** (unik mengabaikan id sendiri) |
 

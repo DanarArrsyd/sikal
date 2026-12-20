@@ -26,7 +26,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-09 | Cari, filter, paginasi di daftar alat | C (dikerjakan A) | T-02, T-04 | 23 Des | Selesai | [#8](https://github.com/DanarArrsyd/sikal/pull/8) |
 | T-10 | Dashboard | C (dikerjakan A) | T-09 | 24 Des | Selesai | [#9](https://github.com/DanarArrsyd/sikal/pull/9) |
 | T-11 | Laporan cetak | C (dikerjakan A) | T-09 | 26 Des | Selesai | [#10](https://github.com/DanarArrsyd/sikal/pull/10) |
-| T-12 | Feature test auth, CRUD, validasi, filter, laporan | D | T-03, T-07, T-09 | 27 Des | Belum | |
+| T-12 | Feature test auth, CRUD, validasi, filter, laporan | D (dikerjakan A) | T-03, T-07, T-09 | 27 Des | Selesai | [#12](https://github.com/DanarArrsyd/sikal/pull/12) |
 | T-13 | Polish UI + keadaan kosong/error di semua halaman | A, B, C | T-07–T-11 | 28 Des | Belum | |
 | T-14 | Uji manual + tabel pengujian | D | T-13 | 29 Des | Belum | |
 | T-15 | Laporan PDF 3–5 hlm | D (+ semua) | T-14 | 31 Des | Belum | |
