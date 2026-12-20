@@ -1,4 +1,4 @@
-{{-- Isi sidebar, dipakai versi tetap (desktop) dan versi dialog (layar sempit). --}}
+{{-- Isi sidebar (1024 px ke atas). Di layar kecil dipakai layouts._bar-bawah. --}}
 @php
     $menu = [
         ['label' => 'Dashboard', 'ikon' => 'dashboard', 'route' => 'dashboard', 'aktif' => ['dashboard']],

@@ -39,4 +39,15 @@
             </div>
         @endforeach
     </dl>
+
+    {{-- Yang memindai lewat kamera HP tanpa login tidak melihat ini. --}}
+    @auth
+        <x-button :href="route('alat.show', $alat)" class="mt-4 w-full">Buka detail alat</x-button>
+    @endauth
 @endsection
+
+@auth
+    @section('bar')
+        @include('layouts._bar-bawah')
+    @endsection
+@endauth
