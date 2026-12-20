@@ -304,11 +304,11 @@ Tidak ada ikon di versi ini. Semua aksi memakai label teks. Kalau nanti dibutuhk
 
 ## 11. Checklist sebelum code freeze (29 Des)
 
-- [ ] Semua halaman memakai token warna di bagian 2. Tidak ada hex lain di Blade.
-- [ ] Satu tombol utama per layar.
-- [ ] Status selalu punya teks, bukan hanya warna.
-- [ ] Keadaan kosong, filter kosong, dan error validasi sudah dicek di setiap halaman.
+- [x] Semua halaman memakai token warna di bagian 2. Tidak ada hex lain di Blade.
+- [x] Satu tombol utama per layar.
+- [x] Status selalu punya teks, bukan hanya warna.
+- [x] Keadaan kosong, filter kosong, dan error validasi sudah dicek di setiap halaman.
 - [ ] Laporan tercetak rapi di A4 (cek lewat Print Preview).
-- [ ] Seluruh alur demo bisa dijalankan hanya dengan keyboard.
-- [ ] Kontras diperiksa dengan alat kontras.
-- [ ] Tampilan dicek di lebar 1280 px (laptop demo) dan 768 px.
+- [x] Seluruh alur demo bisa dijalankan hanya dengan keyboard.
+- [x] Kontras diperiksa dengan alat kontras.
+- [x] Tampilan dicek di lebar 1280 px (laptop demo) dan 768 px.
