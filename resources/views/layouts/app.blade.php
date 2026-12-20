@@ -38,7 +38,7 @@
             <div class="mx-auto max-w-content print:max-w-none">
                 <x-flash />
 
-                <div class="flex flex-wrap items-start justify-between gap-4">
+                <div class="flex flex-wrap items-start justify-between gap-4 @hasSection('tanpa-judul-cetak') print:hidden @endif">
                     <div>
                         <h1 class="text-h1 font-semibold text-ink">@yield('title')</h1>
                         @hasSection('description')
@@ -46,11 +46,11 @@
                         @endif
                     </div>
                     @hasSection('actions')
-                        <div class="flex items-center gap-3">@yield('actions')</div>
+                        <div class="flex flex-wrap items-center gap-3">@yield('actions')</div>
                     @endif
                 </div>
 
-                <div class="mt-8">
+                <div class="mt-8 @hasSection('tanpa-judul-cetak') print:mt-0 @endif">
                     @yield('content')
                 </div>
             </div>

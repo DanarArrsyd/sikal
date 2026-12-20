@@ -12,6 +12,7 @@ SIKAL mencatat alat ukur produksi dan menghitung jadwal kalibrasinya. Setiap ala
 - Dashboard alat yang perlu tindakan
 - Tandai alat sudah dikalibrasi
 - Laporan siap cetak
+- Label QR per alat, scan untuk melihat status kalibrasi
 
 ## Menjalankan dengan Docker (disarankan)
 
@@ -47,6 +48,17 @@ Prasyarat: PHP 8.4, Composer, MariaDB/MySQL (Laragon, XAMPP, atau Herd).
 4. Buka http://localhost:8000
 
 Aset front-end sudah di-build (`public/build`), jadi Node tidak diperlukan untuk menjalankan aplikasi.
+
+## Scan label QR dari HP
+
+HP tidak bisa membuka `localhost`, jadi alamat di QR harus alamat komputer ini di jaringan.
+
+1. Sambungkan komputer dan HP ke jaringan yang sama. Wi-Fi kampus sering memblokir koneksi antarperangkat, jadi hotspot HP lebih aman.
+2. Cari alamat IP komputer. Mac: `ipconfig getifaddr en0`. Windows: `ipconfig`, lihat "IPv4 Address".
+3. Isi di `.env`, misalnya `QR_URL=http://192.168.1.10:8000`.
+4. Buka menu Alat ukur, klik "Cetak semua label", lalu scan salah satunya.
+
+Kalau alamat IP berubah, perbarui `QR_URL` dan cetak ulang labelnya.
 
 ## Akun demo
 

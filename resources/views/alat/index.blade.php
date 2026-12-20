@@ -6,6 +6,7 @@
 
 @if (! $belumAdaAlat)
     @section('actions')
+        <x-button variant="secondary" :href="route('label')"><x-icon name="qr" />Cetak semua label</x-button>
         <x-button :href="route('alat.create')"><x-icon name="tambah" />Tambah alat</x-button>
     @endsection
 @endif

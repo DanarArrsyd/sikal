@@ -95,13 +95,51 @@
     }
 }
 
+/* Lembar stiker A4 3 × 8 tanpa jarak (210 × 296 mm). Ukuran dalam mm supaya pas dengan kertas stiker. */
+.lembar-label {
+    display: grid;
+    grid-template-columns: repeat(3, 70mm);
+    width: 210mm;
+    background: var(--color-surface);
+    page: label;
+}
+
+.label-alat {
+    display: flex;
+    gap: 3mm;
+    align-items: center;
+    width: 70mm;
+    height: 37mm;
+    padding: 4mm;
+    overflow: hidden;
+    break-inside: avoid;
+    outline: 1px dashed var(--color-line-strong);
+    font-size: 11px;
+    line-height: 13px;
+}
+
+.label-qr {
+    flex: none;
+    width: 28mm;
+    height: 28mm;
+}
+
 @page {
     size: A4 portrait;
     margin: 15mm 12mm;
 }
 
+@page label {
+    size: A4 portrait;
+    margin: 0;
+}
+
 @media print {
     body {
         background: var(--color-surface);
+    }
+
+    .label-alat {
+        outline: none;
     }
 }
