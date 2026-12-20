@@ -24,7 +24,7 @@
     "src": "node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-Du48qZY4.css",
+    "file": "assets/app-Djz81F4g.css",
     "name": "app",
     "names": [
       "app.css"
@@ -41,7 +41,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-DY8PLwgd.js",
+    "file": "assets/app-CTa4Zxeb.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
