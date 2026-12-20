@@ -219,6 +219,19 @@ Memakai elemen `<dialog>` HTML, tanpa library.
 - Keadaan kosong: "Tidak ada alat yang harus dikalibrasi saat ini." + link ke daftar alat, tanpa tombol "Cetak".
 - `@media print`: sembunyikan navigasi dan tombol, latar putih, badge jadi teks tebal dengan border (warna latar sering tidak tercetak), ukuran A4 portrait.
 
+### 6.8 Halaman error
+
+Kolom 360 px seperti halaman login: kode, judul, penyebab dan langkah berikutnya, lalu satu tombol utama.
+
+| Kode | Judul | Pesan | Tombol |
+|---|---|---|---|
+| 403 | Akses ditolak | Akun ini tidak punya izin untuk membuka halaman tersebut. | Ke dashboard |
+| 404 | Halaman tidak ditemukan | Alamatnya salah, atau alatnya sudah dihapus. | Ke dashboard |
+| 419 | Sesi sudah berakhir | Halaman terlalu lama dibuka, jadi isian terakhir belum tersimpan. Login lagi untuk melanjutkan. | Ke halaman login |
+| 429 | Terlalu banyak permintaan | Tunggu satu menit, lalu coba lagi. | Ke dashboard |
+| 500 | Terjadi kesalahan di sistem | Coba lagi. Kalau masih terjadi, hubungi pengelola SIKAL. | Ke dashboard |
+| 503 | SIKAL sedang diperbaiki | Tunggu beberapa menit, lalu muat ulang halaman ini. | Muat ulang |
+
 ## 7. Komponen
 
 ### 7.1 Tombol
@@ -291,11 +304,11 @@ Tidak ada ikon di versi ini. Semua aksi memakai label teks. Kalau nanti dibutuhk
 
 ## 11. Checklist sebelum code freeze (29 Des)
 
-- [ ] Semua halaman memakai token warna di bagian 2. Tidak ada hex lain di Blade.
-- [ ] Satu tombol utama per layar.
-- [ ] Status selalu punya teks, bukan hanya warna.
-- [ ] Keadaan kosong, filter kosong, dan error validasi sudah dicek di setiap halaman.
+- [x] Semua halaman memakai token warna di bagian 2. Tidak ada hex lain di Blade.
+- [x] Satu tombol utama per layar.
+- [x] Status selalu punya teks, bukan hanya warna.
+- [x] Keadaan kosong, filter kosong, dan error validasi sudah dicek di setiap halaman.
 - [ ] Laporan tercetak rapi di A4 (cek lewat Print Preview).
-- [ ] Seluruh alur demo bisa dijalankan hanya dengan keyboard.
-- [ ] Kontras diperiksa dengan alat kontras.
-- [ ] Tampilan dicek di lebar 1280 px (laptop demo) dan 768 px.
+- [x] Seluruh alur demo bisa dijalankan hanya dengan keyboard.
+- [x] Kontras diperiksa dengan alat kontras.
+- [x] Tampilan dicek di lebar 1280 px (laptop demo) dan 768 px.

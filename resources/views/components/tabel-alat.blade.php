@@ -23,7 +23,8 @@
                     <tr class="group hover:bg-row-hover">
                         <th scope="row" class="sticky left-0 bg-surface px-4 py-3 font-medium tabular-nums group-hover:bg-row-hover">
                             @if ($aksi === 'tandai')
-                                <a href="{{ route('alat.show', $alat) }}" class="text-primary underline-offset-4 hover:underline">{{ $alat->kode }}</a>
+                                {{-- py-1 memperbesar area klik (minimal 24 px) tanpa mengubah tinggi baris. --}}
+                                <a href="{{ route('alat.show', $alat) }}" class="-my-1 inline-block py-1 text-primary underline-offset-4 hover:underline">{{ $alat->kode }}</a>
                             @else
                                 {{ $alat->kode }}
                             @endif

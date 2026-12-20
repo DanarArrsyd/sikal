@@ -27,7 +27,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-10 | Dashboard | C (dikerjakan A) | T-09 | 24 Des | Selesai | [#9](https://github.com/DanarArrsyd/sikal/pull/9) |
 | T-11 | Laporan cetak | C (dikerjakan A) | T-09 | 26 Des | Selesai | [#10](https://github.com/DanarArrsyd/sikal/pull/10) |
 | T-12 | Feature test auth, CRUD, validasi, filter, laporan | D (dikerjakan A) | T-03, T-07, T-09 | 27 Des | Selesai | [#12](https://github.com/DanarArrsyd/sikal/pull/12) |
-| T-13 | Polish UI + keadaan kosong/error di semua halaman | A, B, C | T-07–T-11 | 28 Des | Belum | |
+| T-13 | Polish UI + keadaan kosong/error di semua halaman | A, B, C | T-07–T-11 | 28 Des | Dikerjakan | [#13](https://github.com/DanarArrsyd/sikal/pull/13) |
 | T-14 | Uji manual + tabel pengujian | D | T-13 | 29 Des | Belum | |
 | T-15 | Laporan PDF 3–5 hlm | D (+ semua) | T-14 | 31 Des | Belum | |
 | T-16 | Slide 5–7 | D (+ semua) | T-14 | 31 Des | Belum | |
@@ -97,6 +97,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 - Semua baris di `TESTING.md` bagian 2 dan 4.
 
 ### T-13 — Polish UI
+- Bagian terukur selesai di #13. Sisa: masukan B dan C setelah mencoba aplikasi di laptop masing-masing, dan Print Preview di browser demo.
 - Checklist `DESIGN.md` bagian 11.
 
 ### T-14 — Uji manual
