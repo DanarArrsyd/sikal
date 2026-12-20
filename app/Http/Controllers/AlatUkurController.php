@@ -5,16 +5,51 @@ namespace App\Http\Controllers;
 use App\Http\Requests\AlatUkurRequest;
 use App\Models\AlatUkur;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class AlatUkurController extends Controller
 {
-    // Pencarian, filter, dan paginasi dikerjakan di T-09.
-    public function index(): View
+    private const PER_HALAMAN = 10;
+
+    public function index(Request $request): View|RedirectResponse
     {
+        $filter = $this->filterDari($request);
+
+        $daftarAlat = AlatUkur::query()
+            ->cari($filter['q'])->status($filter['status'])->tipe($filter['tipe'])
+            ->orderBy('jatuh_tempo')->orderBy('kode')
+            ->paginate(self::PER_HALAMAN)->withQueryString();
+
+        // Tanpa ini, ?page=99 tampil seolah-olah tidak ada data.
+        if ($daftarAlat->currentPage() > $daftarAlat->lastPage()) {
+            return redirect($daftarAlat->url($daftarAlat->lastPage()));
+        }
+
         return view('alat.index', [
-            'daftarAlat' => AlatUkur::query()->orderBy('jatuh_tempo')->orderBy('kode')->get(),
+            'daftarAlat' => $daftarAlat,
+            'filter' => $filter,
+            'adaFilter' => array_filter($filter, fn (?string $nilai) => $nilai !== null) !== [],
         ]);
+    }
+
+    /**
+     * Nilai yang bukan teks atau di luar daftar dianggap tidak diisi.
+     *
+     * @return array{q: ?string, status: ?string, tipe: ?string}
+     */
+    private function filterDari(Request $request): array
+    {
+        [$q, $status, $tipe] = array_map(
+            fn (string $nama) => is_string($request->query($nama)) ? $request->query($nama) : null,
+            ['q', 'status', 'tipe'],
+        );
+
+        return [
+            'q' => $q,
+            'status' => in_array($status, AlatUkur::STATUS, true) ? $status : null,
+            'tipe' => in_array($tipe, AlatUkur::TIPE, true) ? $tipe : null,
+        ];
     }
 
     public function create(): View

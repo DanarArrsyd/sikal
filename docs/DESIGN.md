@@ -177,6 +177,7 @@ AU-004 | Mikrometer              | Line B  | 02 Des 2026 | Lewat 15 hari| Overdu
 - Aksi berupa link teks "Lihat" dan "Ubah". Hapus hanya ada di halaman detail supaya tidak salah klik di tabel.
 - Filter yang aktif tetap terisi setelah halaman dimuat ulang. Paginasi membawa parameter filter.
 - Hasil filter kosong: "Tidak ada alat dengan kata kunci 'xyz'." + link "Reset filter".
+- Hasil kosong dari filter status atau tipe saja: "Tidak ada alat yang cocok dengan filter ini." Bila digabung dengan kata kunci: "Tidak ada alat dengan kata kunci 'xyz' pada filter ini."
 - Data kosong total: "Belum ada alat ukur. Tambahkan alat pertama untuk mulai memantau kalibrasi." + tombol "Tambah alat".
 
 ### 6.4 Form tambah / ubah
