@@ -15,15 +15,15 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 
 | ID | Task | Pemilik | Bergantung | Target | Status | PR |
 |---|---|---|---|---|---|---|
-| T-01 | Skeleton Laravel 13 + Docker + README | A | — | 18 Des | Review | [#1](https://github.com/DanarArrsyd/sikal/pull/1) |
-| T-02 | Layout, token desain, komponen Blade dasar | A | T-01 | 19 Des | Review | [#2](https://github.com/DanarArrsyd/sikal/pull/2) |
-| T-03 | Login / logout + seeder admin | A | T-01 | 19 Des | Review | [#3](https://github.com/DanarArrsyd/sikal/pull/3) |
-| T-04 | Migration, model `AlatUkur`, logika status, factory | A | T-01 | 20 Des | Review | [#4](https://github.com/DanarArrsyd/sikal/pull/4) |
-| T-05 | Seeder 12 alat fiktif | D (dikerjakan A) | T-04 | 21 Des | Review | [#5](https://github.com/DanarArrsyd/sikal/pull/5) |
+| T-01 | Skeleton Laravel 13 + Docker + README | A | — | 18 Des | Selesai | [#1](https://github.com/DanarArrsyd/sikal/pull/1) |
+| T-02 | Layout, token desain, komponen Blade dasar | A | T-01 | 19 Des | Selesai | [#2](https://github.com/DanarArrsyd/sikal/pull/2) |
+| T-03 | Login / logout + seeder admin | A | T-01 | 19 Des | Selesai | [#3](https://github.com/DanarArrsyd/sikal/pull/3) |
+| T-04 | Migration, model `AlatUkur`, logika status, factory | A | T-01 | 20 Des | Selesai | [#4](https://github.com/DanarArrsyd/sikal/pull/4) |
+| T-05 | Seeder 12 alat fiktif | D (dikerjakan A) | T-04 | 21 Des | Selesai | [#5](https://github.com/DanarArrsyd/sikal/pull/5) |
 | T-06 | Test logika status | D | T-04 | 21 Des | Belum | |
-| T-07 | CRUD alat + `AlatUkurRequest` | B (dikerjakan A) | T-02, T-04 | 23 Des | Review | [#6](https://github.com/DanarArrsyd/sikal/pull/6) |
-| T-08 | Dialog konfirmasi hapus + tandai dikalibrasi | B (dikerjakan A) | T-07 | 24 Des | Review | [#7](https://github.com/DanarArrsyd/sikal/pull/7) |
-| T-09 | Cari, filter, paginasi di daftar alat | C (dikerjakan A) | T-02, T-04 | 23 Des | Review | [#8](https://github.com/DanarArrsyd/sikal/pull/8) |
+| T-07 | CRUD alat + `AlatUkurRequest` | B (dikerjakan A) | T-02, T-04 | 23 Des | Selesai | [#6](https://github.com/DanarArrsyd/sikal/pull/6) |
+| T-08 | Dialog konfirmasi hapus + tandai dikalibrasi | B (dikerjakan A) | T-07 | 24 Des | Selesai | [#7](https://github.com/DanarArrsyd/sikal/pull/7) |
+| T-09 | Cari, filter, paginasi di daftar alat | C (dikerjakan A) | T-02, T-04 | 23 Des | Selesai | [#8](https://github.com/DanarArrsyd/sikal/pull/8) |
 | T-10 | Dashboard | C | T-09 | 24 Des | Belum | |
 | T-11 | Laporan cetak | C | T-09 | 26 Des | Belum | |
 | T-12 | Feature test auth, CRUD, validasi, filter, laporan | D | T-03, T-07, T-09 | 27 Des | Belum | |

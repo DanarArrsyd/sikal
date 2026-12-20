@@ -2,7 +2,7 @@
 Updated: 2026-12-20 by Claude Code (Opus 5.5)
 
 ## Goal
-T-01..T-05 dan T-07..T-09 siap review. Berikutnya T-06 (D), T-10 dan T-11 (C).
+T-01..T-05 dan T-07..T-09 sudah di-merge ke main. Berikutnya T-06 (D), T-10 dan T-11 (C).
 
 ## Done
 - T-01 di PR #1 (branch `feat/T-01-skeleton`): skeleton Laravel 13.48, Docker app/db/node, port db 127.0.0.1:3307
@@ -28,11 +28,10 @@ T-01..T-05 dan T-07..T-09 siap review. Berikutnya T-06 (D), T-10 dan T-11 (C).
 - T-09 di PR #8 (branch `feat/T-09-filter`, ditumpuk di atas T-08): filter q/status/tipe, komponen paginasi, AlatUkurFilterTest. Milik C, dikerjakan A.
 
 ## In progress
-- PR #1–#8 menunggu review. Merge berurutan mulai dari #1; base pindah otomatis.
+- Tidak ada. PR #1–#8 di-squash ke main pada 20 Des 2026; mulai task baru dari main terbaru.
 
 ## Next step
-1. Setelah review: merge #1 → #8 berurutan. Set T-01..T-05, T-07..T-09 = Selesai di TASKS.md.
-2. Anggota lain mulai dari main setelah merge: T-06 AlatUkurStatusTest, T-11 laporan, T-10 dashboard (pakai <x-tandai-dikalibrasi variant="secondary">).
+1. T-06 AlatUkurStatusTest, T-11 laporan, T-10 dashboard (pakai <x-tandai-dikalibrasi variant="secondary">).
 
 ## Decisions
 - Service `app` tanpa `env_file`: kalau ada, env `.env` mengalahkan phpunit.xml dan test menghapus data MariaDB.
