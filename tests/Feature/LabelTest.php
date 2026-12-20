@@ -118,7 +118,21 @@ class LabelTest extends TestCase
         $this->get(route('cek', $alat))
             ->assertDontSeeText('Merek Rahasia')
             ->assertDontSeeText('Catatan internal')
-            ->assertDontSee('<form', false);
+            ->assertDontSee('<form', false)
+            ->assertDontSeeText('Buka detail alat')
+            ->assertDontSeeText('Scan QR');
+    }
+
+    public function test_admin_yang_login_bisa_lanjut_ke_detail_dan_scan_lagi(): void
+    {
+        $alat = AlatUkur::factory()->create();
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('cek', $alat))
+            ->assertOk()
+            ->assertSee('href="'.route('alat.show', $alat).'"', false)
+            ->assertSeeText('Buka detail alat')
+            ->assertSeeText('Scan QR');
     }
 
     public function test_kode_yang_tidak_ada_menghasilkan_404_dan_permintaan_dibatasi(): void
