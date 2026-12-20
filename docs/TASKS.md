@@ -19,7 +19,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-02 | Layout, token desain, komponen Blade dasar | A | T-01 | 19 Des | Review | [#2](https://github.com/DanarArrsyd/sikal/pull/2) |
 | T-03 | Login / logout + seeder admin | A | T-01 | 19 Des | Review | [#3](https://github.com/DanarArrsyd/sikal/pull/3) |
 | T-04 | Migration, model `AlatUkur`, logika status, factory | A | T-01 | 20 Des | Review | [#4](https://github.com/DanarArrsyd/sikal/pull/4) |
-| T-05 | Seeder 12 alat fiktif | D | T-04 | 21 Des | Belum | |
+| T-05 | Seeder 12 alat fiktif | D (dikerjakan A) | T-04 | 21 Des | Review | [#5](https://github.com/DanarArrsyd/sikal/pull/5) |
 | T-06 | Test logika status | D | T-04 | 21 Des | Belum | |
 | T-07 | CRUD alat + `AlatUkurRequest` | B | T-02, T-04 | 23 Des | Belum | |
 | T-08 | Dialog konfirmasi hapus + tandai dikalibrasi | B | T-07 | 24 Des | Belum | |

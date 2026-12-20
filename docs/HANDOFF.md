@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-18 by Claude Code (Opus 5.5)
+Updated: 2026-12-20 by Claude Code (Opus 5.5)
 
 ## Goal
-Tugas A (Danar) T-01..T-04 siap review. Task berikutnya milik anggota lain (T-05/T-06 D, T-07 B, T-09 C).
+T-01..T-05 siap review. Task berikutnya milik anggota lain (T-06 D, T-07 B, T-09 C).
 
 ## Done
 - T-01 di PR #1 (branch `feat/T-01-skeleton`): skeleton Laravel 13.48, Docker app/db/node, port db 127.0.0.1:3307
@@ -22,13 +22,14 @@ Tugas A (Danar) T-01..T-04 siap review. Task berikutnya milik anggota lain (T-05
   - f198fbc model AlatUkur (konstanta, hook saving, accessor, scope, tandaiDikalibrasi)
   - 5d7b776 factory + state overdue/segera/aman
   - f944838 AlatUkurModelTest (10 test)
+- T-05 di PR #5 (branch `feat/T-05-seeder`, ditumpuk di atas T-04): AlatUkurSeeder + AlatUkurSeederTest. Milik D, dikerjakan A atas keputusan Danar.
 
 ## In progress
-- PR #1–#4 menunggu review. Merge berurutan #1 → #2 → #3 → #4; base pindah otomatis.
+- PR #1–#5 menunggu review. Merge berurutan mulai dari #1; base pindah otomatis.
 
 ## Next step
-1. Setelah review: merge #1 → #4 berurutan. Set T-01..T-04 = Selesai di TASKS.md.
-2. Anggota lain mulai dari main setelah merge: T-05 seeder (pakai state factory), T-06 AlatUkurStatusTest, T-07 CRUD, T-09 filter.
+1. Setelah review: merge #1 → #5 berurutan. Set T-01..T-05 = Selesai di TASKS.md.
+2. Anggota lain mulai dari main setelah merge: T-06 AlatUkurStatusTest, T-07 CRUD, T-09 filter.
 
 ## Decisions
 - Service `app` tanpa `env_file`: kalau ada, env `.env` mengalahkan phpunit.xml dan test menghapus data MariaDB.
@@ -39,6 +40,7 @@ Tugas A (Danar) T-01..T-04 siap review. Task berikutnya milik anggota lain (T-05
 - Batas login via RateLimiter di AuthController (bukan middleware throttle) agar pesan tampil di form.
 - `/` = dashboard placeholder; T-10 hanya mengisi DashboardController + view.
 - AlatUkur: accessor gaya getStatusAttribute (method status() bentrok dengan scopeStatus); scope pakai whereDate (SQLite simpan date sebagai Y-m-d 00:00:00).
+- Seeder: jangan pakai WithoutModelEvents, hook saving AlatUkur jadi mati dan jatuh_tempo kosong. db:seed ulang memulihkan AU-001..AU-012.
 
 ## Open issues / risks
 - Skenario PRD 3 baru diuji ke `/`; T-12 tambahkan kasus `/alat` setelah T-07.
