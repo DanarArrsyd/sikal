@@ -2,7 +2,7 @@
 Updated: 2026-12-20 by Claude Code (Opus 5.5)
 
 ## Goal
-T-01..T-05 siap review. Task berikutnya milik anggota lain (T-06 D, T-07 B, T-09 C).
+T-01..T-05 dan T-07 siap review. Berikutnya T-06 (D), T-08 (B), T-09 (C).
 
 ## Done
 - T-01 di PR #1 (branch `feat/T-01-skeleton`): skeleton Laravel 13.48, Docker app/db/node, port db 127.0.0.1:3307
@@ -23,13 +23,14 @@ T-01..T-05 siap review. Task berikutnya milik anggota lain (T-06 D, T-07 B, T-09
   - 5d7b776 factory + state overdue/segera/aman
   - f944838 AlatUkurModelTest (10 test)
 - T-05 di PR #5 (branch `feat/T-05-seeder`, ditumpuk di atas T-04): AlatUkurSeeder + AlatUkurSeederTest. Milik D, dikerjakan A atas keputusan Danar.
+- T-07 di PR #6 (branch `feat/T-07-crud`, ditumpuk di atas T-05): CRUD alat, AlatUkurRequest, dialog hapus, test CRUD + validasi. Milik B, dikerjakan A.
 
 ## In progress
-- PR #1–#5 menunggu review. Merge berurutan mulai dari #1; base pindah otomatis.
+- PR #1–#6 menunggu review. Merge berurutan mulai dari #1; base pindah otomatis.
 
 ## Next step
-1. Setelah review: merge #1 → #5 berurutan. Set T-01..T-05 = Selesai di TASKS.md.
-2. Anggota lain mulai dari main setelah merge: T-06 AlatUkurStatusTest, T-07 CRUD, T-09 filter.
+1. Setelah review: merge #1 → #6 berurutan. Set T-01..T-05 dan T-07 = Selesai di TASKS.md.
+2. Anggota lain mulai dari main setelah merge: T-06 AlatUkurStatusTest, T-08 tandai dikalibrasi (tombol utama di alat/show), T-09 cari/filter/paginasi di alat/index.
 
 ## Decisions
 - Service `app` tanpa `env_file`: kalau ada, env `.env` mengalahkan phpunit.xml dan test menghapus data MariaDB.
@@ -43,7 +44,6 @@ T-01..T-05 siap review. Task berikutnya milik anggota lain (T-06 D, T-07 B, T-09
 - Seeder: jangan pakai WithoutModelEvents, hook saving AlatUkur jadi mati dan jatuh_tempo kosong. db:seed ulang memulihkan AU-001..AU-012.
 
 ## Open issues / risks
-- Skenario PRD 3 baru diuji ke `/`; T-12 tambahkan kasus `/alat` setelah T-07.
 - Container jalan sebagai root; di Linux file di `storage/` bisa milik root. Di Mac aman.
 - Setiap ubah CSS/JS wajib `docker compose run --rm node npm run build` dan commit public/build.
 
