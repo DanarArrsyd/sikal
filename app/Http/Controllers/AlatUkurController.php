@@ -56,4 +56,14 @@ class AlatUkurController extends Controller
         return redirect()->route('alat.index')
             ->with('success', "Alat {$alat->kode} berhasil dihapus.");
     }
+
+    public function kalibrasi(AlatUkur $alat): RedirectResponse
+    {
+        $jatuhTempo = $alat->tandaiDikalibrasi()->jatuh_tempo->translatedFormat('d M Y');
+
+        return back()->with(
+            'success',
+            "{$alat->kode} ditandai sudah dikalibrasi. Jatuh tempo berikutnya {$jatuhTempo}.",
+        );
+    }
 }

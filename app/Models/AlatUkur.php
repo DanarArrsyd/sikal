@@ -57,10 +57,20 @@ class AlatUkur extends Model
     protected static function booted(): void
     {
         static::saving(function (AlatUkur $alat) {
-            // NoOverflow: 31 Jan + 1 bulan = 28 Feb, bukan 3 Mar.
-            $alat->jatuh_tempo = $alat->tgl_kalibrasi_terakhir
-                ->copy()->addMonthsNoOverflow($alat->interval_bulan);
+            $alat->jatuh_tempo = $alat->jatuhTempoBila($alat->tgl_kalibrasi_terakhir);
         });
+    }
+
+    /** Jatuh tempo bila alat dikalibrasi pada tanggal ini. Satu-satunya rumus jatuh tempo. */
+    public function jatuhTempoBila(Carbon $tanggalKalibrasi): Carbon
+    {
+        // NoOverflow: 31 Jan + 1 bulan = 28 Feb, bukan 3 Mar.
+        return $tanggalKalibrasi->copy()->addMonthsNoOverflow($this->interval_bulan);
+    }
+
+    public function sudahDikalibrasiHariIni(): bool
+    {
+        return $this->tgl_kalibrasi_terakhir->isSameDay(today());
     }
 
     /**

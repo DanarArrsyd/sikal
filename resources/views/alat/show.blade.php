@@ -10,6 +10,7 @@
 
 @section('actions')
     <x-button variant="secondary" :href="route('alat.edit', $alat)">Ubah</x-button>
+    <x-tandai-dikalibrasi :alat="$alat" />
 @endsection
 
 @section('content')
