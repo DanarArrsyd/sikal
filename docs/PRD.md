@@ -92,7 +92,7 @@ Kolom **Sisa hari** = selisih jatuh tempo dengan hari ini. Nilai negatif ditampi
 | ID | Fitur | Alasan |
 |---|---|---|
 | F-12 | Tombol **Tandai sudah dikalibrasi** | Menunjukkan logika status berubah secara langsung saat demo |
-| F-13 | Label QR per alat siap cetak, dan halaman status hasil scan tanpa login | Status alat bisa dicek langsung di samping alatnya. Ditambahkan 20 Des 2026 (ADR-008) |
+| F-13 | Label QR per alat siap cetak, halaman status hasil scan tanpa login, dan tombol Scan QR di layar kecil | Status alat bisa dicek langsung di samping alatnya. Ditambahkan 20 Des 2026 (ADR-008) |
 
 ### 6.3 Di luar lingkup (masuk rencana pengembangan)
 

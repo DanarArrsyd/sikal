@@ -114,3 +114,66 @@ document.addEventListener('keydown', (event) => {
         sembunyikanKeterangan();
     }
 });
+
+// Dialog dengan data-tutup-luar tertutup saat area gelap di luarnya disentuh.
+document.addEventListener('click', (event) => {
+    if (event.target.matches('dialog[data-tutup-luar]')) {
+        event.target.close();
+    }
+});
+
+// Scan label lewat foto kamera. Pembaca QR baru dimuat saat dipakai.
+const inputScan = document.querySelector('[data-scan]');
+
+if (inputScan) {
+    const teksScan = document.querySelector('[data-scan-teks]');
+    const dialogScan = document.getElementById('scan-gagal');
+    const tandaiSibuk = (sibuk) => {
+        inputScan.disabled = sibuk;
+        teksScan.textContent = sibuk ? 'Membaca...' : 'Scan QR';
+    };
+    const gagal = (judul, pesan) => {
+        dialogScan.querySelector('[data-scan-judul]').textContent = judul;
+        dialogScan.querySelector('[data-scan-pesan]').textContent = pesan;
+        dialogScan.showModal();
+    };
+
+    inputScan.addEventListener('change', async () => {
+        const [foto] = inputScan.files;
+        if (!foto) {
+            return;
+        }
+
+        tandaiSibuk(true);
+        try {
+            const { bacaQr, pathLabel } = await import('./scan.js');
+            const isi = await bacaQr(foto);
+            const path = isi && pathLabel(isi);
+            if (path) {
+                location.assign(path);
+                return;
+            }
+            if (isi) {
+                gagal('Ini bukan label SIKAL', 'QR terbaca, tapi bukan milik alat ukur. Foto QR di label alat.');
+            } else {
+                gagal('QR tidak terbaca', 'Dekatkan kamera sampai QR memenuhi sebagian besar foto, dan pastikan tidak buram.');
+            }
+        } catch {
+            gagal('Foto tidak bisa dibaca', 'Cek sambungan ke server, lalu foto ulang labelnya.');
+        }
+        tandaiSibuk(false);
+        // Supaya foto yang sama tetap memicu change.
+        inputScan.value = '';
+    });
+
+    dialogScan.querySelector('[data-scan-ulang]').addEventListener('click', () => {
+        dialogScan.close();
+        inputScan.click();
+    });
+
+    // Kembali dengan tombol back bisa memulihkan halaman dalam keadaan "Membaca...".
+    addEventListener('pageshow', () => {
+        tandaiSibuk(false);
+        inputScan.value = '';
+    });
+}

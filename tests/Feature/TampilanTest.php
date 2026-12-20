@@ -47,6 +47,18 @@ class TampilanTest extends TestCase
         }
     }
 
+    public function test_bar_bawah_memuat_scan_qr_dan_menu(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        foreach (['dashboard', 'alat.index', 'laporan', 'label'] as $route) {
+            $this->get(route($route))
+                ->assertSee('aria-label="Menu bawah"', false)
+                ->assertSee('type="file" id="scan-qr" accept="image/*" capture="environment"', false)
+                ->assertSeeTextInOrder(['Scan QR', 'Menu', 'Tambah alat', 'Cetak semua label', 'Keluar']);
+        }
+    }
+
     public function test_halaman_login_menampilkan_kalimat_sambutan(): void
     {
         $this->get(route('login'))

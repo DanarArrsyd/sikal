@@ -20,21 +20,11 @@
             </button>
         </aside>
 
-        <header class="flex items-center justify-between border-b border-line bg-surface px-6 py-2 lg:hidden print:hidden">
-            <a href="{{ route('dashboard') }}" class="flex items-center gap-3 rounded-md text-h2 font-semibold"><x-logo class="size-8" />SIKAL</a>
-            <button type="button" data-dialog="menu-utama" class="inline-flex h-11 items-center gap-2 rounded-md px-3 font-medium text-primary"><x-icon name="menu" />Menu</button>
+        <header class="border-b border-line bg-surface px-6 py-2 lg:hidden print:hidden">
+            <a href="{{ route('dashboard') }}" class="inline-flex h-11 items-center gap-3 rounded-md text-h2 font-semibold"><x-logo class="size-8" />SIKAL</a>
         </header>
 
-        <dialog id="menu-utama" aria-label="Menu" class="m-0 h-dvh max-h-none w-64 max-w-none border-r border-line bg-surface p-3 text-ink shadow-dialog lg:hidden">
-            <div class="flex h-full flex-col">
-                <form method="dialog" class="mb-2 flex justify-end">
-                    <button class="inline-flex h-11 items-center gap-2 rounded-md px-3 font-medium text-primary"><x-icon name="tutup" />Tutup</button>
-                </form>
-                @include('layouts._menu')
-            </div>
-        </dialog>
-
-        <main class="min-w-0 flex-1 px-6 py-8 print:p-0">
+        <main class="min-w-0 flex-1 px-6 pt-8 pb-32 lg:pb-8 print:p-0">
             <div class="mx-auto max-w-content print:max-w-none">
                 <x-flash />
 
@@ -55,5 +45,9 @@
                 </div>
             </div>
         </main>
+
+        @auth
+            @include('layouts._bar-bawah')
+        @endauth
     </body>
 </html>

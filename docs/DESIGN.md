@@ -83,6 +83,7 @@ Alasan: konsisten dengan sistem internal yang sudah dibuat sebelumnya (SINNIC), 
 | Judul halaman (h1) | 24 / 32 px | 600 |
 | Judul bagian (h2) | 18 / 28 px | 600 |
 | Teks isi, sel tabel | 14 / 20 px | 400 |
+| Teks bar bawah | 11 / 14 px | 500 |
 | Label form, header tabel | 13 / 20 px | 500 |
 | Teks bantu, keterangan | 13 / 18 px | 400, `--muted` |
 | Angka ringkasan dashboard | 36 / 40 px | 600 |
@@ -133,7 +134,7 @@ Navigasi memakai sidebar kiri yang bisa dikecilkan (keputusan Danar, 20 Des 2026
 |---|---|---|
 | Lebar | 224 px | Ikon dan teks |
 | Kecil | 64 px | Ikon saja. Nama menu muncul saat disorot atau difokus |
-| Layar di bawah 1024 px | Bar atas | Tombol "Menu" membuka sidebar lebar sebagai dialog. Esc menutup |
+| Layar di bawah 1024 px | Bar bawah | Lihat 5.2. Bar atas hanya berisi logo |
 
 - Pilihan lebar atau kecil diingat di browser itu.
 - Menu aktif: teks dan ikon `--primary` di atas `--primary-soft`. Ini menandai state nyata, bukan dekorasi.
@@ -142,6 +143,19 @@ Navigasi memakai sidebar kiri yang bisa dikecilkan (keputusan Danar, 20 Des 2026
 ### 5.1 Logo
 
 Dua rahang jangka sorong mengapit benda kerja (Logo 3). Dipakai bersama teks "SIKAL" berat 600. Di sidebar kecil dan favicon, logo berdiri sendiri. Versi warna: kotak `--primary` dengan rahang putih, atau kotak putih di atas `--primary`.
+
+### 5.2 Bar bawah (di bawah 1024 px)
+
+```
+                    ( QR )
+ Dashboard  Alat ukur  Scan QR  Laporan  Menu
+```
+
+- Tinggi 64 px ditambah area aman iPhone. Menu aktif berwarna `--primary`.
+- **Scan QR** adalah aksi utama di HP: lingkaran 68 px yang menonjol di atas bar, satu-satunya tombol bulat dan satu-satunya bayangan di luar dialog. Bentuk itu yang membedakannya dari empat menu lain.
+- "Menu" membuka lembar dari bawah: nama akun, Tambah alat, Cetak semua label, Keluar. Tertutup dengan Esc, tombol Tutup, atau sentuhan di luar.
+- Scan membuka kamera HP untuk memfoto label, lalu status alat terbuka. Selama membaca, teksnya "Membaca...".
+- QR tidak terbaca: "Dekatkan kamera sampai QR memenuhi sebagian besar foto, dan pastikan tidak buram." QR lain: "QR terbaca, tapi bukan milik alat ukur. Foto QR di label alat." Keduanya punya tombol "Foto ulang".
 
 ## 6. Halaman
 
@@ -261,6 +275,7 @@ Kolom 360 px seperti halaman login: kode, judul, penyebab dan langkah berikutnya
 
 - Satu kolom untuk HP, tanpa login dan tanpa sidebar.
 - Isi: kode dan nama, kotak status besar beserta artinya, lalu jatuh tempo, kalibrasi terakhir, rentang ukur, dan lokasi.
+- Kalau sedang login: tombol "Buka detail alat" dan bar bawah ikut tampil.
 - Overdue: "Lewat N hari. Jangan dipakai sebelum dikalibrasi." Segera: "Jatuh tempo N hari lagi. Siapkan jadwal kalibrasi." Aman: "Masih dalam masa kalibrasi."
 
 ## 7. Komponen

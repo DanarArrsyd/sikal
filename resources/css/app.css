@@ -48,6 +48,8 @@
     --text-label--line-height: 20px;
     --text-help: 13px;
     --text-help--line-height: 18px;
+    --text-bar: 11px;
+    --text-bar--line-height: 14px;
     --text-badge: 12px;
     --text-badge--line-height: 16px;
     --text-angka: 36px;
@@ -63,9 +65,17 @@
     --container-sidebar: 224px;
 
     --shadow-dialog: 0 8px 24px rgb(20 32 51 / 0.16);
+    --shadow-scan: 0 6px 16px rgb(20 32 51 / 0.28);
 }
 
 @layer base {
+    /* Elemen yang difokus lewat keyboard tidak boleh tertutup bar bawah. */
+    @media (width < 64rem) {
+        html {
+            scroll-padding-bottom: 7rem;
+        }
+    }
+
     body {
         @apply bg-canvas font-sans text-body text-ink antialiased;
     }
@@ -90,6 +100,35 @@
 }
 
 @layer components {
+    /* Kolom tengah tetap 76 px untuk tombol scan. Padding bawah untuk garis home di iPhone. */
+    .bar-bawah {
+        grid-template-columns: 1fr 1fr 76px 1fr 1fr;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .scan-tombol {
+        @apply cursor-pointer rounded-md;
+    }
+
+    /* Lingkaran menonjol ke atas bar. Satu-satunya tombol bulat: aksi utama di HP (DESIGN.md bagian 5). */
+    .scan-lingkaran {
+        @apply absolute -top-8 left-1/2 grid size-17 -translate-x-1/2 place-items-center rounded-full border-4 border-canvas bg-primary text-surface shadow-scan transition-colors duration-150;
+    }
+
+    .scan-tombol:hover .scan-lingkaran {
+        @apply bg-primary-hover;
+    }
+
+    .peer:focus-visible + .scan-tombol .scan-lingkaran {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    .lembar-bawah {
+        @apply mx-0 mt-auto mb-0 w-full max-w-none rounded-t-lg border-t border-line bg-surface px-4 pt-3 text-ink shadow-dialog;
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    }
+
     .keterangan {
         @apply pointer-events-none fixed z-10 rounded-md bg-ink px-2.5 py-1 text-label whitespace-nowrap text-surface print:hidden;
     }
