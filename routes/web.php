@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AlatUkurController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Http\Request;
@@ -16,6 +17,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
     Route::get('/', DashboardController::class)->name('dashboard');
+    Route::resource('alat', AlatUkurController::class)->parameters(['alat' => 'alat']);
 });
 
 // Katalog komponen UI (T-02). Hanya didaftarkan di APP_ENV=local, jadi tidak ada di demo produksi maupun test.

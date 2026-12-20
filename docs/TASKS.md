@@ -21,7 +21,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-04 | Migration, model `AlatUkur`, logika status, factory | A | T-01 | 20 Des | Review | [#4](https://github.com/DanarArrsyd/sikal/pull/4) |
 | T-05 | Seeder 12 alat fiktif | D (dikerjakan A) | T-04 | 21 Des | Review | [#5](https://github.com/DanarArrsyd/sikal/pull/5) |
 | T-06 | Test logika status | D | T-04 | 21 Des | Belum | |
-| T-07 | CRUD alat + `AlatUkurRequest` | B | T-02, T-04 | 23 Des | Belum | |
+| T-07 | CRUD alat + `AlatUkurRequest` | B (dikerjakan A) | T-02, T-04 | 23 Des | Review | [#6](https://github.com/DanarArrsyd/sikal/pull/6) |
 | T-08 | Dialog konfirmasi hapus + tandai dikalibrasi | B | T-07 | 24 Des | Belum | |
 | T-09 | Cari, filter, paginasi di daftar alat | C | T-02, T-04 | 23 Des | Belum | |
 | T-10 | Dashboard | C | T-09 | 24 Des | Belum | |
@@ -74,6 +74,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 - **Selesai bila:** skenario PRD 4–7 berjalan, error tampil per field, old input tetap terisi.
 
 ### T-08 — Konfirmasi + tandai dikalibrasi
+- Dialog konfirmasi hapus sudah dikerjakan di T-07; sisanya tandai dikalibrasi.
 - `confirm-dialog` untuk hapus dan tandai dikalibrasi (teks sesuai DESIGN.md 6.6).
 - Route `PATCH /alat/{alat}/kalibrasi`.
 - **Selesai bila:** skenario PRD 10 berjalan; Esc menutup dialog; fokus awal di Batal.
@@ -92,6 +93,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 - **Selesai bila:** skenario PRD 12 berjalan; Print Preview A4 rapi.
 
 ### T-12 — Feature test
+- `AlatUkurCrudTest` dan `AlatUkurValidasiTest` sudah dibuat di T-07; tambahkan yang belum ada (tandai dikalibrasi, filter, laporan).
 - Semua baris di `TESTING.md` bagian 2 dan 4.
 
 ### T-13 — Polish UI
