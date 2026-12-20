@@ -2,7 +2,7 @@
 Updated: 2026-12-20 by Claude Code (Opus 5.5)
 
 ## Goal
-T-01..T-05, T-07, T-08 siap review. Berikutnya T-06 (D) dan T-09 (C).
+T-01..T-05 dan T-07..T-09 siap review. Berikutnya T-06 (D), T-10 dan T-11 (C).
 
 ## Done
 - T-01 di PR #1 (branch `feat/T-01-skeleton`): skeleton Laravel 13.48, Docker app/db/node, port db 127.0.0.1:3307
@@ -25,13 +25,14 @@ T-01..T-05, T-07, T-08 siap review. Berikutnya T-06 (D) dan T-09 (C).
 - T-05 di PR #5 (branch `feat/T-05-seeder`, ditumpuk di atas T-04): AlatUkurSeeder + AlatUkurSeederTest. Milik D, dikerjakan A atas keputusan Danar.
 - T-07 di PR #6 (branch `feat/T-07-crud`, ditumpuk di atas T-05): CRUD alat, AlatUkurRequest, dialog hapus, test CRUD + validasi. Milik B, dikerjakan A.
 - T-08 di PR #7 (branch `feat/T-08-tandai`, ditumpuk di atas T-07): komponen tandai-dikalibrasi, route alat.kalibrasi, AlatUkur::jatuhTempoBila(). Milik B, dikerjakan A.
+- T-09 di PR #8 (branch `feat/T-09-filter`, ditumpuk di atas T-08): filter q/status/tipe, komponen paginasi, AlatUkurFilterTest. Milik C, dikerjakan A.
 
 ## In progress
-- PR #1–#7 menunggu review. Merge berurutan mulai dari #1; base pindah otomatis.
+- PR #1–#8 menunggu review. Merge berurutan mulai dari #1; base pindah otomatis.
 
 ## Next step
-1. Setelah review: merge #1 → #7 berurutan. Set T-01..T-05, T-07, T-08 = Selesai di TASKS.md.
-2. Anggota lain mulai dari main setelah merge: T-06 AlatUkurStatusTest, T-09 cari/filter/paginasi di alat/index, T-10 dashboard (pakai <x-tandai-dikalibrasi variant="secondary">).
+1. Setelah review: merge #1 → #8 berurutan. Set T-01..T-05, T-07..T-09 = Selesai di TASKS.md.
+2. Anggota lain mulai dari main setelah merge: T-06 AlatUkurStatusTest, T-11 laporan, T-10 dashboard (pakai <x-tandai-dikalibrasi variant="secondary">).
 
 ## Decisions
 - Service `app` tanpa `env_file`: kalau ada, env `.env` mengalahkan phpunit.xml dan test menghapus data MariaDB.

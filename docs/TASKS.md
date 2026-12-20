@@ -23,7 +23,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-06 | Test logika status | D | T-04 | 21 Des | Belum | |
 | T-07 | CRUD alat + `AlatUkurRequest` | B (dikerjakan A) | T-02, T-04 | 23 Des | Review | [#6](https://github.com/DanarArrsyd/sikal/pull/6) |
 | T-08 | Dialog konfirmasi hapus + tandai dikalibrasi | B (dikerjakan A) | T-07 | 24 Des | Review | [#7](https://github.com/DanarArrsyd/sikal/pull/7) |
-| T-09 | Cari, filter, paginasi di daftar alat | C | T-02, T-04 | 23 Des | Belum | |
+| T-09 | Cari, filter, paginasi di daftar alat | C (dikerjakan A) | T-02, T-04 | 23 Des | Review | [#8](https://github.com/DanarArrsyd/sikal/pull/8) |
 | T-10 | Dashboard | C | T-09 | 24 Des | Belum | |
 | T-11 | Laporan cetak | C | T-09 | 26 Des | Belum | |
 | T-12 | Feature test auth, CRUD, validasi, filter, laporan | D | T-03, T-07, T-09 | 27 Des | Belum | |
@@ -93,7 +93,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 - **Selesai bila:** skenario PRD 12 berjalan; Print Preview A4 rapi.
 
 ### T-12 — Feature test
-- `AlatUkurCrudTest` dan `AlatUkurValidasiTest` sudah dibuat di T-07; tandai dikalibrasi di T-08. Tambahkan yang belum ada (filter, laporan).
+- `AlatUkurCrudTest` dan `AlatUkurValidasiTest` sudah dibuat di T-07; tandai dikalibrasi di T-08. filter di T-09. Tambahkan yang belum ada (laporan).
 - Semua baris di `TESTING.md` bagian 2 dan 4.
 
 ### T-13 — Polish UI
