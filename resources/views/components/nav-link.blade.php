@@ -1,12 +1,13 @@
-@props(['href', 'active' => false])
+@props(['href', 'icon', 'active' => false])
 
-{{-- Garis bawah menandai halaman yang sedang dibuka (DESIGN.md bagian 5), bukan dekorasi. --}}
+{{-- Saat sidebar kecil, teks tetap ada untuk pembaca layar dan muncul lewat data-tip-kecil. --}}
 <a
     href="{{ $href }}"
+    data-tip-kecil="{{ trim($slot) }}"
     @if ($active) aria-current="page" @endif
     {{ $attributes->class([
-        'inline-flex border-b-2 py-3.5 text-body transition-colors duration-150',
-        'border-primary font-medium text-primary' => $active,
-        'border-transparent text-muted hover:text-ink' => ! $active,
+        'flex h-10 items-center gap-3 rounded-md px-2.5 text-body transition-colors duration-150',
+        'bg-primary-soft font-medium text-primary' => $active,
+        'text-muted hover:bg-canvas hover:text-ink' => ! $active,
     ]) }}
->{{ $slot }}</a>
+><x-icon :name="$icon" /><span class="kecil:sr-only">{{ $slot }}</span></a>

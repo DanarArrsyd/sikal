@@ -9,7 +9,7 @@
 @endsection
 
 @section('actions')
-    <x-button variant="secondary" :href="route('alat.edit', $alat)">Ubah</x-button>
+    <x-button variant="secondary" :href="route('alat.edit', $alat)"><x-icon name="pensil" />Ubah</x-button>
     <x-tandai-dikalibrasi :alat="$alat" />
 @endsection
 
@@ -32,11 +32,7 @@
     </dl>
 
     <div class="mt-8 flex max-w-form items-center justify-between">
-        <x-button variant="link" :href="route('alat.index')">Kembali ke daftar</x-button>
-        <x-button variant="danger-link" type="button" data-dialog="dialog-hapus">Hapus</x-button>
+        <x-button variant="link" :href="route('alat.index')"><x-icon name="kembali" />Kembali ke daftar</x-button>
+        <x-hapus-alat :alat="$alat" />
     </div>
-
-    <x-confirm-dialog id="dialog-hapus" title="Hapus alat" confirm="Hapus" variant="danger" :action="route('alat.destroy', $alat)" method="DELETE">
-        Hapus {{ $alat->kode }} {{ $alat->nama }} {{ $alat->rentang_ukur }}? Data tidak bisa dikembalikan.
-    </x-confirm-dialog>
 @endsection

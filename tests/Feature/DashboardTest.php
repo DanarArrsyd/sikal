@@ -27,7 +27,7 @@ class DashboardTest extends TestCase
         $dashboard = $this->get(route('dashboard'))
             ->assertOk()
             ->assertSeeText('12 alat terdaftar · per 17 Des 2026')
-            ->assertSeeTextInOrder(['Overdue', '4', 'Segera', '3', 'Aman', '5', 'Perlu tindakan (7)']);
+            ->assertSeeTextInOrder(['4', 'Overdue', '3', 'Segera', '5', 'Aman', 'Perlu tindakan (7)']);
 
         foreach (AlatUkur::STATUS as $status) {
             $url = route('alat.index', ['status' => $status]);

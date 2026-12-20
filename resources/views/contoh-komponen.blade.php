@@ -6,12 +6,12 @@
 @section('content')
     <div class="space-y-8">
         <section aria-labelledby="judul-navigasi" class="rounded-lg border border-line bg-surface p-6">
-            <h2 id="judul-navigasi" class="text-h2 font-semibold">Menu bar atas</h2>
-            <p class="mt-1 text-help text-muted">Menu aktif ditandai teks biru dan garis bawah 2 px.</p>
-            <nav aria-label="Contoh menu" class="mt-4 flex gap-6 border-b border-line">
-                <x-nav-link href="#judul-navigasi" :active="true">Dashboard</x-nav-link>
-                <x-nav-link href="#judul-tombol">Alat Ukur</x-nav-link>
-                <x-nav-link href="#judul-badge">Laporan</x-nav-link>
+            <h2 id="judul-navigasi" class="text-h2 font-semibold">Menu sidebar</h2>
+            <p class="mt-1 text-help text-muted">Menu aktif berlatar biru muda.</p>
+            <nav aria-label="Contoh menu" class="mt-4 flex max-w-sidebar flex-col gap-1">
+                <x-nav-link href="#judul-navigasi" icon="dashboard" :active="true">Dashboard</x-nav-link>
+                <x-nav-link href="#judul-tombol" icon="alat">Alat ukur</x-nav-link>
+                <x-nav-link href="#judul-badge" icon="laporan">Laporan</x-nav-link>
             </nav>
         </section>
 

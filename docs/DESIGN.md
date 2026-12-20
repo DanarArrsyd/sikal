@@ -51,6 +51,8 @@ Palet turunan tema Industrial Blue SINNIC: satu biru untuk aksi, netral untuk st
 | `--surface` | `#FFFFFF` | Panel, tabel, form |
 | `--primary` | `#1F4E79` | Tombol utama, link, focus ring, menu aktif |
 | `--primary-hover` | `#183E61` | Hover tombol utama |
+| `--primary-light` | `#8FB3D3` | Benda kerja di logo |
+| `--primary-pale` | `#DCE7F1` | Teks pengantar di atas `--primary` |
 | `--primary-soft` | `#E8EEF4` | Latar menu aktif dan tombol ikon saat disorot |
 | `--danger` | `#B42318` | Tombol hapus (hanya di dialog konfirmasi) |
 
@@ -83,7 +85,9 @@ Alasan: konsisten dengan sistem internal yang sudah dibuat sebelumnya (SINNIC), 
 | Teks isi, sel tabel | 14 / 20 px | 400 |
 | Label form, header tabel | 13 / 20 px | 500 |
 | Teks bantu, keterangan | 13 / 18 px | 400, `--muted` |
-| Angka besar ubin dashboard | 28 / 36 px | 600 |
+| Angka ringkasan dashboard | 36 / 40 px | 600 |
+| Judul panel login | 36 / 44 px | 600 |
+| Pengantar panel login | 16 / 24 px | 400 |
 
 - Kolom kode, tanggal, dan sisa hari memakai `font-variant-numeric: tabular-nums`.
 - Header tabel tidak memakai huruf kapital semua dan tidak memakai letter-spacing lebar.
