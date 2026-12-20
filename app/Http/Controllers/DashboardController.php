@@ -2,13 +2,23 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AlatUkur;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    // Isi dashboard (ringkasan status dan tabel "Perlu tindakan") dikerjakan di T-10.
     public function __invoke(): View
     {
-        return view('dashboard');
+        $perluTindakan = AlatUkur::perluTindakan()->orderBy('kode')->get();
+
+        return view('dashboard', [
+            // Scope yang sama dengan filter di daftar alat, jadi angka ubin selalu cocok dengan hasil filter.
+            'jumlah' => collect(AlatUkur::STATUS)
+                ->mapWithKeys(fn (string $status) => [$status => AlatUkur::status($status)->count()]),
+            'perluTindakan' => $perluTindakan,
+            'terdekat' => $perluTindakan->isEmpty()
+                ? AlatUkur::query()->orderBy('jatuh_tempo')->orderBy('kode')->first()
+                : null,
+        ]);
     }
 }
