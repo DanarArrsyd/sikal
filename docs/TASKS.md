@@ -20,7 +20,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-03 | Login / logout + seeder admin | A | T-01 | 19 Des | Selesai | [#3](https://github.com/DanarArrsyd/sikal/pull/3) |
 | T-04 | Migration, model `AlatUkur`, logika status, factory | A | T-01 | 20 Des | Selesai | [#4](https://github.com/DanarArrsyd/sikal/pull/4) |
 | T-05 | Seeder 12 alat fiktif | D (dikerjakan A) | T-04 | 21 Des | Selesai | [#5](https://github.com/DanarArrsyd/sikal/pull/5) |
-| T-06 | Test logika status | D (dikerjakan A) | T-04 | 21 Des | Review | [#11](https://github.com/DanarArrsyd/sikal/pull/11) |
+| T-06 | Test logika status | D (dikerjakan A) | T-04 | 21 Des | Selesai | [#11](https://github.com/DanarArrsyd/sikal/pull/11) |
 | T-07 | CRUD alat + `AlatUkurRequest` | B (dikerjakan A) | T-02, T-04 | 23 Des | Selesai | [#6](https://github.com/DanarArrsyd/sikal/pull/6) |
 | T-08 | Dialog konfirmasi hapus + tandai dikalibrasi | B (dikerjakan A) | T-07 | 24 Des | Selesai | [#7](https://github.com/DanarArrsyd/sikal/pull/7) |
 | T-09 | Cari, filter, paginasi di daftar alat | C (dikerjakan A) | T-02, T-04 | 23 Des | Selesai | [#8](https://github.com/DanarArrsyd/sikal/pull/8) |

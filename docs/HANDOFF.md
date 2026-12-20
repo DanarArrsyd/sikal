@@ -2,7 +2,7 @@
 Updated: 2026-12-20 by Claude Code (Opus 5.5)
 
 ## Goal
-T-01..T-05 dan T-07..T-09 sudah di-merge ke main. T-10 sudah di-merge. T-11 sudah di-merge; semua fitur PRD F-01..F-12 ada di main. T-06 siap review. Berikutnya T-12 (D), lalu T-13.
+T-01..T-05 dan T-07..T-09 sudah di-merge ke main. T-10 sudah di-merge. T-11 sudah di-merge; semua fitur PRD F-01..F-12 ada di main. T-06 sudah di-merge. Berikutnya T-12 (D), lalu T-13.
 
 ## Done
 - T-01 di PR #1 (branch `feat/T-01-skeleton`): skeleton Laravel 13.48, Docker app/db/node, port db 127.0.0.1:3307
@@ -31,7 +31,7 @@ T-01..T-05 dan T-07..T-09 sudah di-merge ke main. T-10 sudah di-merge. T-11 suda
 - T-06 di PR #11 (branch `feat/T-06-test-status`, dari main): AlatUkurStatusTest. Milik D, dikerjakan A.
 
 ## In progress
-- PR #11 menunggu review. PR #1–#10 di-squash ke main pada 20 Des 2026; mulai task baru dari main terbaru.
+- Tidak ada PR terbuka. PR #1–#11 di-squash ke main pada 20 Des 2026; mulai task baru dari main terbaru.
 
 ## Next step
 1. T-12 cek ulang cakupan TESTING.md, T-13 polish UI.
