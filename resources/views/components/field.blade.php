@@ -55,7 +55,7 @@
         @elseif ($type === 'textarea')
             <textarea rows="3" {{ $kontrol->merge(['placeholder' => $placeholder])->class('py-2') }}>{{ $nilai }}</textarea>
         @else
-            <input type="{{ $type }}" value="{{ $nilai }}" {{ $kontrol->merge(['placeholder' => $placeholder])->class('h-9') }}>
+            <input type="{{ $type }}" @unless ($type === 'password') value="{{ $nilai }}" @endunless {{ $kontrol->merge(['placeholder' => $placeholder])->class('h-9') }}>
         @endif
     </div>
 
