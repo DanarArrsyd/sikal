@@ -1,70 +1,58 @@
-@php
-    // Menu hanya tampil bila route-nya sudah ada, supaya tidak ada link mati
-    // selama fitur Dashboard, Alat Ukur, dan Laporan belum dibuat.
-    $menu = [
-        ['label' => 'Dashboard', 'route' => 'dashboard', 'aktif' => 'dashboard'],
-        ['label' => 'Alat Ukur', 'route' => 'alat.index', 'aktif' => 'alat.*'],
-        ['label' => 'Laporan', 'route' => 'laporan', 'aktif' => 'laporan'],
-    ];
-@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>@hasSection('title')@yield('title') · @endif{{ config('app.name') }}</title>
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @include('layouts._kepala')
+        {{-- Harus inline di head: kalau menunggu app.js, sidebar sempat tampil lebar lalu mengecil di setiap halaman. --}}
+        <script>
+            try { if (localStorage.getItem('sikal-sidebar') === 'kecil') document.documentElement.dataset.sidebar = 'kecil' } catch {}
+        </script>
     </head>
-    <body>
-        <header class="border-b border-line bg-surface print:hidden">
-            <div class="mx-auto flex max-w-content flex-wrap items-center gap-x-8 px-6">
-                @if (Route::has('dashboard'))
-                    <a href="{{ route('dashboard') }}" class="py-4 text-body font-semibold text-ink">SIKAL</a>
-                @else
-                    <span class="py-4 text-body font-semibold text-ink">SIKAL</span>
-                @endif
+    <body class="lg:flex print:block">
+        <aside id="sidebar" data-sidebar-tetap class="sticky top-0 hidden h-dvh w-sidebar shrink-0 flex-col border-r border-line bg-surface px-3 py-4 lg:flex kecil:w-16 print:hidden">
+            <a href="{{ route('dashboard') }}" class="mb-5 flex items-center gap-3 rounded-md px-1 text-h2 font-semibold">
+                <x-logo class="size-8" /><span class="kecil:sr-only">SIKAL</span>
+            </a>
 
-                <nav aria-label="Menu utama" class="flex gap-6">
-                    @foreach ($menu as $item)
-                        @if (Route::has($item['route']))
-                            <x-nav-link :href="route($item['route'])" :active="request()->routeIs($item['aktif'])">
-                                {{ $item['label'] }}
-                            </x-nav-link>
-                        @endif
-                    @endforeach
-                </nav>
+            @include('layouts._menu')
 
-                @auth
-                    <div class="ml-auto flex items-center gap-4 py-4">
-                        <span class="text-body text-muted">{{ auth()->user()->name }}</span>
-                        @if (Route::has('logout'))
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <x-button variant="link">Keluar</x-button>
-                            </form>
-                        @endif
-                    </div>
-                @endauth
-            </div>
+            <button type="button" data-lipat aria-controls="sidebar" aria-expanded="true" data-tip-kecil="Lebarkan menu" class="mt-1 flex h-10 w-full items-center gap-3 rounded-md px-2.5 text-muted transition-colors duration-150 hover:bg-canvas hover:text-ink">
+                <x-icon name="panel" /><span data-lipat-teks class="kecil:sr-only">Kecilkan menu</span>
+            </button>
+        </aside>
+
+        <header class="flex items-center justify-between border-b border-line bg-surface px-6 py-2 lg:hidden print:hidden">
+            <a href="{{ route('dashboard') }}" class="flex items-center gap-3 rounded-md text-h2 font-semibold"><x-logo class="size-8" />SIKAL</a>
+            <button type="button" data-dialog="menu-utama" class="inline-flex h-11 items-center gap-2 rounded-md px-3 font-medium text-primary"><x-icon name="menu" />Menu</button>
         </header>
 
-        <main class="mx-auto max-w-content px-6 py-8 print:max-w-none print:p-0">
-            <x-flash />
+        <dialog id="menu-utama" aria-label="Menu" class="m-0 h-dvh max-h-none w-64 max-w-none border-r border-line bg-surface p-3 text-ink shadow-dialog lg:hidden">
+            <div class="flex h-full flex-col">
+                <form method="dialog" class="mb-2 flex justify-end">
+                    <button class="inline-flex h-11 items-center gap-2 rounded-md px-3 font-medium text-primary"><x-icon name="tutup" />Tutup</button>
+                </form>
+                @include('layouts._menu')
+            </div>
+        </dialog>
 
-            <div class="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                    <h1 class="text-h1 font-semibold text-ink">@yield('title')</h1>
-                    @hasSection('description')
-                        <p class="mt-1 text-body text-muted">@yield('description')</p>
+        <main class="min-w-0 flex-1 px-6 py-8 print:p-0">
+            <div class="mx-auto max-w-content print:max-w-none">
+                <x-flash />
+
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                        <h1 class="text-h1 font-semibold text-ink">@yield('title')</h1>
+                        @hasSection('description')
+                            <p class="mt-1 text-body text-muted">@yield('description')</p>
+                        @endif
+                    </div>
+                    @hasSection('actions')
+                        <div class="flex items-center gap-3">@yield('actions')</div>
                     @endif
                 </div>
-                @hasSection('actions')
-                    <div class="flex items-center gap-3">@yield('actions')</div>
-                @endif
-            </div>
 
-            <div class="mt-8">
-                @yield('content')
+                <div class="mt-8">
+                    @yield('content')
+                </div>
             </div>
         </main>
     </body>

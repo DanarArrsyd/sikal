@@ -2,7 +2,7 @@
 
 @php
     $kelas = [
-        'inline-flex h-9 items-center justify-center rounded-md text-body font-medium transition-colors duration-150',
+        'inline-flex h-9 items-center justify-center gap-2 rounded-md text-body font-medium transition-colors duration-150',
         'disabled:cursor-not-allowed disabled:opacity-60',
         match ($variant) {
             'secondary' => 'border border-line-strong bg-surface px-4 text-ink hover:bg-canvas',

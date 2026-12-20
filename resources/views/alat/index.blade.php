@@ -6,7 +6,7 @@
 
 @if (! $belumAdaAlat)
     @section('actions')
-        <x-button :href="route('alat.create')">Tambah alat</x-button>
+        <x-button :href="route('alat.create')"><x-icon name="tambah" />Tambah alat</x-button>
     @endsection
 @endif
 
@@ -15,7 +15,7 @@
         <x-empty-state title="Belum ada alat ukur.">
             Tambahkan alat pertama untuk mulai memantau kalibrasi.
             <x-slot:action>
-                <x-button :href="route('alat.create')">Tambah alat</x-button>
+                <x-button :href="route('alat.create')"><x-icon name="tambah" />Tambah alat</x-button>
             </x-slot:action>
         </x-empty-state>
     @else
@@ -23,7 +23,7 @@
             <x-field name="q" label="Cari kode atau nama" type="search" :value="$filter['q']" maxlength="100" autocomplete="off" class="w-72" />
             <x-field name="status" label="Status" type="select" placeholder="Semua status" :options="App\Models\AlatUkur::STATUS" :value="$filter['status']" class="w-40" />
             <x-field name="tipe" label="Tipe" type="select" placeholder="Semua tipe" :options="App\Models\AlatUkur::TIPE" :value="$filter['tipe']" class="w-40" />
-            <x-button variant="secondary">Terapkan</x-button>
+            <x-button variant="secondary"><x-icon name="cari" />Terapkan</x-button>
             @if ($adaFilter)
                 <x-button variant="link" :href="route('alat.index')">Reset</x-button>
             @endif

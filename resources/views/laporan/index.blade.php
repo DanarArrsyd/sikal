@@ -8,7 +8,7 @@
     @endsection
 
     @section('actions')
-        <x-button type="button" data-print class="print:hidden">Cetak</x-button>
+        <x-button type="button" data-print class="print:hidden"><x-icon name="cetak" />Cetak</x-button>
     @endsection
 @endif
 

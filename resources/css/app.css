@@ -7,6 +7,9 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/* Berlaku di dalam sidebar tetap saat dikecilkan. Versi dialog di layar sempit tidak terpengaruh. */
+@custom-variant kecil (&:is([data-sidebar='kecil'] [data-sidebar-tetap], [data-sidebar='kecil'] [data-sidebar-tetap] *));
+
 /* Token dari docs/DESIGN.md bagian 2–4. Blade hanya memakai kelas dari token ini. */
 @theme {
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -20,6 +23,9 @@
     --color-row-hover: #f8fafc;
     --color-primary: #1f4e79;
     --color-primary-hover: #183e61;
+    --color-primary-soft: #e8eef4;
+    --color-primary-pale: #dce7f1;
+    --color-primary-light: #8fb3d3;
     --color-danger: #b42318;
 
     --color-overdue: #b42318;
@@ -44,12 +50,17 @@
     --text-help--line-height: 18px;
     --text-badge: 12px;
     --text-badge--line-height: 16px;
-    --text-stat: 28px;
-    --text-stat--line-height: 36px;
+    --text-angka: 36px;
+    --text-angka--line-height: 40px;
+    --text-sambutan: 36px;
+    --text-sambutan--line-height: 44px;
+    --text-pengantar: 16px;
+    --text-pengantar--line-height: 24px;
 
     --container-content: 1200px;
     --container-form: 640px;
     --container-login: 360px;
+    --container-sidebar: 224px;
 
     --shadow-dialog: 0 8px 24px rgb(20 32 51 / 0.16);
 }
@@ -75,6 +86,12 @@
         *::after {
             transition: none !important;
         }
+    }
+}
+
+@layer components {
+    .keterangan {
+        @apply pointer-events-none fixed z-10 rounded-md bg-ink px-2.5 py-1 text-label whitespace-nowrap text-surface print:hidden;
     }
 }
 
