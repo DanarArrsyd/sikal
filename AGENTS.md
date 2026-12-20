@@ -27,7 +27,7 @@ Agent yang tidak mendukung skill tetap membaca file `SKILL.md` di atas sebagai d
 
 1. **Audit dulu, ubah kemudian.** Baca kode dan struktur repo yang ada sebelum menulis. Jangan mengarang nama file, route, kolom, atau method yang belum dicek.
 2. **Rencana dulu.** Untuk perubahan lebih dari satu file, tulis rencana singkat (file yang disentuh, alasan, cara uji), lalu tunggu persetujuan pemilik task.
-3. **Scope terkunci.** Hanya fitur F-01 s.d. F-12 di `docs/PRD.md`. Fitur di bagian "Di luar lingkup" tidak boleh dibuat, termasuk "sekalian".
+3. **Scope terkunci.** Hanya fitur F-01 s.d. F-13 di `docs/PRD.md`. Fitur di bagian "Di luar lingkup" tidak boleh dibuat, termasuk "sekalian".
 4. **Stack terkunci.** Jangan mengganti framework, database, atau menambah package Composer/NPM tanpa ADR baru di `docs/DECISIONS.md` yang disetujui Danar.
 5. **Perubahan kecil dan bertahap.** Satu task = satu branch = satu PR. Jangan merusak route, migration, atau test yang sudah ada.
 6. **Test wajib hijau.** `php artisan test` harus lulus sebelum PR dibuka.

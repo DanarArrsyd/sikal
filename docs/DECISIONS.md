@@ -54,3 +54,17 @@ Format ADR baru: salin blok terakhir, naikkan nomornya, isi Konteks, Keputusan, 
 - **Konteks:** Test harus cepat dan bisa jalan tanpa DB eksternal.
 - **Keputusan:** Pakai konfigurasi `phpunit.xml` bawaan Laravel (`DB_CONNECTION=sqlite`, `DB_DATABASE=:memory:`).
 - **Konsekuensi:** Kode tidak boleh memakai fungsi SQL khusus MariaDB. Lihat ADR-004.
+
+## ADR-008 — Label QR dengan bacon/bacon-qr-code
+
+- **Status:** Diterima (20 Des 2026)
+- **Konteks:** Danar menambahkan label QR ke lingkup (F-13). QR harus bisa dibuat tanpa internet dan tercetak tajam.
+- **Keputusan:** Package `bacon/bacon-qr-code` v3, keluaran SVG (tidak butuh ekstensi GD atau Imagick). QR berisi alamat `/cek/{kode}`, bukan data alat. Halaman itu bisa dibuka tanpa login, hanya baca, dan dibatasi 60 permintaan per menit. Alamat dasarnya dari `QR_URL` di `.env`, karena `localhost` tidak bisa dibuka dari HP.
+- **Konsekuensi:** Status hasil scan selalu terbaru dan label tidak perlu dicetak ulang setelah kalibrasi. HP harus satu jaringan dengan server. Siapa pun di jaringan itu bisa melihat status alat, jadi halaman scan tidak menampilkan merek dan keterangan. Kalau `QR_URL` berubah, label lama harus dicetak ulang.
+
+## ADR-009 — Tampilan bergaya shadcn/ui tanpa library-nya
+
+- **Status:** Diterima (20 Des 2026)
+- **Konteks:** Danar meminta tampilan modern seperti shadcn/ui dan aksi berupa ikon. shadcn/ui adalah komponen React, sedangkan SIKAL memakai Blade (ADR-001).
+- **Keputusan:** Tetap Blade + Tailwind dengan token DESIGN. Ikon diambil dari Phosphor (lisensi MIT) dan disalin ke komponen `icon`, hanya yang dipakai. Navigasi pindah ke sidebar kiri yang bisa dikecilkan.
+- **Konsekuensi:** Tidak ada dependency front-end baru. Menambah ikon berarti menyalin path SVG ke satu file.

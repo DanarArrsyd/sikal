@@ -51,6 +51,7 @@ Palet turunan tema Industrial Blue SINNIC: satu biru untuk aksi, netral untuk st
 | `--surface` | `#FFFFFF` | Panel, tabel, form |
 | `--primary` | `#1F4E79` | Tombol utama, link, focus ring, menu aktif |
 | `--primary-hover` | `#183E61` | Hover tombol utama |
+| `--primary-soft` | `#E8EEF4` | Latar menu aktif dan tombol ikon saat disorot |
 | `--danger` | `#B42318` | Tombol hapus (hanya di dialog konfirmasi) |
 
 ### 2.2 Status
@@ -109,30 +110,42 @@ Alasan: konsisten dengan sistem internal yang sudah dibuat sebelumnya (SINNIC), 
 
 ## 5. Kerangka halaman
 
-Hanya tiga menu, jadi navigasi memakai bar atas, bukan sidebar.
+Navigasi memakai sidebar kiri yang bisa dikecilkan (keputusan Danar, 20 Des 2026, ADR-009).
 
 ```
-┌──────────────────────────────────────────────────────────────┐
-│ SIKAL   Dashboard   Alat Ukur   Laporan        Admin QC  Keluar │
-├──────────────────────────────────────────────────────────────┤
-│ [pesan sukses / error]                                         │
-│ Judul halaman                                 [Aksi utama]     │
-│ Keterangan singkat                                             │
-│                                                                │
-│ Isi halaman                                                    │
-└──────────────────────────────────────────────────────────────┘
+┌────────────┬─────────────────────────────────────────────────┐
+│ [logo] SIKAL│ [pesan sukses / error]                          │
+│ ▣ Dashboard │ Judul halaman                    [Aksi utama]   │
+│ ▣ Alat ukur │ Keterangan singkat                              │
+│ ▣ Laporan   │                                                 │
+│             │ Isi halaman                                     │
+│ Admin QC    │                                                 │
+│ Keluar      │                                                 │
+│ Kecilkan    │                                                 │
+└────────────┴─────────────────────────────────────────────────┘
 ```
 
-- Nama aplikasi "SIKAL" berupa teks, berat 600. Tidak ada logo ikon.
-- Menu aktif: teks `--primary` + garis bawah 2 px. Ini menandai state nyata, bukan dekorasi.
-- "Keluar" adalah tombol form `POST /logout`, tampil seperti link.
+| Keadaan | Lebar | Isi |
+|---|---|---|
+| Lebar | 224 px | Ikon dan teks |
+| Kecil | 64 px | Ikon saja. Nama menu muncul saat disorot atau difokus |
+| Layar di bawah 1024 px | Bar atas | Tombol "Menu" membuka sidebar lebar sebagai dialog. Esc menutup |
+
+- Pilihan lebar atau kecil diingat di browser itu.
+- Menu aktif: teks dan ikon `--primary` di atas `--primary-soft`. Ini menandai state nyata, bukan dekorasi.
+- "Keluar" adalah tombol form `POST /logout`.
+
+### 5.1 Logo
+
+Dua rahang jangka sorong mengapit benda kerja (Logo 3). Dipakai bersama teks "SIKAL" berat 600. Di sidebar kecil dan favicon, logo berdiri sendiri. Versi warna: kotak `--primary` dengan rahang putih, atau kotak putih di atas `--primary`.
 
 ## 6. Halaman
 
 ### 6.1 Login
 
-- Kolom tunggal selebar 360 px, di tengah layar, di atas `--canvas`.
-- Isi: "SIKAL", satu kalimat "Kontrol kalibrasi alat ukur", field email, field password, tombol "Masuk".
+- Dua panel. Kiri latar `--primary`: logo, judul "Ukuran yang benar dimulai dari alat yang terkalibrasi.", lalu "Catat semua alat ukur di satu tempat, lihat yang jatuh tempo, dan cetak daftarnya saat audit." Kanan: form selebar maksimal 360 px.
+- Di bawah 1024 px panel biru hilang, logo pindah ke atas form.
+- Form: judul "Masuk", field email, field password, tombol "Masuk".
 - Placeholder jujur: `email@contoh.com`. Jangan mengisi kredensial di placeholder.
 - Login gagal: pesan di atas form, "Email atau password salah." Isi field email tetap ada.
 - Terlalu banyak percobaan: "Terlalu banyak percobaan. Coba lagi dalam N detik."
@@ -142,21 +155,21 @@ Hanya tiga menu, jadi navigasi memakai bar atas, bukan sidebar.
 Tujuan: admin langsung melihat alat yang perlu tindakan.
 
 ```
-Dashboard
-12 alat terdaftar · per 17 Des 2026
+Dashboard                                           [+ Tambah alat]
+12 alat terdaftar · per 20 Des 2026
 
-┌ Overdue ───┐ ┌ Segera ────┐ ┌ Aman ──────┐
-│ 4          │ │ 3          │ │ 5          │
-│ Lihat →    │ │ Lihat →    │ │ Lihat →    │
-└────────────┘ └────────────┘ └────────────┘
+│ 4 Overdue                │ 3 Segera              │ 5 Aman               │
 
 Perlu tindakan (7)
-Kode | Nama alat | Lokasi | Jatuh tempo | Sisa hari | Status | [Tandai sudah dikalibrasi]
+[Cari kode atau nama                                   ] [Cari] Semua alat
+Nama alat             | Lokasi  | Status  | Jatuh tempo  | [✓ Tandai] mata pensil QR sampah
+AU-011 · rentang ukur |         |         | Lewat 90 hari|
 ```
 
-- Tiga ubin adalah link ke `/alat?status=...`. Ubin memakai latar dan border warna status. Angka harus nyata dari database.
+- Ringkasan satu baris berisi tiga link ke `/alat?status=...`. Hanya angkanya yang berwarna status. Angka harus nyata dari database.
 - Tidak ada grafik. Satu tabel sudah menjawab pertanyaan utama.
 - Tabel "Perlu tindakan" berisi Overdue dan Segera, diurutkan dari jatuh tempo terdekat (Overdue paling atas).
+- Pencarian di dashboard membuka daftar alat dengan kata kunci itu.
 - Keadaan kosong: "Semua alat masih dalam masa kalibrasi. Jatuh tempo terdekat: AU-007, 12 Feb 2027."
 
 ### 6.3 Daftar alat
@@ -166,15 +179,15 @@ Alat Ukur                                       [Tambah alat]
 [Cari kode atau nama ....] [Status ▾] [Tipe ▾] [Terapkan] Reset
 Menampilkan 1–10 dari 12 alat
 
-Kode   | Nama alat               | Lokasi  | Jatuh tempo | Sisa hari    | Status  |
-AU-004 | Mikrometer              | Line B  | 02 Des 2026 | Lewat 15 hari| Overdue | Lihat · Ubah
-       | Mikrometer · 0–25 mm    |         |             |              |         |
+Nama alat          | Lokasi  | Status  | Jatuh tempo   | Aksi
+Mikrometer Luar    | Line B  | Overdue | 05 Des 2026   | mata pensil QR   sampah
+AU-004 · 0–25 mm   |         |         | Lewat 15 hari |
 ```
 
 - Kolom dipilih dari keputusan admin: kapan jatuh tempo dan seberapa mendesak.
-- Baris kedua di kolom nama (tipe · rentang ukur) berwarna `--muted`.
-- Sisa hari rata kanan. Nilai negatif ditulis "Lewat N hari" dengan warna Overdue.
-- Aksi berupa link teks "Lihat" dan "Ubah". Hapus hanya ada di halaman detail supaya tidak salah klik di tabel.
+- Baris kedua di kolom nama (kode · rentang ukur) berwarna `--muted`.
+- Jatuh tempo rata kanan, sisa hari di bawahnya. Nilai negatif ditulis "Lewat N hari" dengan warna Overdue.
+- Aksi berupa ikon: mata (lihat), pensil (ubah), QR (label), tong sampah (hapus). Hapus berwarna `--danger`, diberi jarak, dan selalu lewat dialog konfirmasi.
 - Filter yang aktif tetap terisi setelah halaman dimuat ulang. Paginasi membawa parameter filter.
 - Hasil filter kosong: "Tidak ada alat dengan kata kunci 'xyz'." + link "Reset filter".
 - Hasil kosong dari filter status atau tipe saja: "Tidak ada alat yang cocok dengan filter ini." Bila digabung dengan kata kunci: "Tidak ada alat dengan kata kunci 'xyz' pada filter ini."
@@ -232,6 +245,20 @@ Kolom 360 px seperti halaman login: kode, judul, penyebab dan langkah berikutnya
 | 500 | Terjadi kesalahan di sistem | Coba lagi. Kalau masih terjadi, hubungi pengelola SIKAL. | Ke dashboard |
 | 503 | SIKAL sedang diperbaiki | Tunggu beberapa menit, lalu muat ulang halaman ini. | Muat ulang |
 
+### 6.9 Label QR
+
+- Ukuran 70 × 37 mm, 24 label per lembar A4 (3 × 8), tanpa jarak antarlabel.
+- Isi: QR di kiri, lalu logo, kode (paling besar), nama, rentang ukur dan lokasi, dan "Pindai untuk status kalibrasi".
+- Tanggal jatuh tempo tidak dicetak, karena basi setelah kalibrasi berikutnya.
+- Garis potong putus-putus hanya di layar.
+- Kalau `QR_URL` masih `localhost`, halaman menampilkan peringatan bahwa QR tidak bisa dibuka dari HP.
+
+### 6.10 Hasil scan
+
+- Satu kolom untuk HP, tanpa login dan tanpa sidebar.
+- Isi: kode dan nama, kotak status besar beserta artinya, lalu jatuh tempo, kalibrasi terakhir, rentang ukur, dan lokasi.
+- Overdue: "Lewat N hari. Jangan dipakai sebelum dikalibrasi." Segera: "Jatuh tempo N hari lagi. Siapkan jadwal kalibrasi." Aman: "Masih dalam masa kalibrasi."
+
 ## 7. Komponen
 
 ### 7.1 Tombol
@@ -241,7 +268,8 @@ Kolom 360 px seperti halaman login: kode, judul, penyebab dan langkah berikutnya
 | Utama | Latar `--primary`, teks putih | Simpan alat, Masuk, Tandai sudah dikalibrasi |
 | Sekunder | Latar putih, border `--line-strong`, teks `--ink` | Ubah, Terapkan |
 | Bahaya | Latar `--danger`, teks putih | Hapus (hanya di dialog) |
-| Link | Teks `--primary`, tanpa latar | Batal, Reset filter, Lihat |
+| Link | Teks `--primary`, tanpa latar | Batal, Reset filter |
+| Ikon | 36 × 36 px, tanpa latar, latar `--primary-soft` saat disorot | Lihat, Ubah, Label QR, Hapus |
 
 - Tinggi 36 px, padding horizontal 16 px.
 - Label berupa kata kerja yang spesifik. Hindari "Submit" atau "OK".
@@ -266,11 +294,24 @@ Kolom 360 px seperti halaman login: kode, judul, penyebab dan langkah berikutnya
 - Header latar `--canvas`, teks 13 px berat 500.
 - Baris dipisah garis `--line`. Tanpa zebra.
 - Hover baris: latar `#F8FAFC`.
-- Layar sempit: tabel dibungkus `overflow-x: auto`, kolom kode tetap terlihat.
+- Layar sempit: tabel dibungkus `overflow-x: auto`, kolom nama tetap terlihat.
 
 ### 7.5 Ikon
 
-Tidak ada ikon di versi ini. Semua aksi memakai label teks. Kalau nanti dibutuhkan, pilih satu set dan catat alasannya di dokumen ini.
+Satu set: Phosphor, gaya regular, 20 px, lisensi MIT. Dipilih karena bentuknya terisi dan tetap jelas di 20 px, bukan karena bawaan shadcn/ui (Lucide). Hanya ikon yang dipakai yang disalin ke komponen `icon`.
+
+| Ikon | Arti |
+|---|---|
+| Mata | Lihat detail |
+| Pensil | Ubah |
+| QR | Cetak label QR |
+| Tong sampah | Hapus |
+| Centang | Tandai sudah dikalibrasi |
+| Tambah, kaca pembesar, printer | Menemani teks di tombol |
+| Kotak, rahang, dokumen, keluar, panel | Menu sidebar |
+
+- Tombol berisi ikon saja wajib punya `aria-label` yang menyebut alatnya ("Ubah AU-004") dan keterangan yang muncul saat disorot atau difokus.
+- Aksi utama dan isi dialog tetap memakai teks.
 
 ## 8. Teks antarmuka
 
@@ -297,18 +338,19 @@ Tidak ada ikon di versi ini. Semua aksi memakai label teks. Kalau nanti dibutuhk
 - Ubin statistik dengan angka atau persentase karangan, termasuk delta "+12%".
 - Grafik yang tidak menjawab pertanyaan spesifik.
 - Menu titik tiga di setiap baris.
-- Sidebar untuk tiga menu.
 - Emoji dan ikon "AI" (sparkle, petir, robot).
 - Animasi masuk, loop, atau skeleton.
 - Data contoh bergaya "John Doe" atau "Lorem ipsum".
 
 ## 11. Checklist sebelum code freeze (29 Des)
 
-- [x] Semua halaman memakai token warna di bagian 2. Tidak ada hex lain di Blade.
-- [x] Satu tombol utama per layar.
-- [x] Status selalu punya teks, bukan hanya warna.
-- [x] Keadaan kosong, filter kosong, dan error validasi sudah dicek di setiap halaman.
+Diulang setelah perubahan tampilan 20 Des 2026 (T-19, T-20).
+
+- [ ] Semua halaman memakai token warna di bagian 2. Tidak ada hex lain di Blade.
+- [ ] Satu tombol utama per layar.
+- [ ] Status selalu punya teks, bukan hanya warna.
+- [ ] Keadaan kosong, filter kosong, dan error validasi sudah dicek di setiap halaman.
 - [ ] Laporan tercetak rapi di A4 (cek lewat Print Preview).
-- [x] Seluruh alur demo bisa dijalankan hanya dengan keyboard.
-- [x] Kontras diperiksa dengan alat kontras.
-- [x] Tampilan dicek di lebar 1280 px (laptop demo) dan 768 px.
+- [ ] Seluruh alur demo bisa dijalankan hanya dengan keyboard.
+- [ ] Kontras diperiksa dengan alat kontras.
+- [ ] Tampilan dicek di lebar 1280 px (laptop demo) dan 768 px.

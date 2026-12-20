@@ -28,11 +28,13 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-11 | Laporan cetak | C (dikerjakan A) | T-09 | 26 Des | Selesai | [#10](https://github.com/DanarArrsyd/sikal/pull/10) |
 | T-12 | Feature test auth, CRUD, validasi, filter, laporan | D (dikerjakan A) | T-03, T-07, T-09 | 27 Des | Selesai | [#12](https://github.com/DanarArrsyd/sikal/pull/12) |
 | T-13 | Polish UI + keadaan kosong/error di semua halaman | A, B, C | T-07–T-11 | 28 Des | Dikerjakan | [#13](https://github.com/DanarArrsyd/sikal/pull/13) |
-| T-14 | Uji manual + tabel pengujian | D | T-13 | 29 Des | Belum | |
+| T-14 | Uji manual + tabel pengujian | D | T-13, T-19, T-20 | 29 Des | Belum | |
 | T-15 | Laporan PDF 3–5 hlm | D (+ semua) | T-14 | 31 Des | Belum | |
 | T-16 | Slide 5–7 | D (+ semua) | T-14 | 31 Des | Belum | |
 | T-17 | Video demo 3–5 menit | D | T-14 | 1 Jan | Belum | |
 | T-18 | Gladi resik 2x + cek laptop demo | Semua | T-15–T-17 | 3 Jan | Belum | |
+| T-19 | Tampilan baru: logo, sidebar, login, dashboard, ikon | A | T-13 | 22 Des | Dikerjakan | |
+| T-20 | Label QR dan halaman hasil scan (F-13) | A | T-19 | 24 Des | Belum | |
 
 ## Detail dan acceptance criteria
 
@@ -101,7 +103,16 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 - Checklist `DESIGN.md` bagian 11.
 
 ### T-14 — Uji manual
+- Mulai setelah T-19 dan T-20 di-merge, supaya screenshot memakai tampilan final.
 - Tabel pengujian lengkap di `TESTING.md` bagian 6, dengan screenshot.
 
 ### T-15 s.d. T-18
 - Mengikuti `DEMO.md`.
+
+### T-19 — Tampilan baru
+- DESIGN bagian 5, 6.1 sampai 6.3, dan 7.5 (ADR-009).
+- **Selesai bila:** semua halaman memakai sidebar, pilihan lebar sidebar bertahan setelah pindah halaman, dan semua ikon bisa dipakai lewat keyboard.
+
+### T-20 — Label QR
+- F-13, DESIGN 6.9 dan 6.10 (ADR-008).
+- **Selesai bila:** skenario PRD 13 dan 14 berjalan, dan status hasil scan sama dengan di aplikasi.

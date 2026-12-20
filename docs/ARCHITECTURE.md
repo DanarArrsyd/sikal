@@ -148,7 +148,7 @@ Route model binding memakai `id`. Model `AlatUkur` dipetakan ke parameter `{alat
 
 ```
 resources/views/
-  layouts/app.blade.php        # bar atas, flash, slot konten
+  layouts/app.blade.php        # sidebar, flash, slot konten
   layouts/guest.blade.php      # halaman login
   components/
     button.blade.php           # varian: primary|secondary|danger|link
