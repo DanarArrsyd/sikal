@@ -2,7 +2,7 @@
 Updated: 2026-12-20 by Claude Code (Opus 5.5)
 
 ## Goal
-T-01..T-05 dan T-07..T-09 sudah di-merge ke main. T-10 sudah di-merge. T-11 sudah di-merge; semua fitur PRD F-01..F-12 ada di main. T-06 sudah di-merge. Berikutnya T-12 (D), lalu T-13.
+T-01..T-05 dan T-07..T-09 sudah di-merge ke main. T-10 sudah di-merge. T-11 sudah di-merge; semua fitur PRD F-01..F-12 ada di main. T-06 sudah di-merge. T-12 siap review. Berikutnya T-13 (A, B, C) dan T-14 (D).
 
 ## Done
 - T-01 di PR #1 (branch `feat/T-01-skeleton`): skeleton Laravel 13.48, Docker app/db/node, port db 127.0.0.1:3307
@@ -29,12 +29,13 @@ T-01..T-05 dan T-07..T-09 sudah di-merge ke main. T-10 sudah di-merge. T-11 suda
 - T-10 di PR #9 (branch `feat/T-10-dashboard`, dari main): dashboard, komponen tabel-alat dan ubin-status, DashboardTest. Milik C, dikerjakan A.
 - T-11 di PR #10 (branch `feat/T-11-laporan`, dari main): /laporan, gaya cetak A4, LaporanTest. Milik C, dikerjakan A.
 - T-06 di PR #11 (branch `feat/T-06-test-status`, dari main): AlatUkurStatusTest. Milik D, dikerjakan A.
+- T-12 di PR #12 (branch `feat/T-12-feature-test`, dari main): AlurDemoTest, validasi lengkap, filter tipe. Milik D, dikerjakan A.
 
 ## In progress
-- Tidak ada PR terbuka. PR #1–#11 di-squash ke main pada 20 Des 2026; mulai task baru dari main terbaru.
+- PR #12 menunggu review. PR #1–#11 di-squash ke main pada 20 Des 2026; mulai task baru dari main terbaru.
 
 ## Next step
-1. T-12 cek ulang cakupan TESTING.md, T-13 polish UI.
+1. T-13 polish UI (checklist DESIGN bagian 11), lalu T-14 uji manual dengan screenshot.
 
 ## Decisions
 - Service `app` tanpa `env_file`: kalau ada, env `.env` mengalahkan phpunit.xml dan test menghapus data MariaDB.
