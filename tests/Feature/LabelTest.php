@@ -101,6 +101,14 @@ class LabelTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_halaman_label_dicetak_tanpa_margin(): void
+    {
+        AlatUkur::factory()->create();
+
+        // Dengan margin, Safari mengecilkan label dari 70 × 37 mm.
+        $this->actingAs(User::factory()->create())->get(route('label'))->assertSee('@page { margin: 0; }', false);
+    }
+
     public function test_hasil_scan_ikut_berubah_setelah_alat_dikalibrasi(): void
     {
         $alat = AlatUkur::factory()->overdue()->create();

@@ -33,6 +33,9 @@
             <p class="text-muted">Di dialog cetak, pilih kertas A4, margin "None", dan skala 100%.</p>
         </div>
 
+        {{-- Di sini, bukan "@page label" di app.css: Safari tidak mendukung halaman bernama, jadi margin laporan ikut dipakai dan label mengecil. --}}
+        <style>@@page { margin: 0; }</style>
+
         <div class="overflow-x-auto print:overflow-visible">
             <div class="lembar-label">
                 @foreach ($daftarAlat as $alat)

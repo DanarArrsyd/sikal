@@ -219,7 +219,6 @@
     grid-template-columns: repeat(3, 70mm);
     width: 210mm;
     background: var(--color-surface);
-    page: label;
 }
 
 .label-alat {
@@ -273,11 +272,6 @@
 @page {
     size: A4 portrait;
     margin: 15mm 12mm;
-}
-
-@page label {
-    size: A4 portrait;
-    margin: 0;
 }
 
 @media print {
