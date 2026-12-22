@@ -36,10 +36,10 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-19 | Tampilan baru: logo, sidebar, login, dashboard, ikon | A | T-13 | 22 Des | Selesai | [#15](https://github.com/DanarArrsyd/sikal/pull/15) |
 | T-20 | Label QR dan halaman hasil scan (F-13) | A | T-19 | 24 Des | Selesai | [#16](https://github.com/DanarArrsyd/sikal/pull/16) |
 | T-21 | Bar bawah dan Scan QR di layar kecil | A | T-20 | 24 Des | Selesai | [#17](https://github.com/DanarArrsyd/sikal/pull/17) |
-| T-22 | Tema navy: token, sidebar, bar, login, dropdown | A | T-21 | 23 Des | Review | [#20](https://github.com/DanarArrsyd/sikal/pull/20) |
-| T-23 | Dashboard tanpa tombol Tandai, filter tab status | A | T-22 | 24 Des | Review | [#21](https://github.com/DanarArrsyd/sikal/pull/21) |
-| T-24 | Form tambah dan ubah dua panel | A | T-22 | 26 Des | Review | [#22](https://github.com/DanarArrsyd/sikal/pull/22) |
-| T-25 | Laporan cetak resmi | A | T-22 | 27 Des | Review | [#23](https://github.com/DanarArrsyd/sikal/pull/23) |
+| T-22 | Tema navy: token, sidebar, bar, login, dropdown | A | T-21 | 23 Des | Selesai | [#20](https://github.com/DanarArrsyd/sikal/pull/20) |
+| T-23 | Dashboard tanpa tombol Tandai, filter tab status | A | T-22 | 24 Des | Selesai | [#21](https://github.com/DanarArrsyd/sikal/pull/21) |
+| T-24 | Form tambah dan ubah dua panel | A | T-22 | 26 Des | Selesai | [#22](https://github.com/DanarArrsyd/sikal/pull/22) |
+| T-25 | Laporan cetak resmi | A | T-22 | 27 Des | Selesai | [#23](https://github.com/DanarArrsyd/sikal/pull/23) |
 
 ## Detail dan acceptance criteria
 
