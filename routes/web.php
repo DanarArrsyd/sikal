@@ -4,6 +4,7 @@ use App\Http\Controllers\AlatUkurController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CekAlatController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\KalibrasiController;
 use App\Http\Controllers\LabelController;
 use App\Http\Controllers\LaporanController;
 use Illuminate\Http\Request;
@@ -21,7 +22,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
     Route::get('/', DashboardController::class)->name('dashboard');
     Route::resource('alat', AlatUkurController::class)->parameters(['alat' => 'alat']);
-    Route::patch('/alat/{alat}/kalibrasi', [AlatUkurController::class, 'kalibrasi'])->name('alat.kalibrasi');
+    Route::resource('alat.kalibrasi', KalibrasiController::class)->except(['index', 'show'])
+        ->parameters(['alat' => 'alat', 'kalibrasi' => 'riwayat']);
     Route::get('/laporan', LaporanController::class)->name('laporan');
     Route::get('/label', LabelController::class)->name('label');
 });

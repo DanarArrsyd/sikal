@@ -42,11 +42,11 @@ class AlurDemoTest extends TestCase
         $this->followingRedirects()->put(route('alat.update', $alatBaru), ['lokasi' => 'QC Room'] + $data)
             ->assertSeeText('Alat AU-013 berhasil diperbarui.')->assertSeeText('QC Room');
 
-        // 6. Tandai satu alat Overdue.
+        // 6. Catat kalibrasi satu alat Overdue.
         $overdue = AlatUkur::where('kode', 'AU-004')->sole();
         $this->assertSame('Overdue', $overdue->status);
-        $this->followingRedirects()->from(route('alat.show', $overdue))->patch(route('alat.kalibrasi', $overdue))
-            ->assertSeeText('AU-004 ditandai sudah dikalibrasi. Jatuh tempo berikutnya 04 Jul 2027.')
+        $this->followingRedirects()->post(route('alat.kalibrasi.store', $overdue), ['tanggal' => '2027-01-04', 'pelaksana' => 'Lab Kalibrasi A'])
+            ->assertSeeText('Kalibrasi AU-004 tanggal 04 Jan 2027 tercatat. Jatuh tempo berikutnya 04 Jul 2027.')
             ->assertSeeText('Aman');
 
         // 7. Hapus alat yang baru ditambah.

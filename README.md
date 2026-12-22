@@ -10,7 +10,7 @@ SIKAL mencatat alat ukur produksi dan menghitung jadwal kalibrasinya. Setiap ala
 - Tambah, lihat, ubah, hapus alat ukur
 - Cari berdasarkan kode/nama, filter status dan tipe
 - Dashboard alat yang perlu tindakan
-- Tandai alat sudah dikalibrasi
+- Catat kalibrasi dan lihat riwayatnya per alat
 - Laporan siap cetak
 - Label QR per alat, scan untuk melihat status kalibrasi
 

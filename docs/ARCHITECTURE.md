@@ -65,7 +65,8 @@ class AlatUkur extends Model
 
     // accessor: status (Overdue|Segera|Aman), sisa_hari (int, bisa negatif)
     // scope: cari($q), status($status), tipe($tipe), perluTindakan()
-    // aksi: tandaiDikalibrasi() -> set tgl ke today, save
+    // relasi: riwayat() -> catatan kalibrasi, terbaru di atas
+    // aksi: catatKalibrasi($data), ubahKalibrasi($catatan, $data), hapusKalibrasi($catatan)
 }
 ```
 
@@ -113,13 +114,17 @@ POST /alat
  → redirect /alat + flash "Alat AU-013 berhasil ditambahkan."
 ```
 
-### 4.3 Tandai dikalibrasi
+### 4.3 Catat kalibrasi
 
 ```
-PATCH /alat/{alat}/kalibrasi
- → $alat->tandaiDikalibrasi()
- → redirect back + flash "AU-004 ditandai sudah dikalibrasi. Jatuh tempo berikutnya 17 Jun 2027."
+POST /alat/{alat}/kalibrasi
+ → KalibrasiRequest (tanggal tidak boleh besok, satu catatan per tanggal)
+ → $alat->catatKalibrasi($data)
+     satu transaksi: simpan catatan, lalu samakan tanggal dan jatuh tempo alat dengan catatan terbaru
+ → redirect ke detail + flash "Kalibrasi AU-004 tanggal 17 Des 2026 tercatat. Jatuh tempo berikutnya 17 Jun 2027."
 ```
+
+Tabel `riwayat_kalibrasi` hanya diubah lewat tiga method di `AlatUkur` (ADR-011). Menambah alat otomatis membuat catatan awal.
 
 ### 4.4 Label dan hasil scan
 
@@ -149,8 +154,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
     Route::resource('alat', AlatUkurController::class)
         ->parameters(['alat' => 'alat']);
-    Route::patch('/alat/{alat}/kalibrasi', [AlatUkurController::class, 'kalibrasi'])
-        ->name('alat.kalibrasi');
+    Route::resource('alat.kalibrasi', KalibrasiController::class)->except(['index', 'show'])
+        ->parameters(['alat' => 'alat', 'kalibrasi' => 'riwayat']);
     Route::get('/laporan', LaporanController::class)->name('laporan');
     Route::get('/label', LabelController::class)->name('label');
 });
@@ -187,6 +192,7 @@ resources/views/
   auth/login.blade.php
   dashboard.blade.php
   alat/index|create|edit|show|_form.blade.php
+  kalibrasi/form.blade.php     # catat dan ubah catatan kalibrasi
   laporan/index.blade.php
   label/index.blade.php        # lembar label siap cetak
   cek/show.blade.php           # hasil scan, tanpa login

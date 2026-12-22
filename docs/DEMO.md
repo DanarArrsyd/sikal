@@ -8,7 +8,7 @@ Panduan presentasi UAS: 7 menit presentasi + demo, 3 menit tanya jawab. Senin, 4
 |---|---|---|
 | 0:00–0:45 | Slide 1–2: judul, anggota, masalah, tujuan, pengguna | A |
 | 0:45–1:30 | Slide 3: fitur utama + alur sistem, cara status dihitung | A |
-| 1:30–3:00 | Demo: login, dashboard, tambah (dengan validasi), ubah, tandai dikalibrasi, hapus | B |
+| 1:30–3:00 | Demo: login, dashboard, tambah (dengan validasi), ubah, catat kalibrasi, hapus | B |
 | 3:00–4:15 | Demo: cari, filter status, laporan cetak, scan label QR, logout | C |
 | 4:15–5:30 | Slide 5: hasil pengujian + capaian | D |
 | 5:30–6:30 | Slide 6: keterbatasan + rencana pengembangan | D |
@@ -34,7 +34,7 @@ Data sudah di-seed segar pagi hari presentasi.
 4. Reset → cari "mikrometer".
 5. Tambah alat: isi interval `0` → tunjukkan error → perbaiki → simpan → flash sukses.
 6. Ubah lokasi alat baru → simpan.
-7. Buka AU-004 (overdue) → **Tandai sudah dikalibrasi** → status berubah ke Aman.
+7. Buka AU-004 (overdue) → **Catat kalibrasi** → isi "Lab Kalibrasi A" → simpan → status berubah ke Aman dan riwayatnya bertambah.
 8. Hapus alat yang baru dibuat → konfirmasi.
 9. Laporan → Print Preview.
 10. Scan label AU-004 yang sudah dicetak dengan kamera HP → halaman status terbuka tanpa login dan menampilkan Aman, sama dengan di aplikasi.

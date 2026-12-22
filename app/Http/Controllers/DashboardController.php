@@ -9,7 +9,7 @@ class DashboardController extends Controller
 {
     public function __invoke(): View
     {
-        $perluTindakan = AlatUkur::perluTindakan()->orderBy('kode')->get();
+        $perluTindakan = AlatUkur::perluTindakan()->withCount('riwayat')->orderBy('kode')->get();
 
         return view('dashboard', [
             // Scope yang sama dengan filter di daftar alat, jadi angka ubin selalu cocok dengan hasil filter.

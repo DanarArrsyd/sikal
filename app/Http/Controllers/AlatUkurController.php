@@ -18,7 +18,7 @@ class AlatUkurController extends Controller
 
         $tanpaStatus = AlatUkur::query()->cari($filter['q'])->tipe($filter['tipe']);
 
-        $daftarAlat = $tanpaStatus->clone()->status($filter['status'])
+        $daftarAlat = $tanpaStatus->clone()->status($filter['status'])->withCount('riwayat')
             ->orderBy('jatuh_tempo')->orderBy('kode')
             ->paginate(self::PER_HALAMAN)->withQueryString();
 
@@ -71,7 +71,7 @@ class AlatUkurController extends Controller
 
     public function show(AlatUkur $alat): View
     {
-        return view('alat.show', ['alat' => $alat]);
+        return view('alat.show', ['alat' => $alat->load('riwayat')->loadCount('riwayat')]);
     }
 
     public function edit(AlatUkur $alat): View
@@ -94,15 +94,5 @@ class AlatUkurController extends Controller
 
         return redirect()->route('alat.index')
             ->with('success', "Alat {$alat->kode} berhasil dihapus.");
-    }
-
-    public function kalibrasi(AlatUkur $alat): RedirectResponse
-    {
-        $jatuhTempo = $alat->tandaiDikalibrasi()->jatuh_tempo->translatedFormat('d M Y');
-
-        return back()->with(
-            'success',
-            "{$alat->kode} ditandai sudah dikalibrasi. Jatuh tempo berikutnya {$jatuhTempo}.",
-        );
     }
 }

@@ -33,7 +33,7 @@ class TampilanTest extends TestCase
             ->get(route('alat.index'))
             ->assertSee('data-dialog="dialog-hapus-'.$alat->id.'"', false)
             ->assertSee('<dialog', false)
-            ->assertSeeText('Hapus AU-004 Mikrometer Luar 0–25 mm? Data tidak bisa dikembalikan.');
+            ->assertSeeText('Hapus AU-004 Mikrometer Luar 0–25 mm? Data dan 1 catatan kalibrasinya tidak bisa dikembalikan.');
     }
 
     public function test_setiap_halaman_memakai_sidebar_dengan_menu_aktif(): void
@@ -74,7 +74,7 @@ class TampilanTest extends TestCase
 
         foreach ([route('alat.create'), route('alat.edit', $alat)] as $url) {
             $this->get($url)
-                ->assertSeeInOrder(['Identitas alat', 'name="kode"', 'name="nama"', 'name="tipe"', 'name="merek"', 'name="rentang_ukur"', 'name="lokasi"', 'name="keterangan"', 'name="tgl_kalibrasi_terakhir"', 'name="interval_bulan"', 'Simpan alat'], false)
+                ->assertSeeInOrder(['Identitas alat', 'name="kode"', 'name="nama"', 'name="tipe"', 'name="merek"', 'name="rentang_ukur"', 'name="lokasi"', 'name="keterangan"', 'Kalibrasi</legend>', 'name="interval_bulan"', 'Simpan alat'], false)
                 ->assertSeeText('Jatuh tempo dan status dihitung otomatis setelah disimpan.');
         }
 

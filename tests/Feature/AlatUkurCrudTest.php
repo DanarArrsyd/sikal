@@ -40,7 +40,6 @@ class AlatUkurCrudTest extends TestCase
             'form ubah' => ['get', 'alat.edit'],
             'ubah' => ['put', 'alat.update'],
             'hapus' => ['delete', 'alat.destroy'],
-            'tandai dikalibrasi' => ['patch', 'alat.kalibrasi'],
         ];
     }
 
@@ -117,7 +116,6 @@ class AlatUkurCrudTest extends TestCase
         $this->get(route('alat.edit', $alat))
             ->assertOk()
             ->assertSee('value="AU-013"', false)
-            ->assertSee('value="2026-06-17"', false)
             ->assertSee('<option value="Mikrometer" selected>', false);
     }
 
@@ -145,37 +143,6 @@ class AlatUkurCrudTest extends TestCase
             ->assertSessionHas('success', 'Alat AU-013 berhasil dihapus.');
 
         $this->assertModelMissing($alat);
-    }
-
-    public function test_dialog_tandai_menyebut_tanggal_hari_ini_dan_jatuh_tempo_berikutnya(): void
-    {
-        $alat = AlatUkur::factory()->overdue()->create(['kode' => 'AU-004', 'interval_bulan' => 6]);
-
-        $this->get(route('alat.show', $alat))
-            ->assertSee(route('alat.kalibrasi', $alat))
-            ->assertSeeText('Tandai AU-004 sudah dikalibrasi hari ini, 17 Des 2026?')
-            ->assertSeeText('Jatuh tempo berikutnya: 17 Jun 2027.');
-    }
-
-    public function test_tandai_dikalibrasi_mengubah_status_ke_aman(): void
-    {
-        $alat = AlatUkur::factory()->overdue()->create(['kode' => 'AU-004', 'interval_bulan' => 6]);
-
-        $this->from(route('alat.show', $alat))
-            ->patch(route('alat.kalibrasi', $alat))
-            ->assertRedirect(route('alat.show', $alat))
-            ->assertSessionHas('success', 'AU-004 ditandai sudah dikalibrasi. Jatuh tempo berikutnya 17 Jun 2027.');
-
-        $alat->refresh();
-        $this->assertSame('2026-12-17', $alat->tgl_kalibrasi_terakhir->toDateString());
-        $this->assertSame('Aman', $alat->status);
-    }
-
-    public function test_tombol_tandai_hilang_bila_sudah_dikalibrasi_hari_ini(): void
-    {
-        $alat = AlatUkur::factory()->create(['tgl_kalibrasi_terakhir' => today()]);
-
-        $this->get(route('alat.show', $alat))->assertOk()->assertDontSeeText('Tandai sudah dikalibrasi');
     }
 
     public function test_alat_yang_tidak_ada_menghasilkan_404(): void
