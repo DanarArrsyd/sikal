@@ -13,9 +13,10 @@ Semua fitur F-01 s.d. F-15 sudah jadi di `main`. Tidak ada fitur baru lagi. Sisa
 - Redesign navy selesai: T-22 s.d. T-25 (PR #20 s.d. #23). Desain: docs/superpowers/specs/2026-12-22-redesign-navy-design.md.
 - F-14 riwayat kalibrasi dan F-15 pusat laporan selesai: T-26, T-27 (PR #24 s.d. #26). Desain: docs/superpowers/specs/2026-12-22-riwayat-dan-laporan-design.md.
 - Dokumen laporan bergaya formulir mutu selesai: T-28 (PR #27).
+- Label QR tercetak 70 × 37 mm di mesin Safari: T-29 (PR #29).
 
 ## In progress
-- Perbaikan ukuran cetak label (T-29, PR #29) menunggu review Danar.
+- Tidak ada kode yang sedang dikerjakan.
 
 ## Next step
 1. T-13 (B, C): clone `main`, ikuti README, jalankan alur demo PRD bagian 10, catat yang membingungkan. Belum ada laporan bahwa aplikasi jalan di laptop selain milik Danar.
