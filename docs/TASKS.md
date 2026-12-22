@@ -42,7 +42,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-25 | Laporan cetak resmi | A | T-22 | 27 Des | Selesai | [#23](https://github.com/DanarArrsyd/sikal/pull/23) |
 | T-26 | Riwayat kalibrasi: tabel, form catat, detail alat, seeder (F-14) | A | T-25 | 24 Des | Selesai | [#25](https://github.com/DanarArrsyd/sikal/pull/25) |
 | T-27 | Pusat laporan tiga jenis (F-15) | A | T-26 | 26 Des | Selesai | [#26](https://github.com/DanarArrsyd/sikal/pull/26) |
-| T-28 | Dokumen laporan bergaya formulir mutu | A | T-27 | 23 Des | Review | |
+| T-28 | Dokumen laporan bergaya formulir mutu | A | T-27 | 23 Des | Review | [#27](https://github.com/DanarArrsyd/sikal/pull/27) |
 
 ## Detail dan acceptance criteria
 
