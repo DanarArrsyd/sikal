@@ -45,11 +45,13 @@ class LaporanController extends Controller
         return $this->tampilkan('kalibrasi', 'LAP-KAL', [
             'daftarAlat' => $daftarAlat,
             'lembar' => $daftarAlat->chunk(self::BARIS_PER_LEMBAR),
-            'judul' => 'Laporan alat ukur yang harus dikalibrasi',
-            'ringkasan' => sprintf(
-                'Dari %d alat terdaftar, %d alat overdue dan %d alat jatuh tempo dalam %d hari.',
-                AlatUkur::count(), $jumlah->get('Overdue', 0), $jumlah->get('Segera', 0), AlatUkur::BATAS_SEGERA_HARI,
-            ),
+            'judul' => 'LAPORAN JATUH TEMPO KALIBRASI ALAT UKUR',
+            'info' => [
+                'Alat terdaftar' => AlatUkur::count().' unit',
+                'Overdue' => $jumlah->get('Overdue', 0).' unit',
+                'Ditampilkan' => $daftarAlat->count().' unit',
+                'Segera' => $jumlah->get('Segera', 0).' unit',
+            ],
         ]);
     }
 
@@ -71,17 +73,21 @@ class LaporanController extends Controller
             ->when(! $dipilih, fn ($alat) => $alat->filter(fn (AlatUkur $satu) => $satu->riwayat->isNotEmpty())->values());
 
         $periode = match (true) {
-            $dari && $sampai => 'periode '.$dari->translatedFormat('d M Y').' sampai '.$sampai->translatedFormat('d M Y'),
-            (bool) $dari => 'sejak '.$dari->translatedFormat('d M Y'),
-            (bool) $sampai => 'sampai '.$sampai->translatedFormat('d M Y'),
-            default => 'semua periode',
+            $dari && $sampai => $dari->translatedFormat('d M Y').' s.d. '.$sampai->translatedFormat('d M Y'),
+            (bool) $dari => 'Sejak '.$dari->translatedFormat('d M Y'),
+            (bool) $sampai => 'Sampai '.$sampai->translatedFormat('d M Y'),
+            default => 'Semua periode',
         };
 
         return $this->tampilkan('riwayat', 'RWY-KAL', [
             'daftarAlat' => $daftarAlat,
             'lembar' => LembarRiwayat::bagi($daftarAlat),
-            'judul' => 'Laporan riwayat kalibrasi alat ukur',
-            'ringkasan' => "{$daftarAlat->count()} alat, {$periode}, {$daftarAlat->sum(fn (AlatUkur $alat) => $alat->riwayat->count())} kalibrasi tercatat.",
+            'judul' => 'LAPORAN RIWAYAT KALIBRASI ALAT UKUR',
+            'info' => [
+                'Periode' => $periode,
+                'Jumlah alat' => $daftarAlat->count().' unit',
+                'Jumlah kalibrasi' => $daftarAlat->sum(fn (AlatUkur $alat) => $alat->riwayat->count()).' kali',
+            ],
             'pilihanAlat' => AlatUkur::query()->orderBy('kode')->get(['id', 'kode', 'nama']),
             'dipilih' => array_map(intval(...), $id),
             'dari' => $dari,
@@ -103,9 +109,13 @@ class LaporanController extends Controller
         return $this->tampilkan('semua', 'DFT-ALAT', [
             'daftarAlat' => $daftarAlat,
             'lembar' => $daftarAlat->chunk(self::BARIS_PER_LEMBAR),
-            'judul' => 'Laporan daftar alat ukur',
-            'ringkasan' => sprintf('Memuat %d dari %d alat terdaftar', $daftarAlat->count(), AlatUkur::count())
-                .($status ? ", status {$status}" : '').($tipe ? ", tipe {$tipe}" : '').'.',
+            'judul' => 'LAPORAN DAFTAR INDUK ALAT UKUR',
+            'info' => [
+                'Alat terdaftar' => AlatUkur::count().' unit',
+                'Status' => $status ?? 'Semua',
+                'Ditampilkan' => $daftarAlat->count().' unit',
+                'Tipe' => $tipe ?? 'Semua',
+            ],
             'status' => $status,
             'tipe' => $tipe,
             'adaFilter' => $status || $tipe,

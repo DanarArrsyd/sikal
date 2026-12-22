@@ -12,6 +12,7 @@ Semua fitur F-01 s.d. F-15 sudah jadi di `main`. Sisa pekerjaan: pengujian tim, 
 - DEMO, ARCHITECTURE, dan ADR-002 disamakan dengan kode (22 Des, branch `docs/sinkron-qr-dan-throttle`).
 - Redesign navy selesai: T-22 s.d. T-25 (PR #20 s.d. #23). Desain: docs/superpowers/specs/2026-12-22-redesign-navy-design.md.
 - F-14 riwayat kalibrasi dan F-15 pusat laporan selesai: T-26, T-27 (PR #24 s.d. #26). Desain: docs/superpowers/specs/2026-12-22-riwayat-dan-laporan-design.md.
+- Dokumen laporan bergaya formulir mutu selesai: T-28 (PR #27).
 
 ## In progress
 - Tidak ada kode yang sedang dikerjakan.

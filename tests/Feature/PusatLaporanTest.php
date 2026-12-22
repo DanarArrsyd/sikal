@@ -50,7 +50,7 @@ class PusatLaporanTest extends TestCase
         $this->alat('AU-001', ['2026-01-10']);
 
         foreach ([[], ['jenis' => 'rusak'], ['jenis' => ['riwayat']]] as $filter) {
-            $this->laporan($filter)->assertSeeText('Laporan alat ukur yang harus dikalibrasi')->assertSeeText('LAP-KAL/2026-12-17');
+            $this->laporan($filter)->assertSeeText('LAPORAN JATUH TEMPO KALIBRASI ALAT UKUR')->assertSeeText('LAP-KAL/2026-12-17');
         }
     }
 
@@ -61,10 +61,10 @@ class PusatLaporanTest extends TestCase
         $this->alat('AU-003', ['2026-04-01']);
 
         $laporan = $this->laporan(['jenis' => 'riwayat', 'alat' => [$dua->id, $satu->id]])
-            ->assertSeeText('Laporan riwayat kalibrasi alat ukur')
+            ->assertSeeText('LAPORAN RIWAYAT KALIBRASI ALAT UKUR')
             ->assertSeeText('RWY-KAL/2026-12-17')
-            ->assertSeeText('2 alat, semua periode, 4 kalibrasi tercatat.')
-            ->assertSeeTextInOrder(['AU-001 Dial Gauge', '01 Jun 2026', 'Lab Kalibrasi A', 'CAL-2026-06-01', '01 Des 2026', '01 Des 2025', '01 Jun 2025', 'Tidak tercatat', 'AU-002', '01 Mar 2026', 'Disetujui oleh']);
+            ->assertSeeTextInOrder(['Periode', 'Semua periode', 'Jumlah alat', '2 unit', 'Jumlah kalibrasi', '4 kali'])
+            ->assertSeeTextInOrder(['AU-001 Dial Gauge', '01 Jun 2026', 'Lab Kalibrasi A', 'CAL-2026-06-01', '01 Des 2026', '01 Des 2025', '01 Jun 2025', 'AU-002', '01 Mar 2026', 'Disetujui oleh']);
 
         $this->assertStringNotContainsString('AU-003', $this->lembar($laporan));
     }
@@ -75,13 +75,13 @@ class PusatLaporanTest extends TestCase
         $kosong = $this->alat('AU-002', ['2024-01-01']);
 
         $laporan = $this->laporan(['jenis' => 'riwayat', 'alat' => [$alat->id, $kosong->id], 'dari' => '2025-12-01', 'sampai' => '2026-06-01'])
-            ->assertSeeText('2 alat, periode 01 Des 2025 sampai 01 Jun 2026, 2 kalibrasi tercatat.')
+            ->assertSeeTextInOrder(['01 Des 2025 s.d. 01 Jun 2026', '2 unit', '2 kali'])
             ->assertSeeText('Tidak ada kalibrasi di periode ini.')
             ->assertSee('value="2025-12-01"', false);
         $this->assertStringNotContainsString('01 Jun 2025', $this->lembar($laporan));
 
-        $this->laporan(['jenis' => 'riwayat', 'dari' => '2026-01-01'])->assertSeeText('1 alat, sejak 01 Jan 2026, 1 kalibrasi tercatat.');
-        $this->laporan(['jenis' => 'riwayat', 'sampai' => '2025-06-01'])->assertSeeText('2 alat, sampai 01 Jun 2025, 2 kalibrasi tercatat.');
+        $this->laporan(['jenis' => 'riwayat', 'dari' => '2026-01-01'])->assertSeeTextInOrder(['Sejak 01 Jan 2026', '1 unit', '1 kali']);
+        $this->laporan(['jenis' => 'riwayat', 'sampai' => '2025-06-01'])->assertSeeTextInOrder(['Sampai 01 Jun 2025', '2 unit', '2 kali']);
     }
 
     public function test_riwayat_semua_alat_melewati_alat_tanpa_kalibrasi_di_periode_itu(): void
@@ -120,9 +120,9 @@ class PusatLaporanTest extends TestCase
         $this->alat('AU-001', ['2026-06-01']);
 
         foreach (['dari=besok', 'dari[]=x', 'sampai=2026-02-31', 'dari=01/01/2027'] as $query) {
-            $this->get('/laporan?jenis=riwayat&'.$query)->assertOk()->assertSeeText('1 alat, semua periode, 1 kalibrasi tercatat.');
+            $this->get('/laporan?jenis=riwayat&'.$query)->assertOk()->assertSeeTextInOrder(['Semua periode', '1 unit', '1 kali']);
         }
-        $this->get('/laporan?jenis=semua&status=Rusak&tipe[]=x')->assertOk()->assertSeeText('Memuat 1 dari 1 alat terdaftar.');
+        $this->get('/laporan?jenis=semua&status=Rusak&tipe[]=x')->assertOk()->assertSeeTextInOrder(['Alat terdaftar', '1 unit', 'Ditampilkan', '1 unit']);
     }
 
     public function test_riwayat_panjang_dilanjutkan_di_lembar_berikutnya(): void
@@ -131,7 +131,7 @@ class PusatLaporanTest extends TestCase
         $alat = $this->alat('AU-001', $tanggal, ['nama' => 'Dial Gauge']);
 
         $laporan = $this->laporan(['jenis' => 'riwayat', 'alat' => [$alat->id]])
-            ->assertSeeTextInOrder(['Halaman 1 dari 3', 'AU-001 Dial Gauge (lanjutan)', 'Halaman 2 dari 3', 'AU-001 Dial Gauge (lanjutan)', 'Halaman 3 dari 3']);
+            ->assertSeeTextInOrder(['1 dari 3', '2 dari 3', 'AU-001 Dial Gauge (lanjutan)', '3 dari 3', 'AU-001 Dial Gauge (lanjutan)']);
 
         $isi = $laporan->getContent();
         $this->assertSame(1, substr_count($isi, 'Disetujui oleh'));
@@ -146,13 +146,13 @@ class PusatLaporanTest extends TestCase
         AlatUkur::factory()->overdue()->create(['kode' => 'AU-003', 'tipe' => 'Mikrometer']);
 
         $this->laporan(['jenis' => 'semua'])
-            ->assertSeeText('Laporan daftar alat ukur')
+            ->assertSeeText('LAPORAN DAFTAR INDUK ALAT UKUR')
             ->assertSeeText('DFT-ALAT/2026-12-17')
-            ->assertSeeText('Memuat 3 dari 3 alat terdaftar.')
+            ->assertSeeTextInOrder(['Alat terdaftar', '3 unit', 'Status', 'Semua', 'Ditampilkan', '3 unit', 'Tipe', 'Semua'])
             ->assertSeeTextInOrder(['AU-001', 'AU-002', 'AU-003']);
 
         $laporan = $this->laporan(['jenis' => 'semua', 'status' => 'Aman', 'tipe' => 'Mikrometer'])
-            ->assertSeeText('Memuat 1 dari 3 alat terdaftar, status Aman, tipe Mikrometer.')
+            ->assertSeeTextInOrder(['Alat terdaftar', '3 unit', 'Status', 'Aman', 'Ditampilkan', '1 unit', 'Tipe', 'Mikrometer'])
             ->assertSee('<option value="Aman" selected>', false);
         $this->assertStringContainsString('AU-002', $this->lembar($laporan));
         $this->assertStringNotContainsString('AU-003', $this->lembar($laporan));

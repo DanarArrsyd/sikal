@@ -38,7 +38,7 @@
         </x-empty-state>
     @else
         @foreach ($lembar as $isi)
-            <x-lembar-laporan :judul="$judul" :ringkasan="$ringkasan" :nomor="$nomor" :halaman="$loop->iteration" :total="$loop->count">
+            <x-lembar-laporan :judul="$judul" :nomor="$nomor" :info="$info" :halaman="$loop->iteration" :total="$loop->count">
                 @include('laporan._'.$jenis)
             </x-lembar-laporan>
         @endforeach
