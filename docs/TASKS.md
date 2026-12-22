@@ -28,7 +28,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-11 | Laporan cetak | C (dikerjakan A) | T-09 | 26 Des | Selesai | [#10](https://github.com/DanarArrsyd/sikal/pull/10) |
 | T-12 | Feature test auth, CRUD, validasi, filter, laporan | D (dikerjakan A) | T-03, T-07, T-09 | 27 Des | Selesai | [#12](https://github.com/DanarArrsyd/sikal/pull/12) |
 | T-13 | Polish UI + keadaan kosong/error di semua halaman | A, B, C | T-07–T-11 | 28 Des | Dikerjakan | [#13](https://github.com/DanarArrsyd/sikal/pull/13) |
-| T-14 | Uji manual + tabel pengujian | D | T-13, T-19 s.d. T-21 | 29 Des | Belum | |
+| T-14 | Uji manual + tabel pengujian | D | T-13, T-19 s.d. T-25 | 29 Des | Belum | |
 | T-15 | Laporan PDF 3–5 hlm | D (+ semua) | T-14 | 31 Des | Belum | |
 | T-16 | Slide 5–7 | D (+ semua) | T-14 | 31 Des | Belum | |
 | T-17 | Video demo 3–5 menit | D | T-14 | 1 Jan | Belum | |
@@ -36,6 +36,10 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-19 | Tampilan baru: logo, sidebar, login, dashboard, ikon | A | T-13 | 22 Des | Selesai | [#15](https://github.com/DanarArrsyd/sikal/pull/15) |
 | T-20 | Label QR dan halaman hasil scan (F-13) | A | T-19 | 24 Des | Selesai | [#16](https://github.com/DanarArrsyd/sikal/pull/16) |
 | T-21 | Bar bawah dan Scan QR di layar kecil | A | T-20 | 24 Des | Selesai | [#17](https://github.com/DanarArrsyd/sikal/pull/17) |
+| T-22 | Tema navy: token, sidebar, bar, login, dropdown | A | T-21 | 23 Des | Belum | |
+| T-23 | Dashboard tanpa tombol Tandai, filter tab status | A | T-22 | 24 Des | Belum | |
+| T-24 | Form tambah dan ubah dua panel | A | T-22 | 26 Des | Belum | |
+| T-25 | Laporan cetak resmi | A | T-22 | 27 Des | Belum | |
 
 ## Detail dan acceptance criteria
 
@@ -104,7 +108,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 - Checklist `DESIGN.md` bagian 11.
 
 ### T-14 — Uji manual
-- Mulai setelah T-19 dan T-20 di-merge, supaya screenshot memakai tampilan final.
+- Mulai setelah T-19 s.d. T-25 di-merge, supaya screenshot memakai tampilan final.
 - Tabel pengujian lengkap di `TESTING.md` bagian 6, dengan screenshot.
 
 ### T-15 s.d. T-18
@@ -121,3 +125,6 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 ### T-21 — Scan QR di layar kecil
 - DESIGN 5.2 (ADR-010).
 - **Selesai bila:** label bisa discan dari tombol di HP sampai status alat terbuka, dan QR lain ditolak dengan pesan yang jelas.
+
+### T-22 s.d. T-25 — Tampilan navy
+- Desain dan kriteria selesai: `docs/superpowers/specs/2026-12-22-redesign-navy-design.md`.

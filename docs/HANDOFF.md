@@ -9,15 +9,16 @@ Semua fitur F-01 s.d. F-13 sudah jadi di `main`. Sisa pekerjaan: pengujian tim, 
 - T-13 bagian terukur selesai (PR #13): halaman error, kontras, keyboard, ukuran layar.
 - Test terakhir (20 Des): 142 passed, pint PASS.
 - Scan label lewat kamera HP dan lewat tombol Scan QR sudah dicoba Danar di HP dan berhasil.
+- DEMO, ARCHITECTURE, dan ADR-002 disamakan dengan kode (22 Des, branch `docs/sinkron-qr-dan-throttle`).
 
 ## In progress
-- Tidak ada kode yang sedang dikerjakan.
+- Redesign tampilan (tema navy, laporan A). Desain: docs/superpowers/specs/2026-12-22-redesign-navy-design.md, disetujui 22 Des. Urutan: T-22, T-23, T-24, T-25, satu PR per task. T-14 (screenshot) menunggu ini selesai.
 
 ## Next step
 1. T-13 (B, C): clone `main`, ikuti README, jalankan alur demo PRD bagian 10, catat yang membingungkan. Belum ada laporan bahwa aplikasi jalan di laptop selain milik Danar.
 2. T-13 (Danar): cek Print Preview laporan dan label di browser demo.
 3. T-14 (D, 29 Des): uji manual 14 skenario PRD bagian 9 dengan screenshot, isi tabel TESTING.md bagian 6, ulangi checklist DESIGN bagian 11. Agent boleh menyiapkan tabel dan screenshot, tetapi kolom "Hasil aktual" dan "Status" diisi D.
-4. T-15 laporan PDF dan T-16 slide (31 Des), T-17 video (1 Jan), T-18 gladi (3 Jan). Ikuti docs/DEMO.md, yang ditulis sebelum F-13 dan tampilan baru, jadi cek dulu apakah perlu disesuaikan.
+4. T-15 laporan PDF dan T-16 slide (31 Des), T-17 video (1 Jan), T-18 gladi (3 Jan). Ikuti docs/DEMO.md, yang sudah memuat scan label QR (langkah 10).
 5. README: nama dan NIM anggota masih kosong.
 
 ## Menunggu keputusan Danar
