@@ -2,7 +2,7 @@
 Updated: 2026-12-22 by Claude Code (Opus 5.6)
 
 ## Goal
-Semua fitur F-01 s.d. F-15 sudah jadi di `main`. Sisa pekerjaan: pengujian tim, laporan, slide, video, gladi. Code freeze 29 Des 2026, presentasi 4 Jan 2027.
+Semua fitur F-01 s.d. F-15 sudah jadi di `main`. Tidak ada fitur baru lagi. Sisa pekerjaan: pengujian tim, laporan, slide, video, gladi. Code freeze 29 Des 2026, presentasi 4 Jan 2027.
 
 ## Done
 - T-01 s.d. T-12 dan T-19 s.d. T-21 selesai, PR #1 s.d. #17 di-squash ke `main`. Rincian di docs/TASKS.md.
@@ -22,7 +22,9 @@ Semua fitur F-01 s.d. F-15 sudah jadi di `main`. Sisa pekerjaan: pengujian tim, 
 2. T-13 (Danar): cetak laporan dan satu lembar label dari Safari. Ukur label: di uji mesin WebKit ukurannya sekitar 62 × 33 mm, bukan 70 × 37 mm. Kalau di Safari asli juga meleset, perbaiki sebelum memakai kertas stiker.
 3. T-14 (D, 29 Des): uji manual 17 skenario PRD bagian 9 dengan screenshot, isi tabel TESTING.md bagian 6, ulangi checklist DESIGN bagian 11. Agent boleh menyiapkan tabel dan screenshot, tetapi kolom "Hasil aktual" dan "Status" diisi D.
 4. T-15 laporan PDF dan T-16 slide (31 Des), T-17 video (1 Jan), T-18 gladi (3 Jan). Ikuti docs/DEMO.md, yang sudah memuat scan label QR (langkah 10).
-5. README: nama dan NIM anggota masih kosong.
+5. Danar: isi nama dan NIM anggota di README dan TASKS, serta nomor kelompok untuk nama file.
+
+Pemetaan ke syarat dan rubrik dosen: docs/TASKS.md bagian "Syarat tugas dosen".
 
 ## Menunggu keputusan Danar
 - Tabel alat di HP masih digeser ke samping. Versi ringkas (nama dan status saja) sudah ditawarkan, belum dijawab.

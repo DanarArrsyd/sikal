@@ -44,6 +44,21 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-27 | Pusat laporan tiga jenis (F-15) | A | T-26 | 26 Des | Selesai | [#26](https://github.com/DanarArrsyd/sikal/pull/26) |
 | T-28 | Dokumen laporan bergaya formulir mutu | A | T-27 | 23 Des | Selesai | [#27](https://github.com/DanarArrsyd/sikal/pull/27) |
 
+## Syarat tugas dosen
+
+Per 22 Des 2026. Sumber: lembar tugas UAS Proyek Sistem Informasi.
+
+| Syarat | Bobot rubrik | Status | Task |
+|---|---|---|---|
+| Fitur inti: login, CRUD, cari/filter, laporan, validasi, minimal 5 data contoh | 35% | Selesai, 12 data contoh | T-01 s.d. T-12, T-19 s.d. T-28 |
+| Demo alur lengkap dan rekaman cadangan | 25% | Naskah siap, rekaman dan gladi belum | T-17, T-18 |
+| Presentasi 7 menit + 3 menit tanya jawab, 5–7 slide | 20% | Pembagian waktu siap, slide belum | T-16, T-18 |
+| Bukti uji minimal 5 skenario, capaian, minimal 2 keterbatasan | 15% | Keterbatasan ada di PRD bagian 16. Tabel uji manual belum diisi | T-14, T-15 |
+| Berkas: repo, petunjuk, akun demo, laporan PDF 3–5 halaman, slide | 5% | Repo, petunjuk, dan akun demo siap. Laporan dan slide belum | T-15, T-16 |
+| Setiap anggota menjelaskan kontribusinya | — | Nama, NIM, dan nomor kelompok belum diisi | T-13 s.d. T-18 |
+
+Nama file: `UAS_PSI_KelompokXX_SIKAL`.
+
 ## Detail dan acceptance criteria
 
 ### T-01 — Skeleton Laravel 13 + Docker + README
@@ -116,6 +131,8 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 
 ### T-15 s.d. T-18
 - Mengikuti `DEMO.md`.
+- Laporan PDF 3–5 halaman memuat: identitas, tujuan, fitur, tangkapan layar, tabel pengujian (lulus/gagal dan perbaikannya), capaian, keterbatasan, kesimpulan.
+- Slide 5–7 mengikuti struktur di `DEMO.md` bagian 2. Video 3–5 menit.
 
 ### T-19 — Tampilan baru
 - DESIGN bagian 5, 6.1 sampai 6.3, dan 7.6 (ADR-009).
