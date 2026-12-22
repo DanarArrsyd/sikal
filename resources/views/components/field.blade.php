@@ -7,6 +7,7 @@
     'value' => null,
     'options' => [],
     'placeholder' => null,
+    'icon' => null,
 ])
 
 @php
@@ -42,7 +43,7 @@
         @endif
     </label>
 
-    <div class="mt-1">
+    <div class="relative mt-1">
         @if ($type === 'select')
             <select {{ $kontrol->class('pilihan h-9') }}>
                 @if ($placeholder)
@@ -55,7 +56,10 @@
         @elseif ($type === 'textarea')
             <textarea rows="3" {{ $kontrol->merge(['placeholder' => $placeholder])->class('py-2') }}>{{ $nilai }}</textarea>
         @else
-            <input type="{{ $type }}" @unless ($type === 'password') value="{{ $nilai }}" @endunless {{ $kontrol->merge(['placeholder' => $placeholder])->class('h-9') }}>
+            @if ($icon)
+                <x-icon :name="$icon" class="pointer-events-none absolute top-2 left-2.5 text-muted" />
+            @endif
+            <input type="{{ $type }}" @unless ($type === 'password') value="{{ $nilai }}" @endunless {{ $kontrol->merge(['placeholder' => $placeholder])->class(['h-9', 'pl-9' => $icon]) }}>
         @endif
     </div>
 

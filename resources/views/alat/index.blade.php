@@ -21,10 +21,13 @@
         </x-empty-state>
     @else
         <form method="GET" action="{{ route('alat.index') }}" role="search" class="mb-6 flex flex-wrap items-end gap-4">
-            <x-field name="q" label="Cari kode atau nama" type="search" :value="$filter['q']" maxlength="100" autocomplete="off" class="w-72" />
-            <x-field name="status" label="Status" type="select" placeholder="Semua status" :options="App\Models\AlatUkur::STATUS" :value="$filter['status']" class="w-40" />
-            <x-field name="tipe" label="Tipe" type="select" placeholder="Semua tipe" :options="App\Models\AlatUkur::TIPE" :value="$filter['tipe']" class="w-40" />
-            <x-button variant="secondary"><x-icon name="cari" />Terapkan</x-button>
+            @if ($filter['status'] !== null)
+                <input type="hidden" name="status" value="{{ $filter['status'] }}">
+            @endif
+            <x-field name="q" label="Cari alat" type="search" icon="cari" placeholder="Kode atau nama, lalu Enter" :value="$filter['q']" maxlength="100" autocomplete="off" enterkeyhint="search" class="w-full sm:w-72" />
+            <x-tab-status :jumlah="$jumlah" :filter="$filter" class="w-full sm:w-auto" />
+            <x-field name="tipe" label="Tipe" type="select" placeholder="Semua tipe" :options="App\Models\AlatUkur::TIPE" :value="$filter['tipe']" data-langsung class="w-full sm:w-44" />
+            <noscript><x-button variant="secondary"><x-icon name="cari" />Terapkan</x-button></noscript>
             @if ($adaFilter)
                 <x-button variant="link" :href="route('alat.index')">Reset</x-button>
             @endif

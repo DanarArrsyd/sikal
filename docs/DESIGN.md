@@ -186,13 +186,14 @@ Dashboard                                           [+ Tambah alat]
 
 Perlu tindakan (7)
 [Cari kode atau nama                                   ] [Cari] Semua alat
-Nama alat             | Lokasi  | Status  | Jatuh tempo  | [✓ Tandai] mata pensil QR sampah
+Nama alat             | Lokasi  | Status  | Jatuh tempo  | mata pensil QR   sampah
 AU-011 · rentang ukur |         |         | Lewat 90 hari|
 ```
 
 - Ringkasan satu baris berisi tiga link ke `/alat?status=...`. Hanya angkanya yang berwarna status. Angka harus nyata dari database.
 - Tidak ada grafik. Satu tabel sudah menjawab pertanyaan utama.
 - Tabel "Perlu tindakan" berisi Overdue dan Segera, diurutkan dari jatuh tempo terdekat (Overdue paling atas).
+- Tandai sudah dikalibrasi hanya ada di halaman detail, supaya baris tabel tetap ringkas (keputusan Danar, 22 Des 2026).
 - Pencarian di dashboard membuka daftar alat dengan kata kunci itu.
 - Keadaan kosong: "Semua alat masih dalam masa kalibrasi. Jatuh tempo terdekat: AU-007, 12 Feb 2027."
 
@@ -200,7 +201,7 @@ AU-011 · rentang ukur |         |         | Lewat 90 hari|
 
 ```
 Alat Ukur                                       [Tambah alat]
-[Cari kode atau nama ....] [Status ▾] [Tipe ▾] [Terapkan] Reset
+[Cari alat ....] [Semua 12 | Overdue 4 | Segera 3 | Aman 5] [Tipe ▾] Reset
 Menampilkan 1–10 dari 12 alat
 
 Nama alat          | Lokasi  | Status  | Jatuh tempo   | Aksi
@@ -212,6 +213,8 @@ AU-004 · 0–25 mm   |         |         | Lewat 15 hari |
 - Baris kedua di kolom nama (kode · rentang ukur) berwarna `--muted`.
 - Jatuh tempo rata kanan, sisa hari di bawahnya. Nilai negatif ditulis "Lewat N hari" dengan warna Overdue.
 - Aksi berupa ikon: mata (lihat), pensil (ubah), QR (label), tong sampah (hapus). Hapus berwarna `--danger`, diberi jarak, dan selalu lewat dialog konfirmasi.
+- Status berupa tab dengan jumlah alat. Jumlahnya mengikuti kata kunci dan tipe yang aktif, jadi sama dengan hasil setelah tab diklik. Tab aktif: teks putih di atas `--primary`.
+- Tab dan tipe langsung menyaring saat dipilih. Pencarian jalan dengan Enter. Tanpa JavaScript, tombol "Terapkan" tampil.
 - Filter yang aktif tetap terisi setelah halaman dimuat ulang. Paginasi membawa parameter filter.
 - Hasil filter kosong: "Tidak ada alat dengan kata kunci 'xyz'." + link "Reset filter".
 - Hasil kosong dari filter status atau tipe saja: "Tidak ada alat yang cocok dengan filter ini." Bila digabung dengan kata kunci: "Tidak ada alat dengan kata kunci 'xyz' pada filter ini."
@@ -291,7 +294,7 @@ Kolom 360 px seperti halaman login: kode, judul, penyebab dan langkah berikutnya
 | Varian | Tampilan | Contoh |
 |---|---|---|
 | Utama | Latar `--primary`, teks putih | Simpan alat, Masuk, Tandai sudah dikalibrasi |
-| Sekunder | Latar putih, border `--line-strong`, teks `--ink` | Ubah, Terapkan |
+| Sekunder | Latar putih, border `--line-strong`, teks `--ink` | Ubah, Label QR |
 | Bahaya | Latar `--danger`, teks putih | Hapus (hanya di dialog) |
 | Link | Teks `--primary`, tanpa latar | Batal, Reset filter |
 | Ikon | 36 × 36 px, tanpa latar, latar `--primary-soft` saat disorot | Lihat, Ubah, Label QR, Hapus |

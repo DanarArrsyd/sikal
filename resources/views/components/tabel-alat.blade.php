@@ -1,6 +1,5 @@
-@props(['daftar', 'tandai' => false])
+@props(['daftar'])
 
-{{-- tandai: tampilkan tombol Tandai di tiap baris (dashboard). --}}
 {{-- Border di pembungkus luar, supaya isi yang digeser tidak mengintip di tepi kolom nama. --}}
 <div class="overflow-hidden rounded-lg border border-line bg-surface">
     <div class="overflow-x-auto">
@@ -13,7 +12,7 @@
                     <th scope="col" class="px-4 py-3 font-medium">Lokasi</th>
                     <th scope="col" class="px-4 py-3 font-medium">Status</th>
                     <th scope="col" class="px-4 py-3 text-right font-medium">Jatuh tempo</th>
-                    <th scope="col" class="px-4 py-3 font-medium">Aksi</th>
+                    <th scope="col" class="w-px px-4 py-3 font-medium">Aksi</th>
                 </tr>
             </thead>
             <tbody class="[&>tr>*]:border-t [&>tr>*]:border-line">
@@ -31,9 +30,6 @@
                         </td>
                         <td class="px-4 py-2.5">
                             <div class="flex items-center gap-1">
-                                @if ($tandai)
-                                    <x-tandai-dikalibrasi :alat="$alat" variant="secondary" teks="Tandai" class="mr-2" aria-label="Tandai sudah dikalibrasi: {{ $alat->kode }}" />
-                                @endif
                                 <x-icon-button icon="mata" tip="Lihat" label="Lihat {{ $alat->kode }}" :href="route('alat.show', $alat)" />
                                 <x-icon-button icon="pensil" tip="Ubah" label="Ubah {{ $alat->kode }}" :href="route('alat.edit', $alat)" />
                                 <x-icon-button icon="qr" tip="Label QR" label="Cetak label QR {{ $alat->kode }}" :href="route('label', ['alat' => [$alat->id]])" />

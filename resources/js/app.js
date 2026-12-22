@@ -33,6 +33,13 @@ document.addEventListener('submit', (event) => {
     });
 });
 
+// Filter yang langsung jalan saat dipilih. Tanpa JavaScript, tombol "Terapkan" di <noscript> yang dipakai.
+document.addEventListener('change', (event) => {
+    if (event.target.matches('[data-langsung]')) {
+        event.target.form.requestSubmit();
+    }
+});
+
 // Sidebar lebar atau kecil. Pilihan disimpan di browser; dibaca lagi oleh skrip kecil di <head> layout.
 const akar = document.documentElement;
 const tombolLipat = document.querySelector('[data-lipat]');

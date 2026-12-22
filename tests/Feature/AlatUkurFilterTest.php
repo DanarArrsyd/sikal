@@ -40,7 +40,42 @@ class AlatUkurFilterTest extends TestCase
 
         $this->get(route('alat.index', ['status' => 'Overdue']))
             ->assertSeeText('AU-001')->assertDontSeeText('AU-002')->assertDontSeeText('AU-003')
-            ->assertSee('<option value="Overdue" selected>', false);
+            ->assertSeeInOrder(['aria-current="true"', 'Overdue'], false);
+    }
+
+    public function test_jumlah_di_tab_sama_dengan_hasil_setelah_diklik(): void
+    {
+        AlatUkur::factory()->count(2)->overdue()->create(['nama' => 'Mikrometer Luar', 'tipe' => 'Mikrometer']);
+        AlatUkur::factory()->aman()->create(['nama' => 'Mikrometer Luar', 'tipe' => 'Mikrometer']);
+        AlatUkur::factory()->segera()->create(['nama' => 'Dial Gauge', 'tipe' => 'Dial Gauge']);
+
+        // Status yang sedang aktif tidak boleh mengubah jumlah di tab lain.
+        $filter = ['q' => 'mikro', 'tipe' => 'Mikrometer'];
+        $jumlah = $this->get(route('alat.index', [...$filter, 'status' => 'Aman']))->viewData('jumlah');
+        $this->assertSame(['Overdue' => 2, 'Segera' => 0, 'Aman' => 1], $jumlah->all());
+
+        foreach ($jumlah as $status => $banyak) {
+            $hasil = $this->get(route('alat.index', [...$filter, 'status' => $status]))->viewData('daftarAlat');
+            $this->assertSame($banyak, $hasil->total(), $status);
+        }
+    }
+
+    public function test_tab_membawa_filter_lain_dan_kembali_ke_halaman_pertama(): void
+    {
+        AlatUkur::factory()->count(12)->overdue()->create(['tipe' => 'Mikrometer']);
+
+        $this->get(route('alat.index', ['q' => 'AU', 'tipe' => 'Mikrometer', 'page' => 2]))
+            ->assertSee('href="'.e(route('alat.index', ['q' => 'AU', 'status' => 'Overdue', 'tipe' => 'Mikrometer'])).'"', false)
+            ->assertSee('href="'.e(route('alat.index', ['q' => 'AU', 'tipe' => 'Mikrometer'])).'"', false);
+    }
+
+    public function test_mencari_tidak_menghapus_tab_yang_aktif(): void
+    {
+        AlatUkur::factory()->overdue()->create();
+
+        $this->get(route('alat.index', ['status' => 'Overdue']))
+            ->assertSee('<input type="hidden" name="status" value="Overdue">', false);
+        $this->get(route('alat.index'))->assertDontSee('name="status"', false);
     }
 
     public function test_filter_tipe(): void
