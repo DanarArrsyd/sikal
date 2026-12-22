@@ -121,6 +121,21 @@ PATCH /alat/{alat}/kalibrasi
  → redirect back + flash "AU-004 ditandai sudah dikalibrasi. Jatuh tempo berikutnya 17 Jun 2027."
 ```
 
+### 4.4 Label dan hasil scan
+
+```
+GET /label?alat[]=4          (tanpa alat[] = semua alat)
+ → auth middleware
+ → LabelController → QrAlat::gambar($alat)   // SVG, isi: QR_URL + /cek/AU-004
+ → view label.index, dicetak dari browser
+
+Scan label (kamera HP, atau tombol Scan QR di layar kecil)
+ → GET /cek/AU-004           (tanpa login, 60 permintaan per menit)
+ → CekAlatController → view cek.show, status dihitung saat dibuka
+```
+
+Tombol Scan QR membaca foto di HP dengan `resources/js/scan.js` dan hanya membuka path `/cek/AU-000` di server ini (ADR-010).
+
 ## 5. Route
 
 ```php
@@ -137,19 +152,28 @@ Route::middleware('auth')->group(function () {
     Route::patch('/alat/{alat}/kalibrasi', [AlatUkurController::class, 'kalibrasi'])
         ->name('alat.kalibrasi');
     Route::get('/laporan', LaporanController::class)->name('laporan');
+    Route::get('/label', LabelController::class)->name('label');
 });
+
+// Dibuka dari scan QR, jadi tanpa login (ADR-008).
+Route::get('/cek/{alat:kode}', CekAlatController::class)
+    ->middleware('throttle:60,1')->name('cek');
 ```
+
+`/contoh-komponen` (katalog komponen UI) hanya terdaftar di `APP_ENV=local`.
 
 Batas login 5 percobaan gagal per menit memakai `RateLimiter` di `AuthController` (kunci email + IP), bukan middleware `throttle:5,1`. Dengan begitu pesan "Terlalu banyak percobaan. Coba lagi dalam N detik." tampil di form login, bukan halaman error 429, dan login yang berhasil tidak ikut dihitung.
 
-Route model binding memakai `id`. Model `AlatUkur` dipetakan ke parameter `{alat}`.
+Route model binding memakai `id`, kecuali `/cek/{alat:kode}` yang memakai `kode`. Akibatnya, label harus dicetak ulang bila kode alat diubah. Model `AlatUkur` dipetakan ke parameter `{alat}`.
 
 ## 6. Struktur view
 
 ```
 resources/views/
   layouts/app.blade.php        # sidebar, flash, slot konten
-  layouts/guest.blade.php      # halaman login
+  layouts/guest.blade.php      # halaman login dan hasil scan
+  layouts/_menu.blade.php      # isi sidebar (1024 px ke atas)
+  layouts/_bar-bawah.blade.php # navigasi dan Scan QR di layar kecil
   components/
     button.blade.php           # varian: primary|secondary|danger|link
     status-badge.blade.php     # props: status
@@ -157,10 +181,17 @@ resources/views/
     field.blade.php            # label + input/select + help + error
     confirm-dialog.blade.php   # <dialog> konfirmasi
     empty-state.blade.php
+    tabel-alat.blade.php       # tabel di dashboard dan daftar alat
+    label-alat.blade.php       # satu label QR 70 × 37 mm
+    ...                        # lainnya: lihat folder
   auth/login.blade.php
   dashboard.blade.php
   alat/index|create|edit|show|_form.blade.php
   laporan/index.blade.php
+  label/index.blade.php        # lembar label siap cetak
+  cek/show.blade.php           # hasil scan, tanpa login
+  errors/                      # halaman error bahasa Indonesia
+resources/js/app.js, scan.js   # dialog, sidebar, pembaca QR
 resources/css/app.css          # Tailwind v4 @theme berisi token DESIGN.md
 ```
 
@@ -221,6 +252,7 @@ WORKDIR /var/www/html
 ### 7.3 `.env` untuk Docker
 
 ```
+QR_URL=http://localhost:8000   # ganti dengan IP komputer supaya label bisa discan HP
 APP_TIMEZONE=Asia/Jakarta
 APP_LOCALE=id
 DB_CONNECTION=mariadb

@@ -17,8 +17,9 @@ Format ADR baru: salin blok terakhir, naikkan nomornya, isi Konteks, Keputusan, 
 
 - **Status:** Diterima
 - **Konteks:** Laravel 13 tidak lagi memakai Breeze. Starter kit resmi (Livewire/React/Vue/Svelte + Fortify) membawa registrasi, reset password, 2FA, dan profil yang tidak ada di PRD.
-- **Keputusan:** Satu `AuthController` dengan `Auth::attempt`, `session()->regenerate()`, logout, dan `throttle:5,1`. Akun admin dibuat lewat seeder.
+- **Keputusan:** Satu `AuthController` dengan `Auth::attempt`, `session()->regenerate()`, logout, dan batas 5 percobaan gagal per menit lewat `RateLimiter`. Akun admin dibuat lewat seeder.
 - **Konsekuensi:** Kode auth sedikit dan bisa dijelaskan saat tanya jawab. Tidak ada fitur lupa password (dicatat sebagai keterbatasan).
+- **Catatan (22 Des 2026):** Rencana awal memakai middleware `throttle:5,1`. Diganti `RateLimiter` di `AuthController` saat T-03, alasannya di ARCHITECTURE bagian 5.
 
 ## ADR-003 — MariaDB 11 di Docker Compose
 
