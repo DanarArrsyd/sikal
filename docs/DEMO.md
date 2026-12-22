@@ -9,7 +9,7 @@ Panduan presentasi UAS: 7 menit presentasi + demo, 3 menit tanya jawab. Senin, 4
 | 0:00–0:45 | Slide 1–2: judul, anggota, masalah, tujuan, pengguna | A |
 | 0:45–1:30 | Slide 3: fitur utama + alur sistem, cara status dihitung | A |
 | 1:30–3:00 | Demo: login, dashboard, tambah (dengan validasi), ubah, tandai dikalibrasi, hapus | B |
-| 3:00–4:15 | Demo: cari, filter status, laporan cetak, logout | C |
+| 3:00–4:15 | Demo: cari, filter status, laporan cetak, scan label QR, logout | C |
 | 4:15–5:30 | Slide 5: hasil pengujian + capaian | D |
 | 5:30–6:30 | Slide 6: keterbatasan + rencana pengembangan | D |
 | 6:30–7:00 | Slide 7: kesimpulan + kontribusi tiap anggota | A |
@@ -19,7 +19,7 @@ Panduan presentasi UAS: 7 menit presentasi + demo, 3 menit tanya jawab. Senin, 4
 1. **Judul:** SIKAL — Sistem Informasi Kontrol Kalibrasi Alat Ukur, nama + NIM anggota.
 2. **Masalah, tujuan, pengguna:** alat telat kalibrasi tidak ketahuan → hasil ukur tidak valid. Pengguna: Admin QC.
 3. **Fitur + alur:** diagram alur PRD bagian 4, aturan status Overdue/Segera/Aman.
-4. **Demo / screenshot:** dashboard, daftar dengan filter, form dengan error validasi, laporan.
+4. **Demo / screenshot:** dashboard, daftar dengan filter, form dengan error validasi, laporan, label QR dan hasil scan di HP.
 5. **Hasil uji + capaian:** tabel uji (jumlah Lulus/Gagal), jumlah feature test lulus, bug yang diperbaiki.
 6. **Keterbatasan + rencana:** PRD bagian 16 dan 6.3.
 7. **Kesimpulan:** satu kalimat per tujuan, tercapai atau tidak.
@@ -34,10 +34,11 @@ Data sudah di-seed segar pagi hari presentasi.
 4. Reset → cari "mikrometer".
 5. Tambah alat: isi interval `0` → tunjukkan error → perbaiki → simpan → flash sukses.
 6. Ubah lokasi alat baru → simpan.
-7. Buka alat overdue → **Tandai sudah dikalibrasi** → status berubah ke Aman.
+7. Buka AU-004 (overdue) → **Tandai sudah dikalibrasi** → status berubah ke Aman.
 8. Hapus alat yang baru dibuat → konfirmasi.
 9. Laporan → Print Preview.
-10. Keluar.
+10. Scan label AU-004 yang sudah dicetak dengan kamera HP → halaman status terbuka tanpa login dan menampilkan Aman, sama dengan di aplikasi.
+11. Keluar.
 
 Target ≤ 3 menit 15 detik. Latih dengan timer.
 
@@ -45,8 +46,11 @@ Target ≤ 3 menit 15 detik. Latih dengan timer.
 
 - [ ] Charger tersambung, mode Jangan Ganggu aktif, notifikasi mati
 - [ ] Docker Desktop jalan, `docker compose up -d` sudah selesai
+- [ ] `APP_DEBUG=false` di `.env`, supaya halaman error berbahasa Indonesia yang tampil
 - [ ] `docker compose exec app php artisan migrate:fresh --seed`
 - [ ] `docker compose exec app php artisan test` → semua lulus
+- [ ] Laptop dan HP di jaringan yang sama (hotspot HP lebih aman daripada Wi-Fi kampus), `QR_URL` di `.env` berisi IP laptop saat ini. Caranya ada di README
+- [ ] Label AU-004 dicetak setelah `QR_URL` benar, lalu dicoba scan dari HP
 - [ ] Browser: tab login sudah terbuka, zoom 110–125% supaya terbaca di proyektor, bookmark bar disembunyikan
 - [ ] Tidak ada password tersimpan yang muncul di autofill
 - [ ] Video cadangan ada di desktop dan bisa diputar offline
@@ -60,7 +64,8 @@ Target ≤ 3 menit 15 detik. Latih dengan timer.
 | Docker gagal start | Putar video demo, lanjut presentasi |
 | Proyektor tidak terbaca | Turunkan resolusi ke 1280×720 |
 | Data berantakan saat demo | `migrate:fresh --seed` (±5 detik) |
-| Waktu habis | Lewati langkah 6 dan 9 naskah demo |
+| HP tidak bisa membuka hasil scan | Buka `localhost:8000/cek/AU-004` di laptop, jelaskan bahwa HP harus satu jaringan |
+| Waktu habis | Lewati langkah 10, lalu 6 dan 9 naskah demo |
 
 ## 6. Persiapan tanya jawab
 
@@ -71,9 +76,11 @@ Setiap anggota harus bisa menjawab semua pertanyaan di bawah, bukan hanya bagian
 | Kenapa status tidak disimpan di DB? | Supaya tidak basi. Status bergantung tanggal hari ini, jadi dihitung saat dibaca dari `jatuh_tempo`. |
 | Kenapa `jatuh_tempo` disimpan? | Supaya filter bisa dilakukan di query dan portabel antar database (ADR-004). |
 | Bagaimana kalau kalibrasi tanggal 31 dan interval 1 bulan? | `addMonthsNoOverflow` → jatuh ke tanggal terakhir bulan berikutnya. |
+| Apa isi QR-nya? | Hanya alamat `/cek/{kode}`, bukan data alat. Status dihitung saat dibuka, jadi label tidak perlu dicetak ulang setelah kalibrasi (ADR-008). |
+| Kenapa hasil scan tanpa login? | Supaya status bisa dicek langsung di samping alat. Halamannya hanya baca, tanpa merek dan keterangan, dibatasi 60 permintaan per menit. |
 | Kenapa pakai Docker? | Lingkungan sama di semua laptop anggota, satu perintah untuk menjalankan. |
 | Validasi apa saja? | Sebutkan aturan PRD 7.2 dan tunjukkan pesan errornya. |
-| Bagaimana keamanan login? | Password di-hash, CSRF, session regenerate, throttle 5x/menit, semua route data di balik `auth`. |
+| Bagaimana keamanan login? | Password di-hash, CSRF, session regenerate, batas 5 percobaan gagal per menit, semua route data di balik `auth` kecuali halaman hasil scan yang hanya baca. |
 | Apa keterbatasannya? | Satu role, tanpa riwayat, tanpa notifikasi, belum deploy. |
 | Kontribusi kamu apa? | Sebut task T-xx dan PR milik sendiri. |
 | Apakah memakai AI? | Jawab jujur: AI membantu menulis kode, tim memeriksa, menguji, dan memahami setiap bagiannya. |
