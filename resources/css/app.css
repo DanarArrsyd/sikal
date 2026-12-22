@@ -244,7 +244,7 @@
 
 /* Satu lembar A4. Di layar tampil seperti kertas; saat cetak, margin kertas diatur @page. */
 .lembar-laporan {
-    @apply mx-auto flex max-w-[210mm] flex-col border border-line bg-surface p-4 text-badge sm:min-h-[297mm] sm:px-[12mm] sm:py-[15mm];
+    @apply mx-auto max-w-[210mm] overflow-x-auto border border-line bg-surface p-4 text-badge sm:min-h-[297mm] sm:px-[12mm] sm:py-[15mm];
 }
 
 .lembar-laporan + .lembar-laporan {
@@ -252,14 +252,14 @@
 }
 
 .nomor-urut {
-    @apply px-1.5 py-1.5 text-right tabular-nums;
+    @apply text-center tabular-nums;
 }
 
 @media print {
-    /* Tinggi isi A4 267 mm, tapi Safari mencetak sekitar 6,7% lebih besar. 247 mm muat di kedua skala. */
     .lembar-laporan {
         max-width: none;
-        min-height: 247mm;
+        min-height: 0;
+        overflow: visible;
         padding: 0;
         border: 0;
     }

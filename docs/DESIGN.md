@@ -255,18 +255,21 @@ Memakai elemen `<dialog>` HTML, tanpa library.
 - Tampilan layar dan cetak memakai halaman yang sama. Tombol "Cetak" memanggil `window.print()`.
 - Dokumen resmi untuk Supervisor dan Direktur (keputusan Danar, 22 Des 2026). Di layar tampil sebagai lembar A4.
 - Tab jenis di atas: Perlu dikalibrasi, Riwayat kalibrasi, Semua alat. Filternya mengikuti jenis dan tidak ikut tercetak.
-- Kop di setiap lembar: logo, SIKAL, nama lengkap sistem, nomor dokumen, dan tanggal cetak. Lalu judul dan satu kalimat ringkasan.
+- Bergaya formulir mutu (keputusan Danar, 22 Des 2026). Tidak ada kalimat ringkasan: datanya ditulis berlabel, misalnya "Overdue : 4 unit".
+- Kop berbingkai di setiap lembar: logo dan SIKAL, judul berhuruf kapital, lalu No. Dokumen, Tanggal, dan Halaman ("1 dari 2").
 
-| Jenis | Nomor | Kolom | Lembar |
+| Jenis | Judul | Nomor | Kolom |
 |---|---|---|---|
-| Perlu dikalibrasi | `LAP-KAL/<tanggal>` | No, Kode, Nama alat, Lokasi, Kalibrasi terakhir, Jatuh tempo, Status, Keterangan ("Lewat 17 hari") | 12 alat |
-| Riwayat kalibrasi | `RWY-KAL/<tanggal>` | Per alat: No, Tanggal, Dikerjakan oleh, No. sertifikat, Jatuh tempo berikutnya | Dibagi `LembarRiwayat`, alat yang terpotong berjudul "(lanjutan)" |
-| Semua alat | `DFT-ALAT/<tanggal>` | No, Kode, Nama alat, Tipe, Rentang ukur, Lokasi, Kalibrasi terakhir, Jatuh tempo, Status | 12 alat |
+| Perlu dikalibrasi | LAPORAN JATUH TEMPO KALIBRASI ALAT UKUR | `LAP-KAL/<tanggal>` | No., Kode, Nama Alat, Lokasi, Kalibrasi Terakhir, Jatuh Tempo, Status, Keterangan |
+| Riwayat kalibrasi | LAPORAN RIWAYAT KALIBRASI ALAT UKUR | `RWY-KAL/<tanggal>` | Per alat: No., Tanggal Kalibrasi, Pelaksana, No. Sertifikat, Jatuh Tempo Berikutnya |
+| Semua alat | LAPORAN DAFTAR INDUK ALAT UKUR | `DFT-ALAT/<tanggal>` | No., Kode, Nama Alat, Tipe, Rentang Ukur, Lokasi, Kalibrasi Terakhir, Jatuh Tempo, Status |
 
-- Kaki lembar berisi nomor dokumen dan "Halaman X dari Y".
+- Semua sel bergaris `--line-strong`. Judul kolom berhuruf besar di awal kata dan rata tengah. Huruf kapital dan gaya ini hanya untuk dokumen cetak, bukan tampilan aplikasi.
+- Keterangan: "Terlambat 17 hari", "Hari ini", atau "Sisa 4 hari". Data kosong ditulis "-".
+- 12 alat per lembar. Riwayat dibagi `LembarRiwayat`; alat yang terpotong berjudul "(lanjutan)".
 - Pemilih alat: kotak berisi kode terpilih atau "Semua alat". Dibuka menjadi kotak cari dan daftar centang. Esc atau klik di luar menutupnya.
 - Periode terbalik: "Tanggal awal tidak boleh lebih dari tanggal akhir." Tanpa hasil: "Tidak ada kalibrasi yang cocok dengan filter ini." + link "Reset filter".
-- Tanda tangan di lembar terakhir: Dibuat oleh Admin QC, Diperiksa oleh Supervisor QC, Disetujui oleh Direktur. Nama dan tanggal diisi tangan.
+- Tanda tangan di lembar terakhir: dalam kotak: Dibuat oleh Admin QC, Diperiksa oleh Supervisor QC, Disetujui oleh Direktur. Nama dan tanggal diisi tangan.
 - Keadaan kosong: "Tidak ada alat yang harus dikalibrasi saat ini." + link ke daftar alat, tanpa tombol "Cetak".
 - `@media print`: sembunyikan navigasi dan tombol, latar putih, ukuran A4 portrait. Status ditulis sebagai teks tebal, karena warna latar sering tidak tercetak.
 

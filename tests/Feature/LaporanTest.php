@@ -31,7 +31,7 @@ class LaporanTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->get(route('laporan'))
             ->assertOk()
-            ->assertSeeText('Dari 12 alat terdaftar, 4 alat overdue dan 3 alat jatuh tempo dalam 30 hari.')
+            ->assertSeeTextInOrder(['Alat terdaftar', '12 unit', 'Overdue', '4 unit', 'Ditampilkan', '7 unit', 'Segera', '3 unit'])
             ->assertSeeTextInOrder(['AU-011', 'AU-001', 'AU-004', 'AU-008', 'AU-002', 'AU-005', 'AU-009'])
             ->assertDontSeeText('Aman')
             ->assertSee('data-print', false);
@@ -44,7 +44,7 @@ class LaporanTest extends TestCase
         $laporan = $this->actingAs(User::factory()->create())->get(route('laporan'));
 
         $this->assertCount(25, $laporan->viewData('daftarAlat'));
-        $laporan->assertSeeText('Dari 25 alat terdaftar, 25 alat overdue dan 0 alat jatuh tempo dalam 30 hari.');
+        $laporan->assertSeeTextInOrder(['Overdue', '25 unit', 'Segera', '0 unit']);
     }
 
     public function test_laporan_memuat_kop_keterangan_dan_tiga_penanda_tangan(): void
@@ -54,10 +54,9 @@ class LaporanTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->get(route('laporan'))
             ->assertSeeTextInOrder([
-                'Sistem Informasi Kontrol Kalibrasi Alat Ukur', 'LAP-KAL/2026-12-17', '17 Des 2026',
-                'Laporan alat ukur yang harus dikalibrasi',
-                'AU-004', 'Overdue', 'Lewat 15 hari', 'AU-002', 'Segera', '6 hari lagi',
-                'Dibuat oleh', 'Admin QC', 'Diperiksa oleh', 'Supervisor QC', 'Disetujui oleh', 'Direktur',
+                'LAPORAN JATUH TEMPO KALIBRASI ALAT UKUR', 'No. Dokumen', 'LAP-KAL/2026-12-17', 'Tanggal', '17 Des 2026', 'Halaman', '1 dari 1',
+                'AU-004', 'Overdue', 'Terlambat 15 hari', 'AU-002', 'Segera', 'Sisa 6 hari',
+                'Dibuat oleh', 'Diperiksa oleh', 'Disetujui oleh', 'Admin QC', 'Supervisor QC', 'Direktur',
             ]);
     }
 
@@ -67,10 +66,10 @@ class LaporanTest extends TestCase
 
         $isi = $this->actingAs(User::factory()->create())
             ->get(route('laporan'))
-            ->assertSeeTextInOrder(['Halaman 1 dari 3', 'Halaman 2 dari 3', 'Halaman 3 dari 3'])
+            ->assertSeeTextInOrder(['1 dari 3', '2 dari 3', '3 dari 3'])
             ->getContent();
 
-        $this->assertSame(3, substr_count($isi, '>Jatuh tempo</th>'));
+        $this->assertSame(3, substr_count($isi, '>Jatuh Tempo</th>'));
         $this->assertSame(1, substr_count($isi, 'Disetujui oleh'));
         // Nomor urut tidak mulai lagi dari 1 di lembar berikutnya.
         $this->assertSame(1, substr_count($isi, '<td class="nomor-urut">25</td>'));

@@ -14,7 +14,7 @@ Semua fitur F-01 s.d. F-15 sudah jadi di `main`. Sisa pekerjaan: pengujian tim, 
 - F-14 riwayat kalibrasi dan F-15 pusat laporan selesai: T-26, T-27 (PR #24 s.d. #26). Desain: docs/superpowers/specs/2026-12-22-riwayat-dan-laporan-design.md.
 
 ## In progress
-- Tidak ada kode yang sedang dikerjakan.
+- T-28 dokumen laporan bergaya formulir di branch `feat/T-28-dokumen-laporan`: selesai, menunggu review Danar.
 
 ## Next step
 1. T-13 (B, C): clone `main`, ikuti README, jalankan alur demo PRD bagian 10, catat yang membingungkan. Belum ada laporan bahwa aplikasi jalan di laptop selain milik Danar.
