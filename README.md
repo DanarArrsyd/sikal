@@ -90,9 +90,9 @@ docker compose exec app php artisan test
 
 ## Anggota
 
-| Nama | NIM | Kontribusi |
-|---|---|---|
-| Danar | | Setup, autentikasi, model dan logika status |
-| | | CRUD dan validasi |
-| | | Pencarian, dashboard, laporan |
-| | | Seeder, pengujian, dokumentasi |
+| Nama | Kontribusi |
+|---|---|
+| Eka Danar Arrasyid | Setup, autentikasi, model dan logika status/bisnis |
+| Fatsaid Winantyo | CRUD dan validasi |
+| Hendra Hermawan | Pencarian, dashboard, laporan |
+| Suparman | Seeder, pengujian, dokumentasi |
