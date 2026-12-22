@@ -40,8 +40,8 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-23 | Dashboard tanpa tombol Tandai, filter tab status | A | T-22 | 24 Des | Selesai | [#21](https://github.com/DanarArrsyd/sikal/pull/21) |
 | T-24 | Form tambah dan ubah dua panel | A | T-22 | 26 Des | Selesai | [#22](https://github.com/DanarArrsyd/sikal/pull/22) |
 | T-25 | Laporan cetak resmi | A | T-22 | 27 Des | Selesai | [#23](https://github.com/DanarArrsyd/sikal/pull/23) |
-| T-26 | Riwayat kalibrasi: tabel, form catat, detail alat, seeder (F-14) | A | T-25 | 24 Des | Review | [#25](https://github.com/DanarArrsyd/sikal/pull/25) |
-| T-27 | Pusat laporan tiga jenis (F-15) | A | T-26 | 26 Des | Review | [#26](https://github.com/DanarArrsyd/sikal/pull/26) |
+| T-26 | Riwayat kalibrasi: tabel, form catat, detail alat, seeder (F-14) | A | T-25 | 24 Des | Selesai | [#25](https://github.com/DanarArrsyd/sikal/pull/25) |
+| T-27 | Pusat laporan tiga jenis (F-15) | A | T-26 | 26 Des | Selesai | [#26](https://github.com/DanarArrsyd/sikal/pull/26) |
 
 ## Detail dan acceptance criteria
 
