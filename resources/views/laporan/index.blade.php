@@ -1,14 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Daftar Alat Ukur yang Harus Dikalibrasi')
+@section('title', 'Laporan kalibrasi')
+@section('tanpa-judul-cetak', true)
 
 @if ($daftarAlat->isNotEmpty())
-    @section('description')
-        Dicetak {{ today()->translatedFormat('d M Y') }} · {{ $jumlah->get('Overdue', 0) }} overdue, {{ $jumlah->get('Segera', 0) }} segera
-    @endsection
+    @section('description', $daftarAlat->count().' alat harus dikalibrasi · kertas A4 tegak')
 
     @section('actions')
-        <x-button type="button" data-print class="print:hidden"><x-icon name="cetak" />Cetak</x-button>
+        <x-button type="button" data-print><x-icon name="cetak" />Cetak</x-button>
     @endsection
 @endif
 
@@ -21,43 +20,66 @@
             </x-slot:action>
         </x-empty-state>
     @else
-        {{-- Pembungkus dibuat netral saat cetak: overflow selain visible membuat tabel panjang terpotong. --}}
-        <div class="overflow-hidden rounded-lg border border-line bg-surface print:overflow-visible print:rounded-none print:border-0">
-            <div class="overflow-x-auto print:overflow-visible">
-                <table class="w-full text-left print:text-badge">
-                    <thead class="bg-table-head text-label print:bg-transparent print:text-badge">
-                        <tr class="print:border-y print:border-ink">
-                            @foreach (['No', 'Kode', 'Nama alat', 'Tipe', 'Lokasi', 'Kalibrasi terakhir', 'Jatuh tempo', 'Status'] as $judul)
-                                <th scope="col" @class(['px-3 py-3 lg:px-4 font-medium print:px-2 print:py-2', 'text-right' => in_array($judul, ['No', 'Kalibrasi terakhir', 'Jatuh tempo'])])>{{ $judul }}</th>
-                            @endforeach
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($daftarAlat as $alat)
-                            <tr class="break-inside-avoid border-t border-line">
-                                <td class="px-3 py-3 lg:px-4 text-right tabular-nums print:px-2 print:py-2">{{ $loop->iteration }}</td>
-                                <th scope="row" class="px-3 py-3 lg:px-4 font-medium whitespace-nowrap tabular-nums print:px-2 print:py-2">{{ $alat->kode }}</th>
-                                <td class="px-3 py-3 lg:px-4 print:px-2 print:py-2">{{ $alat->nama }}</td>
-                                <td class="px-3 py-3 lg:px-4 print:px-2 print:py-2">{{ $alat->tipe }}</td>
-                                <td class="px-3 py-3 lg:px-4 print:px-2 print:py-2">{{ $alat->lokasi }}</td>
-                                <td class="px-3 py-3 lg:px-4 text-right whitespace-nowrap tabular-nums print:px-2 print:py-2">{{ $alat->tgl_kalibrasi_terakhir->translatedFormat('d M Y') }}</td>
-                                <td class="px-3 py-3 lg:px-4 text-right whitespace-nowrap tabular-nums print:px-2 print:py-2">{{ $alat->jatuh_tempo->translatedFormat('d M Y') }}</td>
-                                <td class="px-3 py-3 lg:px-4 print:px-2 print:py-2"><x-status-badge :status="$alat->status" /></td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        {{-- Nama sengaja kosong: diisi tangan setelah dicetak. --}}
-        <div class="mt-8 flex break-inside-avoid justify-between gap-8">
-            @foreach (['Dibuat oleh', 'Diperiksa oleh'] as $peran)
-                <div class="w-56">
-                    <p>{{ $peran }}</p>
-                    <p class="mt-16 border-t border-ink pt-1 text-help text-muted print:text-ink">Nama dan tanggal</p>
+        @foreach ($lembar as $baris)
+            <article class="lembar-laporan" aria-label="Laporan halaman {{ $loop->iteration }}">
+                <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-ink pb-3">
+                    <div class="flex items-center gap-3">
+                        <x-logo class="size-11" />
+                        <div>
+                            <p class="text-h2 font-semibold">SIKAL</p>
+                            <p>Sistem Informasi Kontrol Kalibrasi Alat Ukur</p>
+                        </div>
+                    </div>
+                    <dl class="grid grid-cols-[auto_auto] gap-x-3 gap-y-1 pt-1 tabular-nums">
+                        <dt>Nomor</dt><dd class="font-medium">{{ $nomor }}</dd>
+                        <dt>Tanggal</dt><dd class="font-medium">{{ today()->translatedFormat('d M Y') }}</dd>
+                    </dl>
                 </div>
-            @endforeach
-        </div>
+
+                <h2 class="mt-6 text-center text-h2 font-semibold">Laporan alat ukur yang harus dikalibrasi</h2>
+                <p class="mt-1 text-center text-body">Dari {{ $terdaftar }} alat terdaftar, {{ $jumlah->get('Overdue', 0) }} alat overdue dan {{ $jumlah->get('Segera', 0) }} alat jatuh tempo dalam {{ App\Models\AlatUkur::BATAS_SEGERA_HARI }} hari.</p>
+
+                <div class="mt-6 overflow-x-auto print:overflow-visible">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-y border-ink bg-table-head">
+                                @foreach (['No', 'Kode', 'Nama alat', 'Lokasi', 'Kalibrasi terakhir', 'Jatuh tempo', 'Status', 'Keterangan'] as $judul)
+                                    <th scope="col" @class(['px-1.5 py-2 align-bottom font-semibold', 'text-right' => in_array($judul, ['No', 'Kalibrasi terakhir', 'Jatuh tempo'])])>{{ $judul }}</th>
+                                @endforeach
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($baris as $urutan => $alat)
+                                <tr class="break-inside-avoid border-b border-line">
+                                    <td class="nomor-urut">{{ $urutan + 1 }}</td>
+                                    <th scope="row" class="px-1.5 py-1.5 font-medium whitespace-nowrap tabular-nums">{{ $alat->kode }}</th>
+                                    <td class="px-1.5 py-1.5">{{ $alat->nama }}</td>
+                                    <td class="px-1.5 py-1.5">{{ $alat->lokasi }}</td>
+                                    <td class="px-1.5 py-1.5 text-right whitespace-nowrap tabular-nums">{{ $alat->tgl_kalibrasi_terakhir->translatedFormat('d M Y') }}</td>
+                                    <td class="px-1.5 py-1.5 text-right whitespace-nowrap tabular-nums">{{ $alat->jatuh_tempo->translatedFormat('d M Y') }}</td>
+                                    <td class="px-1.5 py-1.5 font-semibold">{{ $alat->status }}</td>
+                                    <td class="px-1.5 py-1.5 whitespace-nowrap"><x-sisa-hari :hari="$alat->sisa_hari" /></td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+
+                @if ($loop->last)
+                    {{-- Nama sengaja kosong: diisi tangan setelah dicetak. --}}
+                    <div class="mt-10 grid break-inside-avoid grid-cols-3 gap-4 text-center sm:gap-8">
+                        @foreach (['Dibuat oleh' => 'Admin QC', 'Diperiksa oleh' => 'Supervisor QC', 'Disetujui oleh' => 'Direktur'] as $peran => $jabatan)
+                            <div>
+                                <p>{{ $peran }}</p>
+                                <p class="font-medium">{{ $jabatan }}</p>
+                                <p class="mt-16 border-t border-ink pt-1">Nama dan tanggal</p>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+
+                <p class="mt-auto flex justify-between pt-6 text-muted tabular-nums print:text-ink"><span>{{ $nomor }}</span><span>Halaman {{ $loop->iteration }} dari {{ $loop->count }}</span></p>
+            </article>
+        @endforeach
     @endif
 @endsection

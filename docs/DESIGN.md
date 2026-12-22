@@ -252,11 +252,13 @@ Memakai elemen `<dialog>` HTML, tanpa library.
 ### 6.7 Laporan
 
 - Tampilan layar dan cetak memakai halaman yang sama. Tombol "Cetak" memanggil `window.print()`.
-- Kepala laporan: "Daftar Alat Ukur yang Harus Dikalibrasi", tanggal cetak, ringkasan "4 overdue, 3 segera".
-- Tabel: No, Kode, Nama alat, Tipe, Lokasi, Kalibrasi terakhir, Jatuh tempo, Status.
-- Kaki laporan: kolom tanda tangan "Dibuat oleh" dan "Diperiksa oleh".
+- Dokumen resmi untuk Supervisor dan Direktur (keputusan Danar, 22 Des 2026). Di layar tampil sebagai lembar A4.
+- Kop di setiap lembar: logo, SIKAL, nama lengkap sistem, nomor `LAP-KAL/<tanggal>`, dan tanggal cetak. Lalu judul "Laporan alat ukur yang harus dikalibrasi" dan "Dari 12 alat terdaftar, 4 alat overdue dan 3 alat jatuh tempo dalam 30 hari."
+- Tabel: No, Kode, Nama alat, Lokasi, Kalibrasi terakhir, Jatuh tempo, Status, Keterangan ("Lewat 17 hari").
+- 11 alat per lembar, dibagi di `LaporanController`. Kaki lembar berisi nomor dokumen dan "Halaman X dari Y".
+- Tanda tangan di lembar terakhir: Dibuat oleh Admin QC, Diperiksa oleh Supervisor QC, Disetujui oleh Direktur. Nama dan tanggal diisi tangan.
 - Keadaan kosong: "Tidak ada alat yang harus dikalibrasi saat ini." + link ke daftar alat, tanpa tombol "Cetak".
-- `@media print`: sembunyikan navigasi dan tombol, latar putih, badge jadi teks tebal dengan border (warna latar sering tidak tercetak), ukuran A4 portrait.
+- `@media print`: sembunyikan navigasi dan tombol, latar putih, ukuran A4 portrait. Status ditulis sebagai teks tebal, karena warna latar sering tidak tercetak.
 
 ### 6.8 Halaman error
 

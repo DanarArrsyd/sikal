@@ -55,7 +55,7 @@ class AlurDemoTest extends TestCase
 
         // 8. Laporan tidak lagi memuat AU-004.
         $this->get(route('laporan'))
-            ->assertSeeText('3 overdue, 3 segera')->assertDontSeeText('AU-004');
+            ->assertSeeText('Dari 12 alat terdaftar, 3 alat overdue dan 3 alat jatuh tempo')->assertDontSeeText('AU-004');
 
         // 9. Logout, lalu halaman data kembali terkunci.
         $this->followingRedirects()->post(route('logout'))->assertSeeText('Masuk');

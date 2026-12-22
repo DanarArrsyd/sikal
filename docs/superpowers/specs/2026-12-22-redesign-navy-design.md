@@ -76,10 +76,10 @@ Konsekuensi dropdown: daftar pilihannya bergaya penuh hanya di browser yang mend
 - **Ringkasan:** "Dari 12 alat terdaftar, 4 alat overdue dan 3 alat jatuh tempo dalam 30 hari."
 - **Tabel:** No, Kode, Nama alat, Lokasi, Kalibrasi terakhir, Jatuh tempo, Status, Keterangan ("Lewat 17 hari" atau "4 hari lagi"). Kolom Tipe dihapus supaya kolom Keterangan muat.
 - **Tanda tangan:** Dibuat oleh Admin QC, Diperiksa oleh Supervisor QC, Disetujui oleh Direktur. Nama dan tanggal diisi tangan. Blok ini tidak boleh terpotong antarhalaman.
-- **Kaki halaman:** nomor dokumen dan "Halaman X dari Y". Kepala tabel berulang di setiap halaman.
+- **Kaki halaman:** nomor dokumen dan "Halaman X dari Y". Kop dan kepala tabel berulang di setiap halaman.
 - **Nomor dokumen:** `LAP-KAL/` diikuti tanggal cetak. Tidak disimpan, jadi cetakan di hari yang sama bernomor sama.
 - Di layar, laporan tampil sebagai lembar kertas dengan tombol Cetak di atasnya.
-- Nomor halaman memakai CSS `@page`, yang tidak didukung semua browser. Cetak dari Chrome atau Edge.
+- Laporan dibagi per lembar di server, 11 alat per lembar. Rencana awal memakai CSS `@page` diganti saat T-25, karena Safari tidak mendukung nomor halaman dan tidak mengulang kepala tabel.
 
 ## Pengerjaan
 
