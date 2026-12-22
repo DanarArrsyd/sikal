@@ -45,13 +45,13 @@ Hanya satu role. Multi-role (misalnya Operator hanya lihat) masuk rencana pengem
 3. Sistem menghitung jatuh tempo = tanggal kalibrasi terakhir + interval.
 4. Sistem menentukan status dari jatuh tempo dibandingkan tanggal hari ini.
 5. Admin memantau dashboard dan daftar alat, lalu mencari atau memfilter.
-6. Setelah alat dikalibrasi, admin menekan **Tandai sudah dikalibrasi**. Tanggal kalibrasi terakhir diganti ke hari ini, jatuh tempo dan status ikut berubah.
-7. Admin membuka laporan dan mencetaknya.
+6. Setelah alat dikalibrasi, admin mengisi **Catat kalibrasi**: tanggal, pelaksana, dan nomor sertifikat. Catatan masuk riwayat, jatuh tempo dan status ikut berubah.
+7. Admin membuka laporan, memilih jenis, alat, dan periodenya, lalu mencetaknya.
 
 ```
 Login → Dashboard → Daftar alat ─┬─ Tambah / Ubah / Hapus
                                  ├─ Cari & filter
-                                 ├─ Tandai sudah dikalibrasi
+                                 ├─ Catat kalibrasi dan riwayat
                                  └─ Laporan (cetak)
 ```
 
@@ -93,10 +93,12 @@ Kolom **Sisa hari** = selisih jatuh tempo dengan hari ini. Nilai negatif ditampi
 |---|---|---|
 | F-12 | Tombol **Tandai sudah dikalibrasi** | Menunjukkan logika status berubah secara langsung saat demo |
 | F-13 | Label QR per alat siap cetak, halaman status hasil scan tanpa login, dan tombol Scan QR di layar kecil | Status alat bisa dicek langsung di samping alatnya. Ditambahkan 20 Des 2026 (ADR-008) |
+| F-14 | Riwayat kalibrasi per alat: catat, ubah, dan hapus catatan. Form catat menggantikan tombol F-12 | Bukti kalibrasi sebelumnya tidak hilang. Ditambahkan 22 Des 2026 (ADR-011) |
+| F-15 | Pusat laporan: perlu dikalibrasi, riwayat kalibrasi per alat dan periode, daftar semua alat | Satu tempat untuk laporan yang diserahkan ke atasan. Ditambahkan 22 Des 2026 (ADR-011) |
 
 ### 6.3 Di luar lingkup (masuk rencana pengembangan)
 
-- Riwayat kalibrasi (tabel kedua)
+- Hasil kalibrasi "Tidak lulus" beserta status alat tidak layak pakai
 - Upload sertifikat kalibrasi
 - Multi-role dan manajemen user
 - Notifikasi email atau WhatsApp menjelang jatuh tempo
@@ -128,6 +130,10 @@ Satu akun seed: `admin@sikal.test`. Password demo ditulis di README, bukan di sl
 
 Index: `kode` (unique), `tipe`, `jatuh_tempo`.
 
+### 7.2.1 Tabel `riwayat_kalibrasi`
+
+Satu baris per kalibrasi. Kolom dan aturannya ada di `docs/superpowers/specs/2026-12-22-riwayat-dan-laporan-design.md`. `tgl_kalibrasi_terakhir` di `alat_ukur` selalu sama dengan catatan terbaru.
+
 ### 7.3 Nilai turunan
 
 - `jatuh_tempo` = `tgl_kalibrasi_terakhir->addMonthsNoOverflow(interval_bulan)`. Dihitung di event `saving` model, jadi selalu sinkron dengan dua kolom sumbernya.
@@ -152,8 +158,9 @@ Filter status cukup membandingkan `jatuh_tempo` dengan tanggal hari ini (scope `
 | Detail | `/alat/{alat}` | GET | |
 | Ubah | `/alat/{alat}/edit`, `/alat/{alat}` | GET, PUT | |
 | Hapus | `/alat/{alat}` | DELETE | Konfirmasi dulu |
-| Tandai dikalibrasi | `/alat/{alat}/kalibrasi` | PATCH | Set tanggal ke hari ini |
-| Laporan | `/laporan` | GET | Tampilan siap cetak |
+| Catat kalibrasi | `/alat/{alat}/kalibrasi/create`, `/alat/{alat}/kalibrasi` | GET, POST | Menggantikan PATCH |
+| Ubah dan hapus catatan | `/alat/{alat}/kalibrasi/{riwayat}/edit`, `/alat/{alat}/kalibrasi/{riwayat}` | GET, PUT, DELETE | Konfirmasi dulu sebelum hapus |
+| Laporan | `/laporan` | GET | Query: `jenis`, `alat[]`, `dari`, `sampai`, `status`, `tipe`. Tampilan siap cetak |
 | Label QR | `/label` | GET | Query: `alat[]`, kosong berarti semua alat. Tampilan siap cetak |
 | Hasil scan | `/cek/{kode}` | GET | Tanpa login, hanya baca |
 
@@ -174,11 +181,14 @@ Pengujian manual dicatat di laporan. Skenario 1–8 juga dibuat sebagai feature 
 | 7 | Hapus data | Klik hapus lalu konfirmasi | Data hilang dari daftar |
 | 8 | Cari nama | Ketik "mikrometer" | Hanya alat yang relevan tampil |
 | 9 | Filter status | Pilih Overdue | Hanya alat Overdue tampil |
-| 10 | Tandai dikalibrasi | Klik tombol pada alat Overdue | Status berubah ke Aman |
+| 10 | Catat kalibrasi | Catat kalibrasi hari ini pada AU-004 (Overdue) | Status berubah ke Aman, catatan muncul di riwayat |
 | 11 | Pencarian kosong | Ketik "xyz" | Pesan "Tidak ada alat dengan kata kunci 'xyz'" + tombol reset |
 | 12 | Laporan | Buka laporan lalu cetak | Hanya Overdue + Segera, urut jatuh tempo terdekat |
 | 13 | Cetak label | Klik ikon QR pada alat lalu cetak | Label 70 × 37 mm berisi QR, kode, dan nama alat |
 | 14 | Scan label | Scan QR dengan HP di jaringan yang sama | Halaman status alat terbuka tanpa login, statusnya sama dengan di aplikasi |
+| 15 | Catat kalibrasi lama | Catat tanggal yang lebih lama dari catatan terbaru | Masuk riwayat, jatuh tempo tidak berubah |
+| 16 | Laporan riwayat | Pilih dua alat dan satu periode, lalu cetak | Hanya kalibrasi dua alat itu di periode tersebut, dikelompokkan per alat |
+| 17 | Laporan daftar alat | Pilih "Daftar semua alat", saring status Aman | Hanya alat Aman, dengan kop dan nomor dokumen |
 
 Kolom di laporan PDF: No, Skenario, Hasil diharapkan, Hasil aktual, Status (Lulus/Gagal), Perbaikan.
 
@@ -189,7 +199,7 @@ Kolom di laporan PDF: No, Skenario, Hasil diharapkan, Hasil aktual, Status (Lulu
 3. Daftar alat: cari "mikrometer", lalu filter Overdue.
 4. Tambah alat baru. Coba sekali dengan input salah untuk memperlihatkan validasi, lalu simpan dengan input benar.
 5. Ubah alat tersebut.
-6. Tandai satu alat Overdue sebagai sudah dikalibrasi. Status berubah ke Aman.
+6. Catat kalibrasi untuk satu alat Overdue. Status berubah ke Aman dan riwayatnya bertambah.
 7. Hapus alat yang baru ditambah.
 8. Buka laporan cetak.
 9. Logout.
@@ -276,7 +286,7 @@ Hari ini Kamis, 17 Desember 2026. Ada libur Natal (25 Des) dan Tahun Baru (1 Jan
 | Fase | Tanggal | Hasil |
 |---|---|---|
 | 0. Persiapan | 17–19 Des | PRD dan DESIGN disepakati, repo + Docker jalan di semua laptop |
-| 1. Fitur inti | 20–26 Des | F-01 s.d. F-13 selesai di branch masing-masing |
+| 1. Fitur inti | 20–26 Des | F-01 s.d. F-15 selesai di branch masing-masing |
 | 2. Integrasi dan uji | 27–29 Des | Semua PR di-merge, bug diperbaiki, tabel uji terisi. **Code freeze 29 Des malam** |
 | 3. Dokumen | 30 Des–1 Jan | Laporan 3–5 halaman, slide 5–7, video demo 3–5 menit |
 | 4. Gladi | 2–3 Jan | 2x gladi resik dengan timer 7 menit, cek laptop demo, cek semua link dan file |
@@ -300,7 +310,7 @@ Nama file: `UAS_PSI_KelompokXX_SIKAL`.
 Minimal dua ini ditulis apa adanya:
 
 1. Hanya satu role; belum ada pembedaan hak akses admin dan operator.
-2. Tidak menyimpan riwayat kalibrasi; tombol "tandai dikalibrasi" menimpa tanggal sebelumnya.
+2. Hanya mencatat kalibrasi yang lulus; belum ada hasil "Tidak lulus" dan status alat tidak layak pakai.
 3. Belum ada notifikasi otomatis menjelang jatuh tempo.
 4. Hanya diuji di lingkungan lokal (Docker), belum di-deploy.
 

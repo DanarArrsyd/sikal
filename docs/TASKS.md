@@ -28,7 +28,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-11 | Laporan cetak | C (dikerjakan A) | T-09 | 26 Des | Selesai | [#10](https://github.com/DanarArrsyd/sikal/pull/10) |
 | T-12 | Feature test auth, CRUD, validasi, filter, laporan | D (dikerjakan A) | T-03, T-07, T-09 | 27 Des | Selesai | [#12](https://github.com/DanarArrsyd/sikal/pull/12) |
 | T-13 | Polish UI + keadaan kosong/error di semua halaman | A, B, C | T-07–T-11 | 28 Des | Dikerjakan | [#13](https://github.com/DanarArrsyd/sikal/pull/13) |
-| T-14 | Uji manual + tabel pengujian | D | T-13, T-19 s.d. T-25 | 29 Des | Belum | |
+| T-14 | Uji manual + tabel pengujian | D | T-13, T-19 s.d. T-27 | 29 Des | Belum | |
 | T-15 | Laporan PDF 3–5 hlm | D (+ semua) | T-14 | 31 Des | Belum | |
 | T-16 | Slide 5–7 | D (+ semua) | T-14 | 31 Des | Belum | |
 | T-17 | Video demo 3–5 menit | D | T-14 | 1 Jan | Belum | |
@@ -40,6 +40,8 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-23 | Dashboard tanpa tombol Tandai, filter tab status | A | T-22 | 24 Des | Selesai | [#21](https://github.com/DanarArrsyd/sikal/pull/21) |
 | T-24 | Form tambah dan ubah dua panel | A | T-22 | 26 Des | Selesai | [#22](https://github.com/DanarArrsyd/sikal/pull/22) |
 | T-25 | Laporan cetak resmi | A | T-22 | 27 Des | Selesai | [#23](https://github.com/DanarArrsyd/sikal/pull/23) |
+| T-26 | Riwayat kalibrasi: tabel, form catat, detail alat, seeder (F-14) | A | T-25 | 24 Des | Belum | |
+| T-27 | Pusat laporan tiga jenis (F-15) | A | T-26 | 26 Des | Belum | |
 
 ## Detail dan acceptance criteria
 
@@ -108,7 +110,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 - Checklist `DESIGN.md` bagian 11.
 
 ### T-14 — Uji manual
-- Mulai setelah T-19 s.d. T-25 di-merge, supaya screenshot memakai tampilan final.
+- Mulai setelah T-19 s.d. T-27 di-merge, supaya screenshot memakai tampilan final.
 - Tabel pengujian lengkap di `TESTING.md` bagian 6, dengan screenshot.
 
 ### T-15 s.d. T-18
@@ -128,3 +130,6 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 
 ### T-22 s.d. T-25 — Tampilan navy
 - Desain dan kriteria selesai: `docs/superpowers/specs/2026-12-22-redesign-navy-design.md`.
+
+### T-26 dan T-27 — Riwayat kalibrasi dan pusat laporan
+- Desain dan kriteria selesai: `docs/superpowers/specs/2026-12-22-riwayat-dan-laporan-design.md`.

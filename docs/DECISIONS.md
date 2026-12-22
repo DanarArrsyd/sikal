@@ -44,7 +44,7 @@ Format ADR baru: salin blok terakhir, naikkan nomornya, isi Konteks, Keputusan, 
 
 ## ADR-006 — Satu tabel domain, tanpa riwayat
 
-- **Status:** Diterima
+- **Status:** Diganti oleh ADR-011 (22 Des 2026)
 - **Konteks:** Dosen meminta CRUD minimal satu data utama. Waktu terbatas.
 - **Keputusan:** Hanya tabel `alat_ukur`. "Tandai dikalibrasi" menimpa tanggal lama.
 - **Konsekuensi:** Riwayat kalibrasi masuk rencana pengembangan dan dicatat sebagai keterbatasan.
@@ -76,3 +76,10 @@ Format ADR baru: salin blok terakhir, naikkan nomornya, isi Konteks, Keputusan, 
 - **Konteks:** Danar meminta tombol Scan QR di HP. Browser hanya mengizinkan kamera langsung di alamat HTTPS atau `localhost`, sedangkan HP membuka SIKAL lewat `http://<ip>:8000`.
 - **Keputusan:** Tombol scan memakai `<input type="file" capture>` yang membuka kamera bawaan HP. Foto dibaca di HP dengan package `jsqr` 1.4.0 (Apache-2.0, tanpa dependency), dimuat hanya saat dipakai. Yang dibuka hanya path `/cek/AU-000` di server ini; host di dalam QR diabaikan.
 - **Konsekuensi:** Tidak perlu HTTPS atau sertifikat di tiap HP, dengan satu langkah tambahan (memfoto). Foto tidak dikirim ke server. `jsqr` tidak diperbarui sejak 2021; diterima karena hanya membaca gambar di browser pengguna sendiri.
+
+## ADR-011 — Riwayat kalibrasi di tabel kedua
+
+- **Status:** Diterima (22 Des 2026), menggantikan ADR-006.
+- **Konteks:** Danar meminta laporan riwayat kalibrasi per alat untuk diserahkan ke atasan. ADR-006 menimpa tanggal lama, jadi datanya tidak pernah ada.
+- **Keputusan:** Tabel `riwayat_kalibrasi` dengan satu baris per kalibrasi yang lulus. `tgl_kalibrasi_terakhir` dan `jatuh_tempo` tetap disimpan di `alat_ukur` dan disamakan dengan catatan terbaru oleh model. Tombol "Tandai sudah dikalibrasi" dan route PATCH-nya diganti form Catat kalibrasi.
+- **Konsekuensi:** Filter, dashboard, aturan status, dan halaman scan tidak berubah. Alat lama mendapat satu catatan awal tanpa pelaksana. Hasil "Tidak lulus" belum bisa dicatat dan masuk rencana pengembangan.
