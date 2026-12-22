@@ -222,24 +222,23 @@ AU-004 · 0–25 mm   |         |         | Lewat 15 hari |
 
 ### 6.4 Form tambah / ubah
 
-Satu kolom, maksimal 640 px, dikelompokkan:
+Selebar halaman. Dua panel di 1024 px ke atas (2/3 dan 1/3), satu kolom di bawahnya. Kosong tanpa error, form muat tanpa scroll di 1366 × 768:
 
 | Kelompok | Field |
 |---|---|
-| Identitas alat | Kode, Nama, Tipe, Merek (opsional), Rentang ukur |
-| Penempatan | Lokasi |
-| Kalibrasi | Tanggal kalibrasi terakhir, Interval (bulan), Keterangan (opsional) |
+| Identitas alat (dua kolom) | Kode, Nama, Tipe, Merek (opsional), Rentang ukur, Lokasi, Keterangan (opsional) |
+| Kalibrasi | Tanggal kalibrasi terakhir, Interval (bulan), lalu "Jatuh tempo dan status dihitung otomatis setelah disimpan." |
 
 - Label di atas field. Field wajib ditandai teks "(wajib)" di label, bukan hanya tanda bintang.
 - Teks bantu di bawah field bila perlu, misalnya "Format: AU-001", "1–60 bulan".
 - Error ditampilkan di bawah field yang salah, warna `--danger`, dan border field berubah merah. Di atas form ada ringkasan "Periksa 2 isian yang belum benar."
-- Tombol: "Simpan alat" (utama) dan "Batal" (link kembali).
+- Tombol: "Batal" (link kembali) dan "Simpan alat" (utama), di kanan bawah.
 - Input tanggal memakai `<input type="date" max="{hari ini}">`.
 
 ### 6.5 Detail alat
 
 - Blok atas: kode + nama sebagai judul, badge status, lalu kalimat "Jatuh tempo 02 Des 2026 (lewat 15 hari)".
-- Daftar data dua kolom (label kiri `--muted`, nilai kanan).
+- Dua panel seperti form: Identitas alat dan Kalibrasi. Isinya daftar data, label kiri `--muted`, nilai kanan.
 - Aksi: "Tandai sudah dikalibrasi" (tombol utama), "Ubah" (tombol sekunder), "Hapus" (link merah, dipisah di bagian paling bawah).
 
 ### 6.6 Dialog konfirmasi

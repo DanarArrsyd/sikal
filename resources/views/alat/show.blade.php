@@ -15,24 +15,36 @@
 @endsection
 
 @section('content')
-    <dl class="max-w-form divide-y divide-line rounded-lg border border-line bg-surface px-6">
+    <div class="grid gap-6 lg:grid-cols-3">
         @foreach ([
-            'Tipe' => $alat->tipe,
-            'Merek' => $alat->merek ?? 'Tidak diisi',
-            'Rentang ukur' => $alat->rentang_ukur,
-            'Lokasi' => $alat->lokasi,
-            'Kalibrasi terakhir' => $alat->tgl_kalibrasi_terakhir->translatedFormat('d M Y'),
-            'Interval' => $alat->interval_bulan.' bulan',
-            'Keterangan' => $alat->keterangan ?? 'Tidak diisi',
-        ] as $label => $nilai)
-            <div class="grid grid-cols-3 gap-4 py-3">
-                <dt class="text-muted">{{ $label }}</dt>
-                <dd class="col-span-2 break-words whitespace-pre-line tabular-nums">{{ $nilai }}</dd>
-            </div>
+            'Identitas alat' => ['lg:col-span-2', [
+                'Tipe' => $alat->tipe,
+                'Merek' => $alat->merek ?? 'Tidak diisi',
+                'Rentang ukur' => $alat->rentang_ukur,
+                'Lokasi' => $alat->lokasi,
+                'Keterangan' => $alat->keterangan ?? 'Tidak diisi',
+            ]],
+            'Kalibrasi' => ['', [
+                'Kalibrasi terakhir' => $alat->tgl_kalibrasi_terakhir->translatedFormat('d M Y'),
+                'Interval' => $alat->interval_bulan.' bulan',
+                'Jatuh tempo' => $alat->jatuh_tempo->translatedFormat('d M Y'),
+            ]],
+        ] as $judul => [$lebar, $data])
+            <section class="rounded-lg border border-line bg-surface p-6 {{ $lebar }}">
+                <h2 class="text-h2 font-semibold">{{ $judul }}</h2>
+                <dl class="mt-2 divide-y divide-line">
+                    @foreach ($data as $label => $nilai)
+                        <div class="grid grid-cols-[9rem_minmax(0,1fr)] gap-4 py-3">
+                            <dt class="text-muted">{{ $label }}</dt>
+                            <dd class="break-words whitespace-pre-line tabular-nums">{{ $nilai }}</dd>
+                        </div>
+                    @endforeach
+                </dl>
+            </section>
         @endforeach
-    </dl>
+    </div>
 
-    <div class="mt-8 flex max-w-form items-center justify-between">
+    <div class="mt-6 flex items-center justify-between">
         <x-button variant="link" :href="route('alat.index')"><x-icon name="kembali" />Kembali ke daftar</x-button>
         <x-hapus-alat :alat="$alat" />
     </div>
