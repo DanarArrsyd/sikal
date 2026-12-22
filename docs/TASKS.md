@@ -39,7 +39,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-22 | Tema navy: token, sidebar, bar, login, dropdown | A | T-21 | 23 Des | Review | [#20](https://github.com/DanarArrsyd/sikal/pull/20) |
 | T-23 | Dashboard tanpa tombol Tandai, filter tab status | A | T-22 | 24 Des | Review | [#21](https://github.com/DanarArrsyd/sikal/pull/21) |
 | T-24 | Form tambah dan ubah dua panel | A | T-22 | 26 Des | Review | [#22](https://github.com/DanarArrsyd/sikal/pull/22) |
-| T-25 | Laporan cetak resmi | A | T-22 | 27 Des | Belum | |
+| T-25 | Laporan cetak resmi | A | T-22 | 27 Des | Review | [#23](https://github.com/DanarArrsyd/sikal/pull/23) |
 
 ## Detail dan acceptance criteria
 
