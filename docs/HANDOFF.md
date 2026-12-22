@@ -14,6 +14,7 @@ Semua fitur F-01 s.d. F-13 sudah jadi di `main`. Sisa pekerjaan: pengujian tim, 
 ## In progress
 - Redesign tampilan navy. Desain: docs/superpowers/specs/2026-12-22-redesign-navy-design.md. Urutan: T-22, T-23, T-24, T-25, satu PR per task. T-14 (screenshot) menunggu ini selesai.
 - T-22 di branch `feat/T-22-tema-navy`, menunggu review Danar. Branch ini dibuat dari `docs/sinkron-qr-dan-throttle` (PR #19), jadi #19 di-merge lebih dulu. Setelah itu T-23.
+- T-23 di branch `feat/T-23-dashboard-filter` (dibuat dari T-22): tombol Tandai di dashboard sudah dihapus, tab filter status belum.
 
 ## Next step
 1. T-13 (B, C): clone `main`, ikuti README, jalankan alur demo PRD bagian 10, catat yang membingungkan. Belum ada laporan bahwa aplikasi jalan di laptop selain milik Danar.

@@ -186,13 +186,14 @@ Dashboard                                           [+ Tambah alat]
 
 Perlu tindakan (7)
 [Cari kode atau nama                                   ] [Cari] Semua alat
-Nama alat             | Lokasi  | Status  | Jatuh tempo  | [✓ Tandai] mata pensil QR sampah
+Nama alat             | Lokasi  | Status  | Jatuh tempo  | mata pensil QR   sampah
 AU-011 · rentang ukur |         |         | Lewat 90 hari|
 ```
 
 - Ringkasan satu baris berisi tiga link ke `/alat?status=...`. Hanya angkanya yang berwarna status. Angka harus nyata dari database.
 - Tidak ada grafik. Satu tabel sudah menjawab pertanyaan utama.
 - Tabel "Perlu tindakan" berisi Overdue dan Segera, diurutkan dari jatuh tempo terdekat (Overdue paling atas).
+- Tandai sudah dikalibrasi hanya ada di halaman detail, supaya baris tabel tetap ringkas (keputusan Danar, 22 Des 2026).
 - Pencarian di dashboard membuka daftar alat dengan kata kunci itu.
 - Keadaan kosong: "Semua alat masih dalam masa kalibrasi. Jatuh tempo terdekat: AU-007, 12 Feb 2027."
 

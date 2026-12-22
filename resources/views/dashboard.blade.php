@@ -36,7 +36,7 @@
                     Jatuh tempo terdekat: {{ $terdekat->kode }}, {{ $terdekat->jatuh_tempo->translatedFormat('d M Y') }}.
                 </x-empty-state>
             @else
-                <x-tabel-alat :daftar="$perluTindakan" tandai />
+                <x-tabel-alat :daftar="$perluTindakan" />
             @endif
         </section>
     @endif
