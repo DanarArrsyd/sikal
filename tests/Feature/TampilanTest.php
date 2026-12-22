@@ -67,6 +67,21 @@ class TampilanTest extends TestCase
         }
     }
 
+    public function test_form_dan_detail_alat_dikelompokkan_dalam_dua_panel(): void
+    {
+        $alat = AlatUkur::factory()->create();
+        $this->actingAs(User::factory()->create());
+
+        foreach ([route('alat.create'), route('alat.edit', $alat)] as $url) {
+            $this->get($url)
+                ->assertSeeInOrder(['Identitas alat', 'name="kode"', 'name="nama"', 'name="tipe"', 'name="merek"', 'name="rentang_ukur"', 'name="lokasi"', 'name="keterangan"', 'name="tgl_kalibrasi_terakhir"', 'name="interval_bulan"', 'Simpan alat'], false)
+                ->assertSeeText('Jatuh tempo dan status dihitung otomatis setelah disimpan.');
+        }
+
+        $this->get(route('alat.show', $alat))
+            ->assertSeeInOrder(['Identitas alat</h2>', 'Lokasi', 'Kalibrasi</h2>', 'Kalibrasi terakhir', 'Interval', 'Jatuh tempo'], false);
+    }
+
     public function test_halaman_login_menampilkan_kalimat_sambutan(): void
     {
         $this->get(route('login'))
