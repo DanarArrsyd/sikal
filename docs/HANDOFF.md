@@ -1,39 +1,45 @@
 # Handoff
-Updated: 2026-12-20 by Claude Code (Opus 5.5)
+Updated: 2026-12-22 by Claude Code (Opus 5.6)
 
 ## Goal
-Upgrade setelah semua fitur awal selesai: tampilan baru (T-19) dan label QR (T-20). Setelah itu T-14 uji manual. Code freeze 29 Des.
+Semua fitur F-01 s.d. F-13 sudah jadi di `main`. Sisa pekerjaan: pengujian tim, laporan, slide, video, gladi. Code freeze 29 Des 2026, presentasi 4 Jan 2027.
 
 ## Done
-- T-01 sampai T-12 dan T-13 bagian terukur sudah di main (PR #1 sampai #13). Rincian di docs/TASKS.md.
-- PR #14 (`docs/upgrade-tampilan-dan-qr`): PRD F-13, ADR-008, ADR-009, DESIGN, TASKS.
-- PR #15 (`feat/T-19-tampilan`): logo, sidebar, ikon, login, dashboard, tabel.
-- PR #16 (`feat/T-20-label-qr`): /label, /cek/{kode}, QR_URL.
-- PR #17 (`feat/T-21-scan-mobile`, dari main): bar bawah dan Scan QR lewat foto (ADR-010).
+- T-01 s.d. T-12 dan T-19 s.d. T-21 selesai, PR #1 s.d. #17 di-squash ke `main`. Rincian di docs/TASKS.md.
+- T-13 bagian terukur selesai (PR #13): halaman error, kontras, keyboard, ukuran layar.
+- Test terakhir (20 Des): 142 passed, pint PASS.
+- Scan label lewat kamera HP dan lewat tombol Scan QR sudah dicoba Danar di HP dan berhasil.
 
 ## In progress
-- Tidak ada PR terbuka. PR #1 sampai #17 sudah di-squash ke main.
+- Tidak ada kode yang sedang dikerjakan.
 
 ## Next step
-1. Danar: cek Print Preview laporan dan label. Scan lewat kamera HP dan lewat tombol Scan QR sudah berhasil di HP (20 Des).
-2. T-14 (D): uji manual dan screenshot, termasuk skenario PRD 13 dan 14. Jalankan lagi checklist DESIGN bagian 11.
-3. T-13: masukan B dan C setelah mencoba aplikasi.
+1. T-13 (B, C): clone `main`, ikuti README, jalankan alur demo PRD bagian 10, catat yang membingungkan. Belum ada laporan bahwa aplikasi jalan di laptop selain milik Danar.
+2. T-13 (Danar): cek Print Preview laporan dan label di browser demo.
+3. T-14 (D, 29 Des): uji manual 14 skenario PRD bagian 9 dengan screenshot, isi tabel TESTING.md bagian 6, ulangi checklist DESIGN bagian 11. Agent boleh menyiapkan tabel dan screenshot, tetapi kolom "Hasil aktual" dan "Status" diisi D.
+4. T-15 laporan PDF dan T-16 slide (31 Des), T-17 video (1 Jan), T-18 gladi (3 Jan). Ikuti docs/DEMO.md, yang ditulis sebelum F-13 dan tampilan baru, jadi cek dulu apakah perlu disesuaikan.
+5. README: nama dan NIM anggota masih kosong.
+
+## Menunggu keputusan Danar
+- Tabel alat di HP masih digeser ke samping. Versi ringkas (nama dan status saja) sudah ditawarkan, belum dijawab.
 
 ## Decisions
-- Semua keputusan teknis ada di docs/DECISIONS.md. Yang sering bikin salah:
+Semua ada di docs/DECISIONS.md. Yang sering bikin salah:
 - Service `app` tanpa `env_file`, supaya test tidak menghapus data MariaDB.
 - Seeder tanpa WithoutModelEvents, supaya jatuh_tempo terisi.
 - AlatUkur memakai getStatusAttribute dan whereDate, jangan diganti.
 - Field tanpa atribut `required` HTML, supaya pesan Indonesia dari server tampil.
-- Ikon baru: salin path dari Phosphor ke komponen `icon`, jangan pasang package.
-- QR berisi alamat dari QR_URL, bukan APP_URL atau host request.
+- Ikon baru: salin path Phosphor ke komponen `icon`, jangan pasang package.
+- QR berisi alamat dari QR_URL. Scan di aplikasi lewat foto, karena browser memblokir kamera langsung di http (ADR-010).
 
 ## Open issues / risks
-- QR baru bisa dibuka dari HP setelah QR_URL diisi alamat jaringan. Kalau IP berubah, label dicetak ulang.
+- Setiap pindah jaringan: samakan QR_URL di `.env` dengan IP laptop, lalu cetak ulang label.
 - /cek/{kode} bisa dibuka siapa pun di jaringan. Jangan tambah data internal di situ.
+- Laptop demo: set APP_DEBUG=false supaya halaman error Indonesia yang tampil.
 - Error "Failed opening required /index.php" setelah pindah branch: `docker compose restart app`.
-- Setelah pull T-20: `docker compose exec app composer install`.
-- docs/document.pdf milik Danar, belum masuk git.
+- T-05 s.d. T-12 milik B, C, D dikerjakan dari akun Danar, dan tidak ada review yang tercatat di GitHub. Kontribusi mereka perlu terlihat di T-13 s.d. T-18.
+- docs/document.pdf milik Danar, belum masuk git, jangan di-commit.
 
 ## Commands
 - dev: `docker compose up -d`  test: `docker compose exec app php artisan test`  build: `docker compose run --rm node npm run build`
+- sebelum demo: `docker compose exec app php artisan test --filter=AlurDemoTest`
