@@ -254,9 +254,18 @@ Memakai elemen `<dialog>` HTML, tanpa library.
 
 - Tampilan layar dan cetak memakai halaman yang sama. Tombol "Cetak" memanggil `window.print()`.
 - Dokumen resmi untuk Supervisor dan Direktur (keputusan Danar, 22 Des 2026). Di layar tampil sebagai lembar A4.
-- Kop di setiap lembar: logo, SIKAL, nama lengkap sistem, nomor `LAP-KAL/<tanggal>`, dan tanggal cetak. Lalu judul "Laporan alat ukur yang harus dikalibrasi" dan "Dari 12 alat terdaftar, 4 alat overdue dan 3 alat jatuh tempo dalam 30 hari."
-- Tabel: No, Kode, Nama alat, Lokasi, Kalibrasi terakhir, Jatuh tempo, Status, Keterangan ("Lewat 17 hari").
-- 11 alat per lembar, dibagi di `LaporanController`. Kaki lembar berisi nomor dokumen dan "Halaman X dari Y".
+- Tab jenis di atas: Perlu dikalibrasi, Riwayat kalibrasi, Semua alat. Filternya mengikuti jenis dan tidak ikut tercetak.
+- Kop di setiap lembar: logo, SIKAL, nama lengkap sistem, nomor dokumen, dan tanggal cetak. Lalu judul dan satu kalimat ringkasan.
+
+| Jenis | Nomor | Kolom | Lembar |
+|---|---|---|---|
+| Perlu dikalibrasi | `LAP-KAL/<tanggal>` | No, Kode, Nama alat, Lokasi, Kalibrasi terakhir, Jatuh tempo, Status, Keterangan ("Lewat 17 hari") | 12 alat |
+| Riwayat kalibrasi | `RWY-KAL/<tanggal>` | Per alat: No, Tanggal, Dikerjakan oleh, No. sertifikat, Jatuh tempo berikutnya | Dibagi `LembarRiwayat`, alat yang terpotong berjudul "(lanjutan)" |
+| Semua alat | `DFT-ALAT/<tanggal>` | No, Kode, Nama alat, Tipe, Rentang ukur, Lokasi, Kalibrasi terakhir, Jatuh tempo, Status | 12 alat |
+
+- Kaki lembar berisi nomor dokumen dan "Halaman X dari Y".
+- Pemilih alat: kotak berisi kode terpilih atau "Semua alat". Dibuka menjadi kotak cari dan daftar centang. Esc atau klik di luar menutupnya.
+- Periode terbalik: "Tanggal awal tidak boleh lebih dari tanggal akhir." Tanpa hasil: "Tidak ada kalibrasi yang cocok dengan filter ini." + link "Reset filter".
 - Tanda tangan di lembar terakhir: Dibuat oleh Admin QC, Diperiksa oleh Supervisor QC, Disetujui oleh Direktur. Nama dan tanggal diisi tangan.
 - Keadaan kosong: "Tidak ada alat yang harus dikalibrasi saat ini." + link ke daftar alat, tanpa tombol "Cetak".
 - `@media print`: sembunyikan navigasi dan tombol, latar putih, ukuran A4 portrait. Status ditulis sebagai teks tebal, karena warna latar sering tidak tercetak.

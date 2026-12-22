@@ -11,7 +11,7 @@ SIKAL mencatat alat ukur produksi dan menghitung jadwal kalibrasinya. Setiap ala
 - Cari berdasarkan kode/nama, filter status dan tipe
 - Dashboard alat yang perlu tindakan
 - Catat kalibrasi dan lihat riwayatnya per alat
-- Laporan siap cetak
+- Laporan siap cetak: perlu dikalibrasi, riwayat per alat dan periode, dan daftar semua alat
 - Label QR per alat, scan untuk melihat status kalibrasi
 
 ## Menjalankan dengan Docker (disarankan)

@@ -184,3 +184,42 @@ if (inputScan) {
         inputScan.value = '';
     });
 }
+
+// Pemilih alat di laporan riwayat: cari di daftar, tampilkan kode terpilih, tutup dengan Esc atau klik di luar.
+const pilihAlat = document.querySelector('[data-pilih-alat]');
+
+if (pilihAlat) {
+    const cari = pilihAlat.querySelector('[data-pilih-cari]');
+    const teks = pilihAlat.querySelector('[data-pilih-teks]');
+    const kosong = pilihAlat.querySelector('[data-pilih-kosong]');
+    const pilihan = [...pilihAlat.querySelectorAll('li')];
+    const selaraskan = () => {
+        const kode = [...pilihAlat.querySelectorAll(':checked')].map((kotak) => kotak.dataset.kode);
+        teks.textContent = kode.length ? kode.join(', ') : 'Semua alat';
+    };
+
+    cari.hidden = false;
+    // Browser bisa memulihkan centang setelah tombol back.
+    addEventListener('pageshow', selaraskan);
+    pilihAlat.addEventListener('change', selaraskan);
+    pilihAlat.addEventListener('toggle', () => pilihAlat.open && cari.focus());
+    cari.addEventListener('input', () => {
+        const kata = cari.value.trim().toLowerCase();
+        pilihan.forEach((baris) => (baris.hidden = !baris.textContent.toLowerCase().includes(kata)));
+        kosong.hidden = pilihan.some((baris) => !baris.hidden);
+    });
+    pilihAlat.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && pilihAlat.open) {
+            pilihAlat.open = false;
+            pilihAlat.querySelector('summary').focus();
+        } else if (event.key === 'Enter' && event.target === cari) {
+            // Enter di kotak cari tidak boleh langsung mengirim form.
+            event.preventDefault();
+        }
+    });
+    document.addEventListener('click', (event) => {
+        if (!pilihAlat.contains(event.target)) {
+            pilihAlat.open = false;
+        }
+    });
+}
