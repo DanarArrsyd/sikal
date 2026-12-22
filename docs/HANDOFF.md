@@ -7,14 +7,15 @@ Semua fitur F-01 s.d. F-13 sudah jadi di `main`. Sisa pekerjaan: pengujian tim, 
 ## Done
 - T-01 s.d. T-12 dan T-19 s.d. T-21 selesai, PR #1 s.d. #17 di-squash ke `main`. Rincian di docs/TASKS.md.
 - T-13 bagian terukur selesai (PR #13): halaman error, kontras, keyboard, ukuran layar.
-- Test terakhir (22 Des, branch T-26): 165 passed, pint PASS.
+- Test terakhir (22 Des, branch T-27): 176 passed, pint PASS.
 - Scan label lewat kamera HP dan lewat tombol Scan QR sudah dicoba Danar di HP dan berhasil.
 - DEMO, ARCHITECTURE, dan ADR-002 disamakan dengan kode (22 Des, branch `docs/sinkron-qr-dan-throttle`).
 - Redesign navy selesai: T-22 s.d. T-25 (PR #20 s.d. #23). Desain: docs/superpowers/specs/2026-12-22-redesign-navy-design.md.
 
 ## In progress
 - F-14 riwayat kalibrasi dan F-15 pusat laporan (T-26, T-27). Desain, ADR-011, dan perubahan PRD ada di branch `docs/riwayat-kalibrasi`, disetujui 22 Des (PR #24).
-- T-26 di branch `feat/T-26-riwayat-kalibrasi` (dibuat dari branch docs): selesai, menunggu review Danar. Berikutnya T-27. T-14 menunggu ini selesai.
+- T-26 di branch `feat/T-26-riwayat-kalibrasi` (dibuat dari branch docs): selesai, menunggu review Danar.
+- T-27 di branch `feat/T-27-pusat-laporan` (dibuat dari T-26): selesai, menunggu review Danar. Urutan merge: PR #24, T-26, T-27. T-14 menunggu ini selesai.
 
 ## Next step
 1. T-13 (B, C): clone `main`, ikuti README, jalankan alur demo PRD bagian 10, catat yang membingungkan. Belum ada laporan bahwa aplikasi jalan di laptop selain milik Danar.

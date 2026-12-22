@@ -141,6 +141,18 @@ Scan label (kamera HP, atau tombol Scan QR di layar kecil)
 
 Tombol Scan QR membaca foto di HP dengan `resources/js/scan.js` dan hanya membuka path `/cek/AU-000` di server ini (ADR-010).
 
+### 4.5 Laporan
+
+```
+GET /laporan?jenis=riwayat&alat[]=4&dari=2026-01-01&sampai=2026-12-31
+ → auth middleware
+ → LaporanController (filter tidak valid diabaikan)
+ → LembarRiwayat::bagi($daftarAlat)   // pembagian lembar A4
+ → view laporan.index, dicetak dari browser
+```
+
+`jenis` kosong berarti laporan alat yang perlu dikalibrasi.
+
 ## 5. Route
 
 ```php
@@ -193,7 +205,7 @@ resources/views/
   dashboard.blade.php
   alat/index|create|edit|show|_form.blade.php
   kalibrasi/form.blade.php     # catat dan ubah catatan kalibrasi
-  laporan/index.blade.php
+  laporan/index.blade.php      # tiga jenis laporan; isinya di _kalibrasi, _riwayat, _semua
   label/index.blade.php        # lembar label siap cetak
   cek/show.blade.php           # hasil scan, tanpa login
   errors/                      # halaman error bahasa Indonesia

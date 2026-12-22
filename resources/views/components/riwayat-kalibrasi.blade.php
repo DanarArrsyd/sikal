@@ -1,7 +1,10 @@
 @props(['alat'])
 
 <section aria-labelledby="judul-riwayat" {{ $attributes->class('overflow-hidden rounded-lg border border-line bg-surface') }}>
-    <h2 id="judul-riwayat" class="px-6 py-4 text-h2 font-semibold">Riwayat kalibrasi ({{ $alat->riwayat->count() }})</h2>
+    <div class="flex flex-wrap items-center justify-between gap-x-4 px-6 py-3">
+        <h2 id="judul-riwayat" class="text-h2 font-semibold">Riwayat kalibrasi ({{ $alat->riwayat->count() }})</h2>
+        <x-button variant="link" :href="route('laporan', ['jenis' => 'riwayat', 'alat' => [$alat->id]])"><x-icon name="cetak" />Cetak riwayat</x-button>
+    </div>
     <div class="overflow-x-auto">
         <table class="w-full text-left">
             <thead class="border-y border-line bg-table-head text-label whitespace-nowrap">

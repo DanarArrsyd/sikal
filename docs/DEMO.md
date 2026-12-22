@@ -36,7 +36,7 @@ Data sudah di-seed segar pagi hari presentasi.
 6. Ubah lokasi alat baru → simpan.
 7. Buka AU-004 (overdue) → **Catat kalibrasi** → isi "Lab Kalibrasi A" → simpan → status berubah ke Aman dan riwayatnya bertambah.
 8. Hapus alat yang baru dibuat → konfirmasi.
-9. Laporan → Print Preview.
+9. Laporan → tab Riwayat kalibrasi → pilih AU-004 → Tampilkan → Print Preview.
 10. Scan label AU-004 yang sudah dicetak dengan kamera HP → halaman status terbuka tanpa login dan menampilkan Aman, sama dengan di aplikasi.
 11. Keluar.
 
@@ -81,7 +81,8 @@ Setiap anggota harus bisa menjawab semua pertanyaan di bawah, bukan hanya bagian
 | Kenapa pakai Docker? | Lingkungan sama di semua laptop anggota, satu perintah untuk menjalankan. |
 | Validasi apa saja? | Sebutkan aturan PRD 7.2 dan tunjukkan pesan errornya. |
 | Bagaimana keamanan login? | Password di-hash, CSRF, session regenerate, batas 5 percobaan gagal per menit, semua route data di balik `auth` kecuali halaman hasil scan yang hanya baca. |
-| Apa keterbatasannya? | Satu role, tanpa riwayat, tanpa notifikasi, belum deploy. |
+| Bagaimana riwayat dan jatuh tempo tetap cocok? | Riwayat hanya diubah lewat model `AlatUkur`, dalam satu transaksi. Jatuh tempo selalu mengikuti catatan dengan tanggal terbaru (ADR-011). |
+| Apa keterbatasannya? | Satu role, hanya mencatat kalibrasi yang lulus, tanpa notifikasi, belum deploy. |
 | Kontribusi kamu apa? | Sebut task T-xx dan PR milik sendiri. |
 | Apakah memakai AI? | Jawab jujur: AI membantu menulis kode, tim memeriksa, menguji, dan memahami setiap bagiannya. |
 
