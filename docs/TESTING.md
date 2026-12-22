@@ -28,9 +28,10 @@ Database test: SQLite in-memory (ADR-007). Tidak menyentuh data MariaDB lokal.
 | 7 | Hapus data | `AlatUkurCrudTest` | `test_hapus_alat` |
 | 8 | Cari nama | `AlatUkurFilterTest` | `test_cari_berdasarkan_nama_atau_kode` |
 | 9 | Filter status | `AlatUkurFilterTest` | `test_filter_status_overdue` |
-| 10 | Tandai dikalibrasi | `AlatUkurCrudTest` | `test_tandai_dikalibrasi_mengubah_status_ke_aman` |
+| 10 | Catat kalibrasi | `RiwayatKalibrasiTest` | `test_catat_kalibrasi_mengubah_status_ke_aman_dan_menyimpan_riwayat_lama` |
 | 11 | Pencarian kosong | `AlatUkurFilterTest` | `test_pencarian_tanpa_hasil_menampilkan_pesan` |
 | 12 | Laporan | `LaporanTest` | `test_laporan_hanya_overdue_dan_segera_urut_jatuh_tempo` |
+| 15 | Catat kalibrasi lama | `RiwayatKalibrasiTest` | `test_mencatat_kalibrasi_lama_tidak_mengubah_jatuh_tempo` |
 | — | Logika status | `AlatUkurStatusTest` | lihat bagian 3 |
 | — | Dashboard | `DashboardTest` | `test_angka_ubin_sama_dengan_hasil_filter_di_daftar_alat` |
 | — | Alur demo (PRD bagian 10) | `AlurDemoTest` | `test_alur_demo_dari_login_sampai_logout` |

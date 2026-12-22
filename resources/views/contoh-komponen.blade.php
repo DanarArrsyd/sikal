@@ -54,7 +54,6 @@
             <p class="mt-1 text-help text-muted">Fokus awal pada Batal. Esc menutup dialog.</p>
             <div class="mt-4 flex gap-4">
                 <x-button variant="secondary" type="button" data-dialog="dialog-hapus">Buka dialog hapus</x-button>
-                <x-button variant="secondary" type="button" data-dialog="dialog-tandai">Buka dialog tandai</x-button>
             </div>
         </section>
 
@@ -77,10 +76,5 @@
     <x-confirm-dialog id="dialog-hapus" title="Hapus alat" confirm="Hapus" variant="danger"
         :action="url('/contoh-komponen')" method="DELETE">
         Hapus AU-004 Mikrometer 0–25 mm? Data tidak bisa dikembalikan.
-    </x-confirm-dialog>
-
-    <x-confirm-dialog id="dialog-tandai" title="Tandai sudah dikalibrasi" confirm="Tandai"
-        :action="url('/contoh-komponen')" method="PATCH">
-        Tandai AU-004 sudah dikalibrasi hari ini, 17 Des 2026? Jatuh tempo berikutnya: 17 Jun 2027.
     </x-confirm-dialog>
 @endsection

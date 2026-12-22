@@ -193,7 +193,7 @@ AU-011 · rentang ukur |         |         | Lewat 90 hari|
 - Ringkasan satu baris berisi tiga link ke `/alat?status=...`. Hanya angkanya yang berwarna status. Angka harus nyata dari database.
 - Tidak ada grafik. Satu tabel sudah menjawab pertanyaan utama.
 - Tabel "Perlu tindakan" berisi Overdue dan Segera, diurutkan dari jatuh tempo terdekat (Overdue paling atas).
-- Tandai sudah dikalibrasi hanya ada di halaman detail, supaya baris tabel tetap ringkas (keputusan Danar, 22 Des 2026).
+- Catat kalibrasi hanya ada di halaman detail, supaya baris tabel tetap ringkas (keputusan Danar, 22 Des 2026).
 - Pencarian di dashboard membuka daftar alat dengan kata kunci itu.
 - Keadaan kosong: "Semua alat masih dalam masa kalibrasi. Jatuh tempo terdekat: AU-007, 12 Feb 2027."
 
@@ -227,7 +227,7 @@ Selebar halaman. Dua panel di 1024 px ke atas (2/3 dan 1/3), satu kolom di bawah
 | Kelompok | Field |
 |---|---|
 | Identitas alat (dua kolom) | Kode, Nama, Tipe, Merek (opsional), Rentang ukur, Lokasi, Keterangan (opsional) |
-| Kalibrasi | Tanggal kalibrasi terakhir, Interval (bulan), lalu "Jatuh tempo dan status dihitung otomatis setelah disimpan." |
+| Kalibrasi | Tanggal kalibrasi terakhir (hanya saat tambah; saat ubah berupa teks), Interval (bulan), lalu "Jatuh tempo dan status dihitung otomatis setelah disimpan." |
 
 - Label di atas field. Field wajib ditandai teks "(wajib)" di label, bukan hanya tanda bintang.
 - Teks bantu di bawah field bila perlu, misalnya "Format: AU-001", "1–60 bulan".
@@ -239,14 +239,15 @@ Selebar halaman. Dua panel di 1024 px ke atas (2/3 dan 1/3), satu kolom di bawah
 
 - Blok atas: kode + nama sebagai judul, badge status, lalu kalimat "Jatuh tempo 02 Des 2026 (lewat 15 hari)".
 - Dua panel seperti form: Identitas alat dan Kalibrasi. Isinya daftar data, label kiri `--muted`, nilai kanan.
-- Aksi: "Tandai sudah dikalibrasi" (tombol utama), "Ubah" (tombol sekunder), "Hapus" (link merah, dipisah di bagian paling bawah).
+- Panel "Riwayat kalibrasi (N)" selebar halaman, terbaru di atas: Tanggal, Dikerjakan oleh, No. sertifikat, Jatuh tempo berikutnya, Catatan, dan ikon ubah serta hapus. Ikon hapus hilang bila catatannya tinggal satu. Catatan awal tanpa pelaksana ditulis "Tidak tercatat".
+- Aksi: "Catat kalibrasi" (tombol utama), "Ubah" (tombol sekunder), "Hapus" (link merah, dipisah di bagian paling bawah).
 
 ### 6.6 Dialog konfirmasi
 
 Memakai elemen `<dialog>` HTML, tanpa library.
 
-- Hapus: "Hapus AU-004 Mikrometer 0–25 mm? Data tidak bisa dikembalikan." Tombol: "Hapus" (`--danger`) dan "Batal".
-- Tandai dikalibrasi: "Tandai AU-004 sudah dikalibrasi hari ini, 17 Des 2026? Jatuh tempo berikutnya: 17 Jun 2027." Tombol: "Tandai" dan "Batal".
+- Hapus alat: "Hapus AU-004 Mikrometer 0–25 mm? Data dan 3 catatan kalibrasinya tidak bisa dikembalikan." Tombol: "Hapus" (`--danger`) dan "Batal".
+- Hapus catatan: "Hapus kalibrasi AU-004 tanggal 17 Des 2026? Data tidak bisa dikembalikan, dan jatuh tempo alat dihitung ulang." Tombol: "Hapus" dan "Batal".
 - Fokus awal pada tombol "Batal". Esc menutup dialog.
 
 ### 6.7 Laporan
@@ -294,7 +295,7 @@ Kolom 360 px seperti halaman login: kode, judul, penyebab dan langkah berikutnya
 
 | Varian | Tampilan | Contoh |
 |---|---|---|
-| Utama | Latar `--primary`, teks putih | Simpan alat, Masuk, Tandai sudah dikalibrasi |
+| Utama | Latar `--primary`, teks putih | Simpan alat, Masuk, Catat kalibrasi |
 | Sekunder | Latar putih, border `--line-strong`, teks `--ink` | Ubah, Label QR |
 | Bahaya | Latar `--danger`, teks putih | Hapus (hanya di dialog) |
 | Link | Teks `--primary`, tanpa latar | Batal, Reset filter |
@@ -342,7 +343,7 @@ Satu set: Phosphor, gaya regular, 20 px, lisensi MIT. Dipilih karena bentuknya t
 | Pensil | Ubah |
 | QR | Cetak label QR |
 | Tong sampah | Hapus |
-| Centang | Tandai sudah dikalibrasi |
+| Centang | Catat kalibrasi |
 | Tambah, kaca pembesar, printer | Menemani teks di tombol |
 | Kotak, rahang, dokumen, keluar, panel | Menu sidebar |
 

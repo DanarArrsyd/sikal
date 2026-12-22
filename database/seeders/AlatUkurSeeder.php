@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\AlatUkur;
+use App\Models\RiwayatKalibrasi;
 use Illuminate\Database\Seeder;
 
 /**
@@ -33,10 +34,15 @@ class AlatUkurSeeder extends Seeder
         ['AU-012', 'Feeler Gauge', 'Lainnya', 'Merek C', '0,05–1,00 mm', 'Line C', 12, 300],
     ];
 
+    /** Pelaksana fiktif, bergantian per catatan. */
+    private const PELAKSANA = ['Lab Kalibrasi A', 'Internal QC', 'Lab Kalibrasi B'];
+
     public function run(): void
     {
-        foreach (self::ALAT as [$kode, $nama, $tipe, $merek, $rentang, $lokasi, $interval, $hari]) {
-            AlatUkur::updateOrCreate(['kode' => $kode], [
+        $riwayat = [];
+
+        foreach (self::ALAT as $urutan => [$kode, $nama, $tipe, $merek, $rentang, $lokasi, $interval, $hari]) {
+            $alat = AlatUkur::updateOrCreate(['kode' => $kode], [
                 'nama' => $nama,
                 'tipe' => $tipe,
                 'merek' => $merek,
@@ -46,6 +52,35 @@ class AlatUkurSeeder extends Seeder
                 'tgl_kalibrasi_terakhir' => today()->addDays($hari)->subMonthsNoOverflow($interval),
                 'keterangan' => null,
             ]);
+
+            foreach (range(0, 1 + $urutan % 3) as $ke) {
+                $riwayat[] = $this->catatan($alat, $ke, self::PELAKSANA[($urutan + $ke) % 3]);
+            }
         }
+
+        // Sekali insert, tanpa event: test menjalankan seeder ini ratusan kali.
+        RiwayatKalibrasi::whereIn('alat_ukur_id', array_column($riwayat, 'alat_ukur_id'))->delete();
+        RiwayatKalibrasi::insert($riwayat);
+    }
+
+    /**
+     * Kalibrasi ke-n sebelum yang terakhir (0 = yang terakhir), mundur satu interval setiap kali.
+     *
+     * @return array<string, mixed>
+     */
+    private function catatan(AlatUkur $alat, int $ke, string $pelaksana): array
+    {
+        $tanggal = $alat->tgl_kalibrasi_terakhir->copy()->subMonthsNoOverflow($alat->interval_bulan * $ke);
+
+        return [
+            'alat_ukur_id' => $alat->id,
+            'tanggal' => $tanggal,
+            'pelaksana' => $pelaksana,
+            'nomor_sertifikat' => $pelaksana === 'Internal QC' ? null : 'CAL-'.$tanggal->format('ymd').'-'.substr($alat->kode, 3),
+            'catatan' => null,
+            'jatuh_tempo' => $alat->jatuhTempoBila($tanggal),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ];
     }
 }

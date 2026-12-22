@@ -107,18 +107,6 @@ class AlatUkurModelTest extends TestCase
         );
     }
 
-    public function test_tandai_dikalibrasi_mengubah_status_ke_aman(): void
-    {
-        $alat = AlatUkur::factory()->overdue()->create(['interval_bulan' => 6]);
-
-        $alat->tandaiDikalibrasi();
-
-        $alat->refresh();
-        $this->assertSame('2026-12-17', $alat->tgl_kalibrasi_terakhir->toDateString());
-        $this->assertSame('2027-06-17', $alat->jatuh_tempo->toDateString());
-        $this->assertSame(AlatUkur::STATUS_AMAN, $alat->status);
-    }
-
     /**
      * Seeder (T-05) bergantung pada state factory. Diuji juga di akhir bulan,
      * tempat addMonthsNoOverflow menggeser tanggal.

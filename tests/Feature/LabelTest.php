@@ -106,7 +106,7 @@ class LabelTest extends TestCase
         $alat = AlatUkur::factory()->overdue()->create();
         $this->get(route('cek', $alat))->assertSeeText('Overdue');
 
-        $alat->tandaiDikalibrasi();
+        $alat->catatKalibrasi(['tanggal' => today(), 'pelaksana' => 'Internal QC']);
 
         $this->get(route('cek', $alat))->assertSeeText('Aman')->assertDontSeeText('Overdue');
     }

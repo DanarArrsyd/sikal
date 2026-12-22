@@ -69,7 +69,7 @@ class AlatUkurSeederTest extends TestCase
     public function test_seeder_dijalankan_ulang_memulihkan_data_tanpa_menyentuh_alat_lain(): void
     {
         $this->seed(DatabaseSeeder::class);
-        AlatUkur::where('kode', 'AU-001')->sole()->tandaiDikalibrasi();
+        AlatUkur::where('kode', 'AU-001')->sole()->catatKalibrasi(['tanggal' => today(), 'pelaksana' => 'Internal QC']);
         AlatUkur::factory()->create(['kode' => 'AU-999', 'lokasi' => 'Line A']);
 
         $this->seed(DatabaseSeeder::class);
@@ -77,5 +77,18 @@ class AlatUkurSeederTest extends TestCase
         $this->assertSame(13, AlatUkur::count());
         $this->assertSame(AlatUkur::STATUS_OVERDUE, AlatUkur::where('kode', 'AU-001')->sole()->status);
         $this->assertDatabaseHas('alat_ukur', ['kode' => 'AU-999', 'lokasi' => 'Line A']);
+    }
+
+    public function test_setiap_alat_contoh_punya_riwayat_yang_cocok_dan_tidak_menumpuk(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $this->seed(DatabaseSeeder::class);
+
+        foreach (AlatUkur::with('riwayat')->get() as $alat) {
+            $this->assertContains($alat->riwayat->count(), [2, 3, 4], $alat->kode);
+            $this->assertTrue($alat->riwayat->first()->tanggal->eq($alat->tgl_kalibrasi_terakhir), $alat->kode);
+            $this->assertTrue($alat->riwayat->first()->jatuh_tempo->eq($alat->jatuh_tempo), $alat->kode);
+            $this->assertNotNull($alat->riwayat->first()->pelaksana);
+        }
     }
 }

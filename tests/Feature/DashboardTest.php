@@ -50,15 +50,12 @@ class DashboardTest extends TestCase
             ->assertDontSeeText('AU-012');
     }
 
-    public function test_angka_dashboard_berubah_setelah_alat_ditandai_dari_detail(): void
+    public function test_angka_dashboard_berubah_setelah_kalibrasi_dicatat(): void
     {
         $this->seed(AlatUkurSeeder::class);
         $alat = AlatUkur::where('kode', 'AU-004')->sole();
 
-        // Tandai hanya ada di halaman detail, tidak di tabel dashboard.
-        $this->get(route('dashboard'))->assertDontSee(route('alat.kalibrasi', $alat));
-
-        $this->patch(route('alat.kalibrasi', $alat));
+        $this->post(route('alat.kalibrasi.store', $alat), ['tanggal' => '2026-12-17', 'pelaksana' => 'Internal QC']);
 
         $this->get(route('dashboard'))
             ->assertSeeText('Perlu tindakan (6)')

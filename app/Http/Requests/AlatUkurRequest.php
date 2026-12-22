@@ -38,9 +38,10 @@ class AlatUkurRequest extends FormRequest
             'merek' => ['bail', 'nullable', 'string', 'max:50'],
             'rentang_ukur' => ['bail', 'required', 'string', 'max:50'],
             'lokasi' => ['bail', 'required', 'string', 'max:50'],
-            'tgl_kalibrasi_terakhir' => [
-                'bail', 'required', 'date_format:Y-m-d', 'before_or_equal:'.today()->toDateString(),
-            ],
+            // Hanya saat tambah. Sesudahnya tanggal mengikuti riwayat kalibrasi (ADR-011).
+            'tgl_kalibrasi_terakhir' => $this->isMethod('post')
+                ? ['bail', 'required', 'date_format:Y-m-d', 'before_or_equal:'.today()->toDateString()]
+                : ['exclude'],
             'interval_bulan' => ['bail', 'required', 'integer', 'between:1,60'],
             'keterangan' => ['bail', 'nullable', 'string', 'max:500'],
         ];

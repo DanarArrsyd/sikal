@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use Closure;
 use Database\Factories\AlatUkurFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Satu-satunya tempat logika status kalibrasi (PRD bagian 5, ARCHITECTURE bagian 3).
@@ -59,6 +62,22 @@ class AlatUkur extends Model
         static::saving(function (AlatUkur $alat) {
             $alat->jatuh_tempo = $alat->jatuhTempoBila($alat->tgl_kalibrasi_terakhir);
         });
+
+        static::created(function (AlatUkur $alat) {
+            $alat->riwayat()->create(['tanggal' => $alat->tgl_kalibrasi_terakhir]);
+        });
+
+        static::updated(function (AlatUkur $alat) {
+            if ($alat->wasChanged('interval_bulan')) {
+                $alat->samakanCatatanTerbaru();
+            }
+        });
+    }
+
+    /** Catatan kalibrasi, terbaru di atas. */
+    public function riwayat(): HasMany
+    {
+        return $this->hasMany(RiwayatKalibrasi::class)->orderByDesc('tanggal');
     }
 
     /** Jatuh tempo bila alat dikalibrasi pada tanggal ini. Satu-satunya rumus jatuh tempo. */
@@ -66,11 +85,6 @@ class AlatUkur extends Model
     {
         // NoOverflow: 31 Jan + 1 bulan = 28 Feb, bukan 3 Mar.
         return $tanggalKalibrasi->copy()->addMonthsNoOverflow($this->interval_bulan);
-    }
-
-    public function sudahDikalibrasiHariIni(): bool
-    {
-        return $this->tgl_kalibrasi_terakhir->isSameDay(today());
     }
 
     /**
@@ -155,12 +169,54 @@ class AlatUkur extends Model
         return $query->whereDate('jatuh_tempo', '<=', $batas)->orderBy('jatuh_tempo');
     }
 
-    /** Alat baru selesai dikalibrasi hari ini; jatuh tempo dihitung ulang oleh hook saving. */
-    public function tandaiDikalibrasi(): static
+    /**
+     * Catat satu kalibrasi. Yang lebih lama dari catatan terbaru masuk riwayat tanpa mengubah jatuh tempo.
+     *
+     * @param  array{tanggal: mixed, pelaksana: string, nomor_sertifikat?: ?string, catatan?: ?string}  $data
+     */
+    public function catatKalibrasi(array $data): RiwayatKalibrasi
     {
-        $this->tgl_kalibrasi_terakhir = today();
-        $this->save();
+        return $this->ubahRiwayat(fn () => $this->riwayat()->create($data));
+    }
 
-        return $this;
+    /** @param  array<string, mixed>  $data */
+    public function ubahKalibrasi(RiwayatKalibrasi $catatan, array $data): void
+    {
+        $this->ubahRiwayat(fn () => $catatan->update($data));
+    }
+
+    /** Menolak (false) bila catatannya tinggal satu, karena alat selalu butuh tanggal kalibrasi terakhir. */
+    public function hapusKalibrasi(RiwayatKalibrasi $catatan): bool
+    {
+        return $this->ubahRiwayat(fn () => $this->riwayat()->count() > 1 && $catatan->delete());
+    }
+
+    /**
+     * Setiap perubahan riwayat lewat sini, supaya tanggal di alat tidak pernah berbeda dari catatan terbaru.
+     *
+     * @template T
+     *
+     * @param  Closure(): T  $aksi
+     * @return T
+     */
+    private function ubahRiwayat(Closure $aksi): mixed
+    {
+        return DB::transaction(function () use ($aksi) {
+            // Dikunci supaya dua penghapusan bersamaan tidak menghabiskan semua catatan.
+            static::whereKey($this->getKey())->lockForUpdate()->first();
+            $hasil = $aksi();
+
+            $this->tgl_kalibrasi_terakhir = $this->riwayat()->firstOrFail()->tanggal;
+            $this->save();
+            $this->samakanCatatanTerbaru();
+            $this->unsetRelation('riwayat');
+
+            return $hasil;
+        });
+    }
+
+    private function samakanCatatanTerbaru(): void
+    {
+        $this->riwayat()->firstOrFail()->forceFill(['jatuh_tempo' => $this->jatuh_tempo])->save();
     }
 }

@@ -11,7 +11,7 @@
 @section('actions')
     <x-button variant="secondary" :href="route('label', ['alat' => [$alat->id]])"><x-icon name="qr" />Label QR</x-button>
     <x-button variant="secondary" :href="route('alat.edit', $alat)"><x-icon name="pensil" />Ubah</x-button>
-    <x-tandai-dikalibrasi :alat="$alat" />
+    <x-button :href="route('alat.kalibrasi.create', $alat)"><x-icon name="centang" />Catat kalibrasi</x-button>
 @endsection
 
 @section('content')
@@ -43,6 +43,8 @@
             </section>
         @endforeach
     </div>
+
+    <x-riwayat-kalibrasi :alat="$alat" class="mt-6" />
 
     <div class="mt-6 flex items-center justify-between">
         <x-button variant="link" :href="route('alat.index')"><x-icon name="kembali" />Kembali ke daftar</x-button>

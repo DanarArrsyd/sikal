@@ -26,7 +26,15 @@
         <div class="rounded-lg border border-line bg-surface p-6">
             <fieldset class="grid min-w-0 gap-4">
                 <legend class="mb-4 text-h2 font-semibold">Kalibrasi</legend>
-                <x-field name="tgl_kalibrasi_terakhir" label="Tanggal kalibrasi terakhir" type="date" required :max="today()->toDateString()" :value="$alat->tgl_kalibrasi_terakhir?->toDateString()" />
+                @if ($alat->exists)
+                    <div>
+                        <p class="text-label font-medium">Kalibrasi terakhir</p>
+                        <p class="mt-1 tabular-nums">{{ $alat->tgl_kalibrasi_terakhir->translatedFormat('d M Y') }}</p>
+                        <p class="mt-1 text-help text-muted">Diubah lewat riwayat kalibrasi di halaman detail</p>
+                    </div>
+                @else
+                    <x-field name="tgl_kalibrasi_terakhir" label="Tanggal kalibrasi terakhir" type="date" required :max="today()->toDateString()" />
+                @endif
                 <x-field name="interval_bulan" label="Interval (bulan)" type="number" required help="1–60 bulan" min="1" max="60" :value="$alat->interval_bulan" />
                 <p class="rounded-md bg-primary-soft px-3 py-2.5">Jatuh tempo dan status dihitung otomatis setelah disimpan.</p>
             </fieldset>
