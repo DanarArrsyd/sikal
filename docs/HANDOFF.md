@@ -2,7 +2,7 @@
 Updated: 2026-12-22 by Claude Code (Opus 5.6)
 
 ## Goal
-Semua fitur F-01 s.d. F-15 sudah jadi di `main`. Sisa pekerjaan: pengujian tim, laporan, slide, video, gladi. Code freeze 29 Des 2026, presentasi 4 Jan 2027.
+Semua fitur F-01 s.d. F-15 sudah jadi di `main`. Tidak ada fitur baru lagi. Sisa pekerjaan: pengujian tim, laporan, slide, video, gladi. Code freeze 29 Des 2026, presentasi 4 Jan 2027.
 
 ## Done
 - T-01 s.d. T-12 dan T-19 s.d. T-21 selesai, PR #1 s.d. #17 di-squash ke `main`. Rincian di docs/TASKS.md.
@@ -21,8 +21,10 @@ Semua fitur F-01 s.d. F-15 sudah jadi di `main`. Sisa pekerjaan: pengujian tim, 
 1. T-13 (B, C): clone `main`, ikuti README, jalankan alur demo PRD bagian 10, catat yang membingungkan. Belum ada laporan bahwa aplikasi jalan di laptop selain milik Danar.
 2. T-13 (Danar): cetak laporan dan satu lembar label dari Safari. Ukur label: di uji mesin WebKit ukurannya sekitar 62 × 33 mm, bukan 70 × 37 mm. Kalau di Safari asli juga meleset, perbaiki sebelum memakai kertas stiker.
 3. T-14 (D, 29 Des): uji manual 17 skenario PRD bagian 9 dengan screenshot, isi tabel TESTING.md bagian 6, ulangi checklist DESIGN bagian 11. Agent boleh menyiapkan tabel dan screenshot, tetapi kolom "Hasil aktual" dan "Status" diisi D.
-4. T-15 laporan PDF dan T-16 slide (31 Des), T-17 video (1 Jan), T-18 gladi (3 Jan). Ikuti docs/DEMO.md, yang sudah memuat scan label QR (langkah 10).
-5. README: nama dan NIM anggota masih kosong.
+4. T-15 dan T-16 (31 Des): draf ada di `luaran/` (lokal, tidak masuk git karena memuat NIM). Yang masih kosong: kolom Hasil Aktual, Status, Perbaikan di laporan, angka skenario lulus di slide 5, dan nomor kelompok. Setelah terisi, ekspor laporan ke PDF dan pastikan tetap 5 halaman.
+5. T-17 video (1 Jan) dan T-18 gladi (3 Jan). Ikuti docs/DEMO.md.
+
+Pemetaan ke syarat dan rubrik dosen: docs/TASKS.md bagian "Syarat tugas dosen".
 
 ## Menunggu keputusan Danar
 - Tabel alat di HP masih digeser ke samping. Versi ringkas (nama dan status saja) sudah ditawarkan, belum dijawab.
@@ -44,7 +46,7 @@ Semua ada di docs/DECISIONS.md. Yang sering bikin salah:
 - Laptop demo: set APP_DEBUG=false supaya halaman error Indonesia yang tampil.
 - Error "Failed opening required /index.php" setelah pindah branch: `docker compose restart app`.
 - T-05 s.d. T-12 milik B, C, D dikerjakan dari akun Danar, dan tidak ada review yang tercatat di GitHub. Kontribusi mereka perlu terlihat di T-13 s.d. T-18.
-- docs/document.pdf milik Danar, belum masuk git, jangan di-commit.
+- docs/document.pdf, docs/MASTER_*, dan luaran/ milik Danar, sengaja tidak masuk git. MASTER_PPT memuat foto dan teks perusahaan, jangan dipakai mentah.
 
 ## Commands
 - dev: `docker compose up -d`  test: `docker compose exec app php artisan test`  build: `docker compose run --rm node npm run build`
