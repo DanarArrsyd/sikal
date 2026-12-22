@@ -36,7 +36,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-19 | Tampilan baru: logo, sidebar, login, dashboard, ikon | A | T-13 | 22 Des | Selesai | [#15](https://github.com/DanarArrsyd/sikal/pull/15) |
 | T-20 | Label QR dan halaman hasil scan (F-13) | A | T-19 | 24 Des | Selesai | [#16](https://github.com/DanarArrsyd/sikal/pull/16) |
 | T-21 | Bar bawah dan Scan QR di layar kecil | A | T-20 | 24 Des | Selesai | [#17](https://github.com/DanarArrsyd/sikal/pull/17) |
-| T-22 | Tema navy: token, sidebar, bar, login, dropdown | A | T-21 | 23 Des | Belum | |
+| T-22 | Tema navy: token, sidebar, bar, login, dropdown | A | T-21 | 23 Des | Review | |
 | T-23 | Dashboard tanpa tombol Tandai, filter tab status | A | T-22 | 24 Des | Belum | |
 | T-24 | Form tambah dan ubah dua panel | A | T-22 | 26 Des | Belum | |
 | T-25 | Laporan cetak resmi | A | T-22 | 27 Des | Belum | |
@@ -115,7 +115,7 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 - Mengikuti `DEMO.md`.
 
 ### T-19 — Tampilan baru
-- DESIGN bagian 5, 6.1 sampai 6.3, dan 7.5 (ADR-009).
+- DESIGN bagian 5, 6.1 sampai 6.3, dan 7.6 (ADR-009).
 - **Selesai bila:** semua halaman memakai sidebar, pilihan lebar sidebar bertahan setelah pindah halaman, dan semua ikon bisa dipakai lewat keyboard.
 
 ### T-20 — Label QR

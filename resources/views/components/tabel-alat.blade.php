@@ -6,10 +6,10 @@
     <div class="overflow-x-auto">
         {{-- Garis baris dipasang di sel: border milik tr tertutup kolom sticky. --}}
         <table class="w-full border-separate border-spacing-0 text-left whitespace-nowrap">
-            <thead class="bg-canvas text-label">
+            <thead class="bg-table-head text-label">
                 <tr>
                     {{-- Kolom nama menempel di kiri saat tabel digeser di layar sempit. --}}
-                    <th scope="col" class="sticky left-0 bg-canvas px-4 py-3 font-medium">Nama alat</th>
+                    <th scope="col" class="sticky left-0 bg-table-head px-4 py-3 font-medium">Nama alat</th>
                     <th scope="col" class="px-4 py-3 font-medium">Lokasi</th>
                     <th scope="col" class="px-4 py-3 font-medium">Status</th>
                     <th scope="col" class="px-4 py-3 text-right font-medium">Jatuh tempo</th>

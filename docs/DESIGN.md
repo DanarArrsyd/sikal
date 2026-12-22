@@ -13,7 +13,7 @@ Panduan visual dan UI untuk SIKAL. Dibaca bersama `PRD.md`. Semua halaman Blade 
 **Prinsip:**
 
 1. Kejelasan di atas dekorasi. Tidak ada elemen yang ada hanya supaya "kelihatan didesain".
-2. Status adalah satu-satunya warna yang "berbicara". Selain status dan aksi utama, antarmuka netral.
+2. Status adalah satu-satunya warna yang "berbicara". Selain status, aksi utama, dan navigasi navy, antarmuka netral.
 3. Angka dan tanggal harus mudah dipindai: rata kanan dan memakai angka tabular.
 4. Setiap layar punya keadaan kosong, keadaan error, dan keadaan sukses yang menyebut penyebab dan langkah berikutnya.
 
@@ -37,7 +37,7 @@ Dial: ENERGY 1 / RHYTHM 1 / MOTION 1
 
 ## 2. Warna
 
-Palet turunan tema Industrial Blue SINNIC: satu biru untuk aksi, netral untuk struktur, tiga warna untuk status.
+Palet turunan tema Industrial Blue SINNIC: satu biru untuk aksi, netral untuk struktur, navy untuk navigasi (keputusan Danar, 22 Des 2026), tiga warna untuk status.
 
 ### 2.1 Token
 
@@ -52,8 +52,13 @@ Palet turunan tema Industrial Blue SINNIC: satu biru untuk aksi, netral untuk st
 | `--primary` | `#1F4E79` | Tombol utama, link, focus ring, menu aktif |
 | `--primary-hover` | `#183E61` | Hover tombol utama |
 | `--primary-light` | `#8FB3D3` | Benda kerja di logo |
-| `--primary-pale` | `#DCE7F1` | Teks pengantar di atas `--primary` |
-| `--primary-soft` | `#E8EEF4` | Latar menu aktif dan tombol ikon saat disorot |
+| `--primary-soft` | `#E8EEF4` | Latar tombol ikon dan pilihan dropdown saat disorot |
+| `--sidebar` | `#14304D` | Latar sidebar, bar atas HP, panel login |
+| `--sidebar-ink` | `#C9D8E6` | Teks di atas navy (9.26:1) |
+| `--sidebar-hover` | `#1D3E60` | Menu saat disorot |
+| `--sidebar-active` | `#285A8A` | Latar menu aktif, teks putih (7.19:1) |
+| `--sidebar-line` | `#35536F` | Garis pemisah di sidebar |
+| `--table-head` | `#EEF2F6` | Latar header tabel |
 | `--danger` | `#B42318` | Tombol hapus (hanya di dialog konfirmasi) |
 
 ### 2.2 Status
@@ -68,7 +73,7 @@ Semua pasangan teks/latar di atas lolos kontras WCAG AA (≥ 4.5:1). Wajib dicek
 
 ### 2.3 Aturan pakai
 
-- Biru `--primary` hanya untuk aksi utama dan navigasi aktif. Satu tombol biru per layar.
+- Biru `--primary` hanya untuk aksi utama, link, dan menu aktif di bar bawah. Satu tombol biru per layar.
 - Warna status hanya muncul di badge status, ubin ringkasan dashboard, dan teks "Lewat N hari".
 - Tidak ada gradien, glow, glassmorphism, atau latar bermotif.
 
@@ -134,15 +139,16 @@ Navigasi memakai sidebar kiri yang bisa dikecilkan (keputusan Danar, 20 Des 2026
 |---|---|---|
 | Lebar | 224 px | Ikon dan teks |
 | Kecil | 64 px | Ikon saja. Nama menu muncul saat disorot atau difokus |
-| Layar di bawah 1024 px | Bar bawah | Lihat 5.2. Bar atas hanya berisi logo |
+| Layar di bawah 1024 px | Bar bawah | Lihat 5.2. Bar atas navy hanya berisi logo |
 
 - Pilihan lebar atau kecil diingat di browser itu.
-- Menu aktif: teks dan ikon `--primary` di atas `--primary-soft`. Ini menandai state nyata, bukan dekorasi.
+- Latar `--sidebar`, teks `--sidebar-ink`, logo versi terbalik.
+- Menu aktif: teks dan ikon putih di atas `--sidebar-active`. Ini menandai state nyata, bukan dekorasi.
 - "Keluar" adalah tombol form `POST /logout`.
 
 ### 5.1 Logo
 
-Dua rahang jangka sorong mengapit benda kerja (Logo 3). Dipakai bersama teks "SIKAL" berat 600. Di sidebar kecil dan favicon, logo berdiri sendiri. Versi warna: kotak `--primary` dengan rahang putih, atau kotak putih di atas `--primary`.
+Dua rahang jangka sorong mengapit benda kerja (Logo 3). Dipakai bersama teks "SIKAL" berat 600. Di sidebar kecil dan favicon, logo berdiri sendiri. Versi warna: kotak `--primary` dengan rahang putih, atau kotak putih di atas `--sidebar`.
 
 ### 5.2 Bar bawah (di bawah 1024 px)
 
@@ -161,8 +167,8 @@ Dua rahang jangka sorong mengapit benda kerja (Logo 3). Dipakai bersama teks "SI
 
 ### 6.1 Login
 
-- Dua panel. Kiri latar `--primary`: logo, judul "Ukuran yang benar dimulai dari alat yang terkalibrasi.", lalu "Catat semua alat ukur di satu tempat, lihat yang jatuh tempo, dan cetak daftarnya saat audit." Kanan: form selebar maksimal 360 px.
-- Di bawah 1024 px panel biru hilang, logo pindah ke atas form.
+- Dua panel. Kiri latar `--sidebar`: logo, judul "Ukuran yang benar dimulai dari alat yang terkalibrasi.", lalu "Catat semua alat ukur di satu tempat, lihat yang jatuh tempo, dan cetak daftarnya saat audit." Kanan: form selebar maksimal 360 px.
+- Di bawah 1024 px panel navy hilang, logo pindah ke atas form.
 - Form: judul "Masuk", field email, field password, tombol "Masuk".
 - Placeholder jujur: `email@contoh.com`. Jangan mengisi kredensial di placeholder.
 - Login gagal: pesan di atas form, "Email atau password salah." Isi field email tetap ada.
@@ -310,12 +316,19 @@ Kolom 360 px seperti halaman login: kode, judul, penyebab dan langkah berikutnya
 
 ### 7.4 Tabel
 
-- Header latar `--canvas`, teks 13 px berat 500.
+- Header latar `--table-head`, teks 13 px berat 500.
 - Baris dipisah garis `--line`. Tanpa zebra.
 - Hover baris: latar `#F8FAFC`.
 - Layar sempit: tabel dibungkus `overflow-x: auto`, kolom nama tetap terlihat.
 
-### 7.5 Ikon
+### 7.5 Dropdown
+
+- Memakai `<select>` asli dengan kelas `pilihan`, bukan komponen JavaScript.
+- Kotak dan panahnya sama di semua browser. Daftar pilihannya bergaya di browser yang mendukung `appearance: base-select`; di browser lain memakai bawaan browser.
+- Layar sentuh memakai pemilih bawaan perangkat, karena lebih mudah dipakai dengan jari.
+- Pilihan terpilih: teks `--primary` dan tanda centang di kanan.
+
+### 7.6 Ikon
 
 Satu set: Phosphor, gaya regular, 20 px, lisensi MIT. Dipilih karena bentuknya terisi dan tetap jelas di 20 px, bukan karena bawaan shadcn/ui (Lucide). Hanya ikon yang dipakai yang disalin ke komponen `icon`.
 
@@ -343,7 +356,7 @@ Satu set: Phosphor, gaya regular, 20 px, lisensi MIT. Dipilih karena bentuknya t
 ## 9. Aksesibilitas
 
 - Kontras teks ≥ 4.5:1, komponen UI ≥ 3:1.
-- Focus ring terlihat di semua elemen interaktif: outline 2 px `--primary`, offset 2 px.
+- Focus ring terlihat di semua elemen interaktif: outline 2 px `--primary`, offset 2 px. Di atas navy, warnanya putih (penanda `data-navy`).
 - Semua aksi bisa dijalankan dengan keyboard, termasuk dialog konfirmasi.
 - Setiap input punya `<label for>`. Error dihubungkan dengan `aria-describedby`.
 - Tabel memakai `<th scope="col">`.

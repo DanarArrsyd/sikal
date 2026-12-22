@@ -24,9 +24,15 @@
     --color-primary: #1f4e79;
     --color-primary-hover: #183e61;
     --color-primary-soft: #e8eef4;
-    --color-primary-pale: #dce7f1;
     --color-primary-light: #8fb3d3;
     --color-danger: #b42318;
+
+    --color-sidebar: #14304d;
+    --color-sidebar-ink: #c9d8e6;
+    --color-sidebar-hover: #1d3e60;
+    --color-sidebar-active: #285a8a;
+    --color-sidebar-line: #35536f;
+    --color-table-head: #eef2f6;
 
     --color-overdue: #b42318;
     --color-overdue-bg: #fef3f2;
@@ -86,6 +92,11 @@
         outline-offset: 2px;
     }
 
+    /* Ring biru tidak terlihat di atas navy. */
+    [data-navy] :focus-visible {
+        outline-color: var(--color-surface);
+    }
+
     dialog::backdrop {
         background: rgb(20 32 51 / 0.4);
     }
@@ -127,6 +138,74 @@
     .lembar-bawah {
         @apply mx-0 mt-auto mb-0 w-full max-w-none rounded-t-lg border-t border-line bg-surface px-4 pt-3 text-ink shadow-dialog;
         padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    }
+
+    /* Panah digambar sendiri supaya kotaknya sama di semua browser, termasuk yang belum mendukung base-select. */
+    .pilihan {
+        @apply cursor-pointer truncate pr-9;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%235b6677'%3E%3Cpath d='M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32z'/%3E%3C/svg%3E");
+        background-position: right 0.75rem center;
+        background-repeat: no-repeat;
+        background-size: 1rem;
+    }
+
+    .pilihan:hover {
+        border-color: var(--color-muted);
+    }
+
+    /* Layar sentuh tetap memakai pemilih bawaan perangkat, karena lebih mudah dipakai dengan jari. */
+    @supports (appearance: base-select) {
+        @media (pointer: fine) {
+            .pilihan,
+            .pilihan::picker(select) {
+                appearance: base-select;
+            }
+
+            .pilihan {
+                align-content: center;
+            }
+
+            .pilihan::picker-icon {
+                display: none;
+            }
+
+            .pilihan::picker(select) {
+                margin-block: 4px;
+                padding: 4px;
+                border: 1px solid var(--color-line-strong);
+                border-radius: 8px;
+                background: var(--color-surface);
+            }
+
+            .pilihan option {
+                display: flex;
+                align-items: center;
+                min-height: 2.25rem;
+                padding: 0 0.625rem;
+                border-radius: 6px;
+            }
+
+            .pilihan option:hover,
+            .pilihan option:focus-visible {
+                background: var(--color-primary-soft);
+            }
+
+            .pilihan option:focus-visible {
+                outline-offset: -2px;
+            }
+
+            .pilihan option:checked {
+                color: var(--color-primary);
+                font-weight: 500;
+            }
+
+            .pilihan option::checkmark {
+                order: 1;
+                margin-left: auto;
+                padding-left: 0.75rem;
+            }
+        }
     }
 
     .keterangan {

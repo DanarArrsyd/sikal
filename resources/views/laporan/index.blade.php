@@ -25,7 +25,7 @@
         <div class="overflow-hidden rounded-lg border border-line bg-surface print:overflow-visible print:rounded-none print:border-0">
             <div class="overflow-x-auto print:overflow-visible">
                 <table class="w-full text-left print:text-badge">
-                    <thead class="bg-canvas text-label print:bg-transparent print:text-badge">
+                    <thead class="bg-table-head text-label print:bg-transparent print:text-badge">
                         <tr class="print:border-y print:border-ink">
                             @foreach (['No', 'Kode', 'Nama alat', 'Tipe', 'Lokasi', 'Kalibrasi terakhir', 'Jatuh tempo', 'Status'] as $judul)
                                 <th scope="col" @class(['px-3 py-3 lg:px-4 font-medium print:px-2 print:py-2', 'text-right' => in_array($judul, ['No', 'Kalibrasi terakhir', 'Jatuh tempo'])])>{{ $judul }}</th>

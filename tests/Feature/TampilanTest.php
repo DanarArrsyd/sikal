@@ -47,6 +47,14 @@ class TampilanTest extends TestCase
         }
     }
 
+    public function test_sidebar_dan_bar_atas_memakai_latar_navy(): void
+    {
+        $isi = $this->actingAs(User::factory()->create())->get(route('dashboard'))->getContent();
+
+        // data-navy juga mengganti warna focus ring, jadi penanda ini harus ada di keduanya.
+        $this->assertSame(2, substr_count($isi, 'data-navy'));
+    }
+
     public function test_bar_bawah_memuat_scan_qr_dan_menu(): void
     {
         $this->actingAs(User::factory()->create());
