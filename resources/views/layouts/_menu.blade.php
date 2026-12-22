@@ -14,11 +14,11 @@
 </nav>
 
 @auth
-    <div class="mt-auto border-t border-line pt-3">
-        <p class="truncate px-2.5 pb-1 font-medium kecil:sr-only">{{ auth()->user()->name }}</p>
+    <div class="mt-auto border-t border-sidebar-line pt-3">
+        <p class="truncate px-2.5 pb-1 font-medium text-surface kecil:sr-only">{{ auth()->user()->name }}</p>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button type="submit" data-tip-kecil="Keluar" class="flex h-10 w-full items-center gap-3 rounded-md px-2.5 text-muted transition-colors duration-150 hover:bg-canvas hover:text-ink">
+            <button type="submit" data-tip-kecil="Keluar" class="flex h-10 w-full items-center gap-3 rounded-md px-2.5 text-sidebar-ink transition-colors duration-150 hover:bg-sidebar-hover hover:text-surface">
                 <x-icon name="keluar" /><span class="kecil:sr-only">Keluar</span>
             </button>
         </form>

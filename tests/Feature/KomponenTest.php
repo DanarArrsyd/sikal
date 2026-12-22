@@ -42,6 +42,14 @@ class KomponenTest extends TestCase
         )->assertSee('<option value="Mikrometer" selected>', false);
     }
 
+    public function test_field_select_bergaya_dan_tetap_menandai_error(): void
+    {
+        $this->withViewErrors(['tipe' => 'Pilih tipe alat.'])
+            ->blade('<x-field name="tipe" label="Tipe" type="select" :options="[\'Mikrometer\']" />')
+            ->assertSee('pilihan', false)
+            ->assertSee('border-danger', false);
+    }
+
     public function test_dialog_konfirmasi_fokus_awal_di_batal_dan_memakai_method_spoofing(): void
     {
         $this->blade(

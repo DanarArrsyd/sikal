@@ -6,7 +6,7 @@
     <div class="flex items-center gap-3 text-h1 font-semibold"><x-logo terbalik class="size-10" />SIKAL</div>
     <div class="max-w-lg">
         <p class="text-sambutan font-semibold text-balance">Ukuran yang benar dimulai dari alat yang terkalibrasi.</p>
-        <p class="mt-4 text-pengantar text-primary-pale">Catat semua alat ukur di satu tempat, lihat yang jatuh tempo, dan cetak daftarnya saat audit.</p>
+        <p class="mt-4 text-pengantar text-sidebar-ink">Catat semua alat ukur di satu tempat, lihat yang jatuh tempo, dan cetak daftarnya saat audit.</p>
     </div>
 @endsection
 

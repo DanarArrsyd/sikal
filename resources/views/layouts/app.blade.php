@@ -8,20 +8,20 @@
         </script>
     </head>
     <body class="lg:flex print:block">
-        <aside id="sidebar" data-sidebar-tetap class="sticky top-0 hidden h-dvh w-sidebar shrink-0 flex-col border-r border-line bg-surface px-3 py-4 lg:flex kecil:w-16 print:hidden">
-            <a href="{{ route('dashboard') }}" class="mb-5 flex items-center gap-3 rounded-md px-1 text-h2 font-semibold">
-                <x-logo class="size-8" /><span class="kecil:sr-only">SIKAL</span>
+        <aside id="sidebar" data-sidebar-tetap data-navy class="sticky top-0 hidden h-dvh w-sidebar shrink-0 flex-col bg-sidebar px-3 py-4 lg:flex kecil:w-16 print:hidden">
+            <a href="{{ route('dashboard') }}" class="mb-5 flex items-center gap-3 rounded-md px-1 text-h2 font-semibold text-surface">
+                <x-logo terbalik class="size-8" /><span class="kecil:sr-only">SIKAL</span>
             </a>
 
             @include('layouts._menu')
 
-            <button type="button" data-lipat aria-controls="sidebar" aria-expanded="true" data-tip-kecil="Lebarkan menu" class="mt-1 flex h-10 w-full items-center gap-3 rounded-md px-2.5 text-muted transition-colors duration-150 hover:bg-canvas hover:text-ink">
+            <button type="button" data-lipat aria-controls="sidebar" aria-expanded="true" data-tip-kecil="Lebarkan menu" class="mt-1 flex h-10 w-full items-center gap-3 rounded-md px-2.5 text-sidebar-ink transition-colors duration-150 hover:bg-sidebar-hover hover:text-surface">
                 <x-icon name="panel" /><span data-lipat-teks class="kecil:sr-only">Kecilkan menu</span>
             </button>
         </aside>
 
-        <header class="border-b border-line bg-surface px-6 py-2 lg:hidden print:hidden">
-            <a href="{{ route('dashboard') }}" class="inline-flex h-11 items-center gap-3 rounded-md text-h2 font-semibold"><x-logo class="size-8" />SIKAL</a>
+        <header data-navy class="bg-sidebar px-6 py-2 lg:hidden print:hidden">
+            <a href="{{ route('dashboard') }}" class="inline-flex h-11 items-center gap-3 rounded-md text-h2 font-semibold text-surface"><x-logo terbalik class="size-8" />SIKAL</a>
         </header>
 
         <main class="min-w-0 flex-1 px-6 pt-8 pb-32 lg:pb-8 print:p-0">

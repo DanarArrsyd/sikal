@@ -44,7 +44,7 @@
 
     <div class="mt-1">
         @if ($type === 'select')
-            <select {{ $kontrol->class('h-9') }}>
+            <select {{ $kontrol->class('pilihan h-9') }}>
                 @if ($placeholder)
                     <option value="">{{ $placeholder }}</option>
                 @endif

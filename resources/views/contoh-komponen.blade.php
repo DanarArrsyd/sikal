@@ -7,8 +7,8 @@
     <div class="space-y-8">
         <section aria-labelledby="judul-navigasi" class="rounded-lg border border-line bg-surface p-6">
             <h2 id="judul-navigasi" class="text-h2 font-semibold">Menu sidebar</h2>
-            <p class="mt-1 text-help text-muted">Menu aktif berlatar biru muda.</p>
-            <nav aria-label="Contoh menu" class="mt-4 flex max-w-sidebar flex-col gap-1">
+            <p class="mt-1 text-help text-muted">Menu aktif berlatar biru di atas navy.</p>
+            <nav aria-label="Contoh menu" data-navy class="mt-4 flex max-w-sidebar flex-col gap-1 rounded-lg bg-sidebar p-3">
                 <x-nav-link href="#judul-navigasi" icon="dashboard" :active="true">Dashboard</x-nav-link>
                 <x-nav-link href="#judul-tombol" icon="alat">Alat ukur</x-nav-link>
                 <x-nav-link href="#judul-badge" icon="laporan">Laporan</x-nav-link>
