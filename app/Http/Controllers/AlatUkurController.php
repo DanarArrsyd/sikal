@@ -16,8 +16,9 @@ class AlatUkurController extends Controller
     {
         $filter = $this->filterDari($request);
 
-        $daftarAlat = AlatUkur::query()
-            ->cari($filter['q'])->status($filter['status'])->tipe($filter['tipe'])
+        $tanpaStatus = AlatUkur::query()->cari($filter['q'])->tipe($filter['tipe']);
+
+        $daftarAlat = $tanpaStatus->clone()->status($filter['status'])
             ->orderBy('jatuh_tempo')->orderBy('kode')
             ->paginate(self::PER_HALAMAN)->withQueryString();
 
@@ -29,6 +30,9 @@ class AlatUkurController extends Controller
         return view('alat.index', [
             'daftarAlat' => $daftarAlat,
             'filter' => $filter,
+            // Mengikuti kata kunci dan tipe, jadi angka di tab sama dengan hasil setelah tab diklik.
+            'jumlah' => collect(AlatUkur::STATUS)
+                ->mapWithKeys(fn (string $status) => [$status => $tanpaStatus->clone()->status($status)->count()]),
             'adaFilter' => array_filter($filter, fn (?string $nilai) => $nilai !== null) !== [],
         ]);
     }

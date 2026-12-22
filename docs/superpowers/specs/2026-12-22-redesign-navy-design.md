@@ -65,6 +65,7 @@ Konsekuensi dropdown: daftar pilihannya bergaya penuh hanya di browser yang mend
 - Tombol Batal dan Simpan alat di kanan bawah.
 - Target: muat tanpa scroll di 1366 × 768 saat belum ada error.
 - Di layar kecil menjadi satu kolom.
+- Halaman detail alat ikut dirapikan supaya tidak menyisakan ruang kosong di kanan.
 - Jatuh tempo tidak dipratinjau di browser, supaya rumusnya tetap hanya ada di model `AlatUkur`.
 - Kolom tanggal digayakan, kalendernya tetap bawaan browser.
 

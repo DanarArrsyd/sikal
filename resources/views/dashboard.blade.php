@@ -26,8 +26,8 @@
                 <h2 id="judul-perlu-tindakan" class="text-h2 font-semibold">Perlu tindakan ({{ $perluTindakan->count() }})</h2>
 
                 <form method="GET" action="{{ route('alat.index') }}" role="search" class="flex w-full items-end gap-3 sm:w-auto">
-                    <x-field name="q" label="Cari di semua alat" type="search" placeholder="Kode atau nama" maxlength="100" autocomplete="off" class="min-w-0 flex-1 sm:w-64 sm:flex-none" />
-                    <x-button variant="secondary"><x-icon name="cari" />Cari</x-button>
+                    <x-field name="q" label="Cari di semua alat" type="search" icon="cari" placeholder="Kode atau nama" maxlength="100" autocomplete="off" class="min-w-0 flex-1 sm:w-64 sm:flex-none" />
+                    <x-button variant="secondary">Cari</x-button>
                 </form>
             </div>
 
