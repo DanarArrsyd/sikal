@@ -86,6 +86,7 @@ docker compose exec app php artisan test
 | [`docs/TESTING.md`](docs/TESTING.md) | Strategi pengujian |
 | [`docs/TASKS.md`](docs/TASKS.md) | Papan task kelompok |
 | [`docs/DEMO.md`](docs/DEMO.md) | Panduan presentasi dan demo |
+| [`docs/MASUKAN.md`](docs/MASUKAN.md) | Temuan kecil dan rencana setelah UAS |
 | [`AGENTS.md`](AGENTS.md) | Aturan untuk AI coding agent |
 
 ## Anggota

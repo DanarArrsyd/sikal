@@ -1,54 +1,47 @@
 # Handoff
-Updated: 2026-12-22 by Claude Code (Opus 5.6)
+Updated: 2026-12-31 by Claude Code (Opus 5.6)
 
 ## Goal
-Semua fitur F-01 s.d. F-15 sudah jadi di `main`. Tidak ada fitur baru lagi. Sisa pekerjaan: pengujian tim, laporan, slide, video, gladi. Code freeze 29 Des 2026, presentasi 4 Jan 2027.
+UAS Proyek Sistem Informasi, Kelompok 5. Presentasi Senin 4 Jan 2027: 7 menit demo dan slide, 3 menit tanya jawab. Freeze sudah lewat (29 Des), jadi hanya perbaikan bug.
 
 ## Done
-- T-01 s.d. T-12 dan T-19 s.d. T-21 selesai, PR #1 s.d. #17 di-squash ke `main`. Rincian di docs/TASKS.md.
-- T-13 bagian terukur selesai (PR #13): halaman error, kontras, keyboard, ukuran layar.
-- Test terakhir (22 Des): 177 passed, pint PASS.
-- Scan label lewat kamera HP dan lewat tombol Scan QR sudah dicoba Danar di HP dan berhasil.
-- DEMO, ARCHITECTURE, dan ADR-002 disamakan dengan kode (22 Des, branch `docs/sinkron-qr-dan-throttle`).
-- Redesign navy selesai: T-22 s.d. T-25 (PR #20 s.d. #23). Desain: docs/superpowers/specs/2026-12-22-redesign-navy-design.md.
-- F-14 riwayat kalibrasi dan F-15 pusat laporan selesai: T-26, T-27 (PR #24 s.d. #26). Desain: docs/superpowers/specs/2026-12-22-riwayat-dan-laporan-design.md.
-- Dokumen laporan bergaya formulir mutu selesai: T-28 (PR #27).
-- Label QR tercetak 70 × 37 mm di mesin Safari: T-29 (PR #29).
+- Fitur F-01 s.d. F-15 di `main` (PR #1 s.d. #29). Rincian di docs/TASKS.md.
+- Uji ulang 31 Des di laptop Danar: 177 test lulus, pint PASS, 17 skenario PRD lulus lewat skrip WebKit, npm audit bersih.
+- Instalasi dari nol sesuai README: berhasil dari clone GitHub, 177 test lulus, sekitar 6 menit karena image PHP harus di-build.
+- Laporan (docx, pdf 5 halaman) dan slide (7 halaman) ada di `luaran/`.
 
 ## In progress
 - Tidak ada kode yang sedang dikerjakan.
 
 ## Next step
-1. T-13 (B, C): clone `main`, ikuti README, jalankan alur demo PRD bagian 10, catat yang membingungkan. Belum ada laporan bahwa aplikasi jalan di laptop selain milik Danar.
-2. T-13 (Danar): cetak laporan dan satu lembar label dari Safari, lalu scan satu label dengan HP.
-3. T-14 (D, 29 Des): 17 skenario sudah lulus pada 22 Des lewat skrip peramban WebKit di laptop Danar, buktinya di `luaran/bukti-uji/` (lokal). D sebaiknya mengulang dengan tangan supaya bisa menjelaskannya saat presentasi.
-4. T-15 dan T-16: laporan dan slide Kelompok 5 ada di `luaran/` (lokal, tidak masuk git karena memuat NIM). Tim membaca ulang sebelum 31 Des.
-5. T-17 video (1 Jan) dan T-18 gladi (3 Jan). Ikuti docs/DEMO.md.
-
-Pemetaan ke syarat dan rubrik dosen: docs/TASKS.md bagian "Syarat tugas dosen".
+1. T-18 gladi (2–3 Jan): dua kali dengan timer, semua anggota. Naskah di docs/DEMO.md bagian 3, tanya jawab di bagian 6.
+2. Danar: cetak satu laporan dan satu lembar label dari Safari di kertas, ukur label (70 × 37 mm), lalu scan dengan HP. Ini tidak bisa diuji agent.
+3. 4 Jan pagi: docs/DEMO.md bagian 4. QR_URL harus disamakan dengan IP di jaringan presentasi sebelum mencetak label.
+4. T-17 video ditunda Danar. Tugas dosen menulis "video demo atau demonstrasi langsung", dan meminta rekaman cadangan.
 
 ## Menunggu keputusan Danar
-- Tabel alat di HP masih digeser ke samping. Versi ringkas (nama dan status saja) sudah ditawarkan, belum dijawab.
+- Pembaruan dependency: `composer audit` melaporkan 7 catatan di email-validator, commonmark, carbon, dan nette/utils. Risiko rendah untuk demo lokal. Saran: tunda sampai setelah presentasi.
+- Masukan pengembangan ada di docs/MASUKAN.md. Tidak ada yang wajib sebelum 4 Jan.
 
 ## Decisions
 Semua ada di docs/DECISIONS.md. Yang sering bikin salah:
+- Pengujian dijalankan agent di laptop Danar, bukan oleh anggota lain (Danar, 31 Des). Tulis apa adanya: lewat skrip peramban, bukan uji tangan.
 - Service `app` tanpa `env_file`, supaya test tidak menghapus data MariaDB.
 - Seeder tanpa WithoutModelEvents, supaya jatuh_tempo terisi.
-- Riwayat kalibrasi hanya diubah lewat catatKalibrasi, ubahKalibrasi, dan hapusKalibrasi di AlatUkur, supaya tanggal di alat selalu cocok (ADR-011).
+- Riwayat kalibrasi hanya diubah lewat catatKalibrasi, ubahKalibrasi, dan hapusKalibrasi di AlatUkur (ADR-011).
 - AlatUkur memakai getStatusAttribute dan whereDate, jangan diganti.
-- Field tanpa atribut `required` HTML, supaya pesan Indonesia dari server tampil.
+- Danar mencetak dari Safari. Uji cetak di WebKit: `@page` bernama dan nomor halaman CSS tidak didukung.
 - Ikon baru: salin path Phosphor ke komponen `icon`, jangan pasang package.
-- QR berisi alamat dari QR_URL. Scan di aplikasi lewat foto, karena browser memblokir kamera langsung di http (ADR-010).
+- Pola kerja: gambar pilihan dulu untuk perubahan UI, lalu PR, dan merge hanya setelah Danar bilang OK.
 
 ## Open issues / risks
-- Laptop yang sudah pernah menjalankan SIKAL wajib `docker compose exec app php artisan migrate` setelah pull (tabel riwayat_kalibrasi). `db:seed` mengembalikan AU-001 s.d. AU-012 ke data contoh.
-- Setiap pindah jaringan: samakan QR_URL di `.env` dengan IP laptop, lalu cetak ulang label.
+- Setelah pull, laptop lama wajib `php artisan migrate`. `db:seed` mengembalikan AU-001 s.d. AU-012 ke data contoh.
+- Status data contoh bergeser tiap hari. Muat ulang di pagi hari presentasi.
 - /cek/{kode} bisa dibuka siapa pun di jaringan. Jangan tambah data internal di situ.
-- Laptop demo: set APP_DEBUG=false supaya halaman error Indonesia yang tampil.
-- Error "Failed opening required /index.php" setelah pindah branch: `docker compose restart app`.
-- T-05 s.d. T-12 milik B, C, D dikerjakan dari akun Danar, dan tidak ada review yang tercatat di GitHub. Kontribusi mereka perlu terlihat di T-13 s.d. T-18.
-- docs/document.pdf, docs/MASTER_*, dan luaran/ milik Danar, sengaja tidak masuk git. MASTER_PPT memuat foto dan teks perusahaan, jangan dipakai mentah.
+- Laptop demo: set APP_DEBUG=false.
+- Semua commit dari akun Danar. Tiap anggota wajib bisa menjelaskan bagiannya saat ditanya dosen.
+- `luaran/`, docs/document.pdf, dan docs/MASTER_* sengaja tidak masuk git: memuat NIM atau milik Danar, dan repo ini publik. MASTER_PPT memuat foto dan teks perusahaan.
 
 ## Commands
 - dev: `docker compose up -d`  test: `docker compose exec app php artisan test`  build: `docker compose run --rm node npm run build`
-- sebelum demo: `docker compose exec app php artisan test --filter=AlurDemoTest`
+- uji skenario: baca komentar di `luaran/alat-uji/uji.swift`

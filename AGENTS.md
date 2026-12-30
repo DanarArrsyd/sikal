@@ -4,7 +4,7 @@ Aturan kerja untuk semua AI coding agent (Claude Code, Codex, Antigravity, OpenC
 
 ## Proyek singkat
 
-SIKAL (Sistem Informasi Kontrol Kalibrasi Alat Ukur) adalah web app Laravel untuk UAS Proyek Sistem Informasi, Teknik Informatika UPB. Satu role (Admin QC), CRUD satu tabel utama `alat_ukur`, cari/filter, dashboard, dan laporan cetak. Presentasi: **Senin, 4 Januari 2027**. **Code freeze: 29 Desember 2026.**
+SIKAL (Sistem Informasi Kontrol Kalibrasi Alat Ukur) adalah web app Laravel untuk UAS Proyek Sistem Informasi, Teknik Informatika UPB. Satu role (Admin QC), CRUD tabel utama `alat_ukur`, riwayat kalibrasi, cari/filter, dashboard, tiga laporan cetak, dan label QR. Presentasi: **Senin, 4 Januari 2027**. **Code freeze: 29 Desember 2026 (sudah lewat, hanya perbaikan bug).**
 
 Penilaian dosen menekankan sistem yang berfungsi, bukti pengujian, dan pemahaman tim, bukan kompleksitas teknologi.
 
@@ -62,8 +62,9 @@ Aplikasi: http://localhost:8000. Akun demo ada di `README.md`.
 
 - PHP 8.4, Laravel 13. Ikuti gaya Laravel Pint bawaan.
 - Nama domain dalam bahasa Indonesia, konsisten dengan PRD: `AlatUkur`, `alat_ukur`, `tgl_kalibrasi_terakhir`, `interval_bulan`, `jatuh_tempo`. Kode infrastruktur tetap nama bawaan Laravel.
+- Riwayat kalibrasi hanya diubah lewat method di `AlatUkur` (ADR-011).
 - Logika status hanya ada di model `AlatUkur` (accessor + scope + konstanta). Controller dan view tidak menghitung status sendiri.
-- Validasi lewat `AlatUkurRequest`, bukan `$request->validate()` di controller.
+- Validasi lewat Form Request (`AlatUkurRequest`, `KalibrasiRequest`), bukan `$request->validate()` di controller.
 - Controller tipis: ambil input, panggil model, kembalikan view/redirect.
 - View memakai komponen Blade di `resources/views/components/`. Tidak ada warna hex langsung di Blade; pakai token dari `docs/DESIGN.md`.
 - Pesan untuk user dalam bahasa Indonesia. Komentar kode secukupnya, menjelaskan *kenapa*, bukan *apa*.
