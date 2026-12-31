@@ -20,8 +20,8 @@ Tidak ada API terpisah, queue, cache server, atau SPA.
 |---|---|---|---|
 | Route | `routes/web.php` | Memetakan URL ke controller, memasang middleware `auth` dan `guest` | Logika bisnis |
 | Controller | `app/Http/Controllers` | Ambil input tervalidasi, panggil model, kembalikan view/redirect + flash | Hitung status, query mentah |
-| Form Request | `app/Http/Requests/AlatUkurRequest.php` | Aturan validasi + pesan bahasa Indonesia | Menyimpan data |
-| Model | `app/Models/AlatUkur.php` | Kolom fillable, cast, hitung `jatuh_tempo`, accessor `status`/`sisa_hari`, scope `cari`/`status`/`tipe`/`perluTindakan` | Tahu soal view |
+| Form Request | `app/Http/Requests` (`AlatUkurRequest`, `KalibrasiRequest`, `LoginRequest`) | Aturan validasi + pesan bahasa Indonesia | Menyimpan data |
+| Model | `app/Models/AlatUkur.php`, `RiwayatKalibrasi.php` | Kolom fillable, cast, hitung `jatuh_tempo`, accessor `status`/`sisa_hari`, scope `cari`/`status`/`tipe`/`perluTindakan` | Tahu soal view |
 | View | `resources/views` | Menampilkan data, memakai komponen Blade | Query DB, hitung status |
 | Komponen | `resources/views/components` | Tombol, badge status, flash, field form, dialog | Data selain dari props |
 

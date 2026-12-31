@@ -6,8 +6,8 @@
 | Dosen | Handala Simetris Harahap, S.T., M.T.I. |
 | Kelompok | 4 orang |
 | Presentasi | Senin, 4 Januari 2027 (7 menit demo + 3 menit tanya jawab) |
-| Versi dokumen | 1.0 — 17 Desember 2026 |
-| Status | Disetujui tema, belum mulai implementasi |
+| Versi dokumen | 1.1 — 31 Desember 2026 |
+| Status | F-01 s.d. F-15 selesai di `main` |
 
 Dokumen ini jadi acuan tunggal kelompok untuk *apa* yang dibangun. *Bagaimana* membangunnya ada di `AGENTS.md` dan folder `docs/`. Fitur yang tidak tertulis di sini tidak dikerjakan sebelum 4 Januari.
 
@@ -91,7 +91,7 @@ Kolom **Sisa hari** = selisih jatuh tempo dengan hari ini. Nilai negatif ditampi
 
 | ID | Fitur | Alasan |
 |---|---|---|
-| F-12 | Tombol **Tandai sudah dikalibrasi** | Menunjukkan logika status berubah secara langsung saat demo |
+| F-12 | Tombol **Tandai sudah dikalibrasi** (diganti F-14) | Menunjukkan logika status berubah secara langsung saat demo |
 | F-13 | Label QR per alat siap cetak, halaman status hasil scan tanpa login, dan tombol Scan QR di layar kecil | Status alat bisa dicek langsung di samping alatnya. Ditambahkan 20 Des 2026 (ADR-008) |
 | F-14 | Riwayat kalibrasi per alat: catat, ubah, dan hapus catatan. Form catat menggantikan tombol F-12 | Bukti kalibrasi sebelumnya tidak hilang. Ditambahkan 22 Des 2026 (ADR-011) |
 | F-15 | Pusat laporan: perlu dikalibrasi, riwayat kalibrasi per alat dan periode, daftar semua alat | Satu tempat untuk laporan yang diserahkan ke atasan. Ditambahkan 22 Des 2026 (ADR-011) |
@@ -273,7 +273,7 @@ Pembagian per fitur supaya setiap anggota bisa menjelaskan kontribusinya sendiri
 | Anggota | Tanggung jawab | Bagian presentasi |
 |---|---|---|
 | A — Danar | Setup repo, Docker, layout dasar, login/logout, model `AlatUkur` + logika status, review PR | Arsitektur dan logika status |
-| B | CRUD alat ukur, Form Request validasi, konfirmasi hapus, tombol tandai dikalibrasi | Demo CRUD dan validasi |
+| B | CRUD alat ukur, Form Request validasi, konfirmasi hapus, catat kalibrasi | Demo CRUD dan validasi |
 | C | Pencarian, filter, paginasi, dashboard, halaman laporan cetak | Demo cari/filter dan laporan |
 | D | Seeder dan factory, feature test, tabel pengujian, laporan PDF, slide, rekaman video | Hasil uji, capaian, keterbatasan |
 

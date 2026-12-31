@@ -28,14 +28,19 @@ Panduan presentasi UAS: 7 menit presentasi + demo, 3 menit tanya jawab. Senin, 4
 
 Data sudah di-seed segar pagi hari presentasi.
 
+Fatsaid (1:30–3:00):
+
 1. Buka `localhost:8000` → login `admin@sikal.test`.
 2. Dashboard: "Ada 4 alat overdue dan 3 segera."
-3. Klik ubin Overdue → daftar terfilter.
-4. Reset → cari "mikrometer".
-5. Tambah alat: isi interval `0` → tunjukkan error → perbaiki → simpan → flash sukses.
-6. Ubah lokasi alat baru → simpan.
-7. Buka AU-004 (overdue) → **Catat kalibrasi** → isi "Lab Kalibrasi A" → simpan → status berubah ke Aman dan riwayatnya bertambah.
-8. Hapus alat yang baru dibuat → konfirmasi.
+3. Tambah alat AU-013: isi interval `0` → tunjukkan error → perbaiki → simpan → pesan sukses.
+4. Ubah lokasi alat baru → simpan.
+5. Buka AU-004 (overdue) → **Catat kalibrasi** → isi "Lab Kalibrasi A" → simpan → status berubah ke Aman dan riwayatnya bertambah.
+6. Hapus AU-013 → konfirmasi.
+
+Hendra (3:00–4:15):
+
+7. Daftar alat → tab Overdue: sekarang tinggal 3, karena AU-004 sudah dikalibrasi.
+8. Reset → cari "mikrometer".
 9. Laporan → tab Riwayat kalibrasi → pilih AU-004 → Tampilkan → Print Preview.
 10. Scan label AU-004 yang sudah dicetak dengan kamera HP → halaman status terbuka tanpa login dan menampilkan Aman, sama dengan di aplikasi.
 11. Keluar.
@@ -53,7 +58,7 @@ Target ≤ 3 menit 15 detik. Latih dengan timer.
 - [ ] Label AU-004 dicetak setelah `QR_URL` benar, lalu dicoba scan dari HP
 - [ ] Browser: tab login sudah terbuka, zoom 110–125% supaya terbaca di proyektor, bookmark bar disembunyikan
 - [ ] Tidak ada password tersimpan yang muncul di autofill
-- [ ] Video cadangan ada di desktop dan bisa diputar offline
+- [ ] Cadangan offline siap: video bila ada, atau screenshot di `luaran/bukti-uji-31des/`
 - [ ] Slide PDF terbuka di aplikasi terpisah
 - [ ] Adapter HDMI/USB-C tersedia
 
@@ -65,7 +70,7 @@ Target ≤ 3 menit 15 detik. Latih dengan timer.
 | Proyektor tidak terbaca | Turunkan resolusi ke 1280×720 |
 | Data berantakan saat demo | `migrate:fresh --seed` (±5 detik) |
 | HP tidak bisa membuka hasil scan | Buka `localhost:8000/cek/AU-004` di laptop, jelaskan bahwa HP harus satu jaringan |
-| Waktu habis | Lewati langkah 10, lalu 6 dan 9 naskah demo |
+| Waktu habis | Lewati langkah 10, lalu 4 dan 9 naskah demo |
 
 ## 6. Persiapan tanya jawab
 

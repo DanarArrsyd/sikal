@@ -27,11 +27,11 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 | T-10 | Dashboard | C (dikerjakan A) | T-09 | 24 Des | Selesai | [#9](https://github.com/DanarArrsyd/sikal/pull/9) |
 | T-11 | Laporan cetak | C (dikerjakan A) | T-09 | 26 Des | Selesai | [#10](https://github.com/DanarArrsyd/sikal/pull/10) |
 | T-12 | Feature test auth, CRUD, validasi, filter, laporan | D (dikerjakan A) | T-03, T-07, T-09 | 27 Des | Selesai | [#12](https://github.com/DanarArrsyd/sikal/pull/12) |
-| T-13 | Polish UI + keadaan kosong/error di semua halaman | A, B, C | T-07–T-11 | 28 Des | Dikerjakan | [#13](https://github.com/DanarArrsyd/sikal/pull/13) |
-| T-14 | Uji manual + tabel pengujian | D | T-13, T-19 s.d. T-28 | 29 Des | Dikerjakan | |
-| T-15 | Laporan PDF 3–5 hlm | D (+ semua) | T-14 | 31 Des | Dikerjakan | |
-| T-16 | Slide 5–7 | D (+ semua) | T-14 | 31 Des | Dikerjakan | |
-| T-17 | Video demo 3–5 menit | D | T-14 | 1 Jan | Belum | |
+| T-13 | Polish UI + keadaan kosong/error di semua halaman | A, B, C | T-07–T-11 | 28 Des | Selesai | [#13](https://github.com/DanarArrsyd/sikal/pull/13) |
+| T-14 | Uji manual + tabel pengujian | D | T-13, T-19 s.d. T-28 | 29 Des | Selesai | |
+| T-15 | Laporan PDF 3–5 hlm | D (+ semua) | T-14 | 31 Des | Selesai | |
+| T-16 | Slide 5–7 | D (+ semua) | T-14 | 31 Des | Selesai | |
+| T-17 | Video demo 3–5 menit | D | T-14 | 1 Jan | Tertahan | |
 | T-18 | Gladi resik 2x + cek laptop demo | Semua | T-15–T-17 | 3 Jan | Belum | |
 | T-19 | Tampilan baru: logo, sidebar, login, dashboard, ikon | A | T-13 | 22 Des | Selesai | [#15](https://github.com/DanarArrsyd/sikal/pull/15) |
 | T-20 | Label QR dan halaman hasil scan (F-13) | A | T-19 | 24 Des | Selesai | [#16](https://github.com/DanarArrsyd/sikal/pull/16) |
@@ -47,14 +47,14 @@ Papan task kelompok. Satu task = satu branch = satu PR. Perbarui kolom Status da
 
 ## Syarat tugas dosen
 
-Per 22 Des 2026. Sumber: lembar tugas UAS Proyek Sistem Informasi.
+Per 31 Des 2026. Sumber: lembar tugas UAS Proyek Sistem Informasi.
 
 | Syarat | Bobot rubrik | Status | Task |
 |---|---|---|---|
 | Fitur inti: login, CRUD, cari/filter, laporan, validasi, minimal 5 data contoh | 35% | Selesai, 12 data contoh | T-01 s.d. T-12, T-19 s.d. T-28 |
-| Demo alur lengkap dan rekaman cadangan | 25% | Naskah siap, rekaman dan gladi belum | T-17, T-18 |
+| Demo alur lengkap dan rekaman cadangan | 25% | Naskah siap. Rekaman ditunda (keputusan Danar, 31 Des), gladi belum | T-17, T-18 |
 | Presentasi 7 menit + 3 menit tanya jawab, 5–7 slide | 20% | 7 slide siap, gladi belum | T-16, T-18 |
-| Bukti uji minimal 5 skenario, capaian, minimal 2 keterbatasan | 15% | Keterbatasan ada di PRD bagian 16. 17 skenario lulus lewat skrip peramban, uji ulang manual oleh D belum | T-14, T-15 |
+| Bukti uji minimal 5 skenario, capaian, minimal 2 keterbatasan | 15% | Keterbatasan ada di PRD bagian 16. 177 test otomatis dan 17 skenario lulus (22 dan 31 Des) | T-14, T-15 |
 | Berkas: repo, petunjuk, akun demo, laporan PDF 3–5 halaman, slide | 5% | Repo, petunjuk, dan akun demo siap. Laporan 5 halaman dan slide siap | T-15, T-16 |
 | Setiap anggota menjelaskan kontribusinya | — | Terisi: Kelompok 5, nama dan bagian tiap anggota | T-13 s.d. T-18 |
 
@@ -123,10 +123,12 @@ Nama file: `UAS_PSI_Kelompok05_SIKAL`.
 - Semua baris di `TESTING.md` bagian 2 dan 4.
 
 ### T-13 — Polish UI
+- Uji di laptop anggota lain ditiadakan (keputusan Danar, 31 Des), diganti instalasi dari nol sesuai README di laptop Danar.
 - Bagian terukur selesai di #13. Sisa: masukan B dan C setelah mencoba aplikasi di laptop masing-masing, dan Print Preview di browser demo.
 - Checklist `DESIGN.md` bagian 11.
 
 ### T-14 — Uji manual
+- Selesai. Keputusan Danar 31 Des: pengujian dijalankan agent di laptop Danar, bukan oleh anggota lain. 17 skenario lewat skrip peramban WebKit, lulus pada 22 dan 31 Des. Skrip di `luaran/alat-uji/`, screenshot di `luaran/bukti-uji*/` (lokal).
 - Mulai setelah T-19 s.d. T-28 di-merge, supaya screenshot memakai tampilan final.
 - Tabel pengujian lengkap di `TESTING.md` bagian 6, dengan screenshot.
 

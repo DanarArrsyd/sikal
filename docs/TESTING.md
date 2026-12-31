@@ -109,7 +109,14 @@ class AlatUkurCrudTest extends TestCase
 
 ## 6. Uji manual sebelum demo
 
-Dijalankan oleh anggota D pada 29 Des dan 3 Jan, di laptop demo, setelah `migrate:fresh --seed`.
+Dijalankan agent di laptop Danar (keputusan Danar, 31 Des), setelah data contoh dimuat.
+
+| Tanggal | Test otomatis | 17 skenario PRD (skrip peramban WebKit) | Catatan |
+|---|---|---|---|
+| 22 Des 2026 | 177 lulus | 17 lulus | Skenario 13 lulus setelah margin cetak label diperbaiki (T-29) |
+| 31 Des 2026 | 177 lulus | 17 lulus | Instalasi dari nol sesuai README juga berhasil |
+
+Skrip ada di `luaran/alat-uji/uji.swift` dan screenshot di `luaran/bukti-uji*/`, keduanya lokal. Skenario 14 diuji dengan membaca QR di laptop, bukan dengan HP. Ukuran label diuji dari PDF, bukan kertas.
 
 Template tabel (dipakai di laporan):
 
